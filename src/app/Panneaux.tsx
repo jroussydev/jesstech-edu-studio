@@ -1,9 +1,12 @@
 import catalogue from '../../donnees/catalogue-jeux.json';
-import { changerPrenom, PRENOM_MAX } from '../cahier/profil.ts';
-import { NIVEAUX, type Niveau, type Profil } from '../types.ts';
+import { basculerDifficulte, changerPrenom, PRENOM_MAX } from '../cahier/profil.ts';
+import { NIVEAUX, type Difficulte, type Niveau, type Profil } from '../types.ts';
 
-// Valeurs factices pour ce qui n'est pas encore branché sur le profil (difficultés, cahier, cette page).
-const DIFFICULTES = Object.entries(catalogue.difficultes);
+// Les 13 difficultés du catalogue, dans son ordre (celui des cases et du profil).
+const DIFFICULTES = Object.entries(catalogue.difficultes) as [Difficulte, string][];
+const ORDRE_DIFFICULTES = DIFFICULTES.map(([id]) => id);
+
+// Valeurs factices pour ce qui n'est pas encore branché (cahier, cette page).
 const VACANCES = [
   { id: 'toussaint', libelle: 'Toussaint (Halloween)', disponible: true },
   { id: 'noel', libelle: 'Noël', disponible: false },
@@ -56,7 +59,15 @@ export function Panneaux({ profil, onProfilChange }: PanneauxProps) {
           <legend className="mb-1">Difficultés</legend>
           {DIFFICULTES.map(([id, libelle]) => (
             <div key={id} className="flex items-start gap-2 text-sm">
-              <input id={`difficulte-${id}`} name="difficultes" type="checkbox" value={id} className="mt-1 accent-accent" />
+              <input
+                id={`difficulte-${id}`}
+                name="difficultes"
+                type="checkbox"
+                value={id}
+                checked={profil.adaptations.difficultes.includes(id)}
+                onChange={() => onProfilChange(basculerDifficulte(profil, id, ORDRE_DIFFICULTES))}
+                className="mt-1 accent-accent"
+              />
               <label htmlFor={`difficulte-${id}`}>{libelle}</label>
             </div>
           ))}
