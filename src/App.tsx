@@ -4,13 +4,16 @@ import { BarreImpression } from './app/BarreImpression.tsx';
 import { EnTete } from './app/EnTete.tsx';
 import { Panneaux } from './app/Panneaux.tsx';
 import { TaillePapier } from './app/TaillePapier.tsx';
-import type { Assemblage, Format, ModeImpression } from './types.ts';
+import { PROFIL } from './donnees.ts';
+import type { Assemblage, Format, ModeImpression, Profil } from './types.ts';
 
 // Un seul écran en trois zones (docs/05-maquettes.md §1) ; sur téléphone, les panneaux passent sous l'aperçu.
 export function App() {
   const [format, setFormat] = useState<Format>('A4');
   const [impression, setImpression] = useState<ModeImpression>('couleur');
   const [assemblage, setAssemblage] = useState<Assemblage>('jour');
+  // Le formulaire part du profil enregistré ; il n'est pas gardé au rechargement.
+  const [profil, setProfil] = useState<Profil>(PROFIL);
 
   // Le mode bascule les variables de tokens.css, définies sur :root.
   useEffect(() => {
@@ -30,9 +33,9 @@ export function App() {
           onImpressionChange={setImpression}
           onAssemblageChange={setAssemblage}
         />
-        <Apercu format={format} assemblage={assemblage} />
+        <Apercu format={format} assemblage={assemblage} profil={profil} />
       </div>
-      <Panneaux />
+      <Panneaux profil={profil} onProfilChange={setProfil} />
     </div>
   );
 }

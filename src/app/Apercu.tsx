@@ -6,7 +6,7 @@ import { useEchelle } from '../hooks/useEchelle.ts';
 import { Face } from '../pages/Face.tsx';
 import { PageActivites } from '../pages/PageActivites.tsx';
 import { PageVide } from '../pages/PageVide.tsx';
-import type { Assemblage, Format } from '../types.ts';
+import type { Assemblage, Format, Profil } from '../types.ts';
 import { PAGES_FACTICES, type PageFactice } from './pagesFactices.ts';
 import { Reduction } from './Reduction.tsx';
 
@@ -25,9 +25,10 @@ const BOUTON_PAGE =
 interface ApercuProps {
   format: Format;
   assemblage: Assemblage;
+  profil: Profil;
 }
 
-export function Apercu({ format, assemblage }: ApercuProps) {
+export function Apercu({ format, assemblage, profil }: ApercuProps) {
   // Le livret plié est complété au multiple de 4 pages (RG22).
   const livret = format === 'A5' && assemblage === 'livret';
   const pages = livret ? completerLivret(PAGES_FACTICES, DESSINS, QUATRIEME) : PAGES_FACTICES;
@@ -46,7 +47,7 @@ export function Apercu({ format, assemblage }: ApercuProps) {
     const mission = MISSIONS.find((m) => m.numero === page.missionActivites);
     const composition = mission && COMPOSITION[mission.numero];
     if (mission && composition) {
-      return <PageActivites mission={mission} composition={composition} profil={PROFIL} theme={THEME} folio={numero} />;
+      return <PageActivites mission={mission} composition={composition} profil={profil} theme={THEME} folio={numero} />;
     }
     return <PageVide titre={page.titre} detail={`page ${numero} · ${page.detail}`} />;
   };

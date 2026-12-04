@@ -1,7 +1,8 @@
 import catalogue from '../../donnees/catalogue-jeux.json';
-import { NIVEAUX } from '../types.ts';
+import { changerPrenom, PRENOM_MAX } from '../cahier/profil.ts';
+import { NIVEAUX, type Profil } from '../types.ts';
 
-// Valeurs factices : le formulaire sera branché sur le profil à l'étape 5.
+// Valeurs factices pour ce qui n'est pas encore branché sur le profil (classe, difficultés, cahier, cette page).
 const DIFFICULTES = Object.entries(catalogue.difficultes);
 const VACANCES = [
   { id: 'toussaint', libelle: 'Toussaint (Halloween)', disponible: true },
@@ -14,14 +15,28 @@ const TITRE = 'font-titre text-sm font-extrabold uppercase tracking-wide text-ac
 const CHAMP =
   'w-full rounded-lg border border-ligne bg-barre px-3 py-1 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
-export function Panneaux() {
+interface PanneauxProps {
+  profil: Profil;
+  onProfilChange: (profil: Profil) => void;
+}
+
+export function Panneaux({ profil, onProfilChange }: PanneauxProps) {
   return (
     <aside className="interface-seulement flex flex-col gap-6 border-ligne bg-barre p-4 lg:border-l">
       <section className="flex flex-col gap-2">
         <h2 className={TITRE}>L’enfant</h2>
         <div className="flex flex-col gap-1">
           <label htmlFor="prenom">Prénom</label>
-          <input id="prenom" name="prenom" type="text" defaultValue="Mathieu" className={CHAMP} />
+          <input
+            id="prenom"
+            name="prenom"
+            type="text"
+            autoComplete="off"
+            maxLength={PRENOM_MAX}
+            value={profil.prenom}
+            onChange={(e) => onProfilChange(changerPrenom(profil, e.target.value))}
+            className={CHAMP}
+          />
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor="classe">Classe</label>
