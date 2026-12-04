@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { calculerFaces, completerLivret, libelleFace, tailleFace } from '../cahier/assemblage.ts';
 import { attribuerHabillages } from '../cahier/habillages.ts';
-import { CAHIER, CATALOGUE, MISSIONS, PROFIL, THEME } from '../donnees.ts';
+import { CAHIER, CATALOGUE, MISSIONS, THEME } from '../donnees.ts';
 import { useEchelle } from '../hooks/useEchelle.ts';
 import { Face } from '../pages/Face.tsx';
 import { PageActivites } from '../pages/PageActivites.tsx';
@@ -12,9 +12,6 @@ import { Reduction } from './Reduction.tsx';
 
 // La feuille n'est jamais affichée à plus de 81 % de sa taille réelle (comme le prototype).
 const PLAFOND_ECHELLE = 0.81;
-
-// En attendant composer.ts : la composition écrite à la main, habillages manquants attribués sans répétition (RG14).
-const COMPOSITION = attribuerHabillages(CAHIER.composition, CATALOGUE, PROFIL.niveau);
 
 const DESSINS: PageFactice = { titre: 'Mes dessins', detail: 'page libre' };
 const QUATRIEME: PageFactice = { titre: '4ᵉ de couverture', detail: 'dos du livret' };
@@ -29,6 +26,12 @@ interface ApercuProps {
 }
 
 export function Apercu({ format, assemblage, profil }: ApercuProps) {
+  // En attendant composer.ts : la composition écrite à la main, habillages manquants attribués sans répétition (RG14)
+  // parmi ceux conseillés pour la classe de l'enfant.
+  const composition = useMemo(
+    () => attribuerHabillages(CAHIER.composition, CATALOGUE, profil.niveau),
+    [profil.niveau],
+  );
   // Le livret plié est complété au multiple de 4 pages (RG22).
   const livret = format === 'A5' && assemblage === 'livret';
   const pages = livret ? completerLivret(PAGES_FACTICES, DESSINS, QUATRIEME) : PAGES_FACTICES;
@@ -45,9 +48,9 @@ export function Apercu({ format, assemblage, profil }: ApercuProps) {
   const rendrePage = (numero: number) => {
     const page = pages[numero - 1];
     const mission = MISSIONS.find((m) => m.numero === page.missionActivites);
-    const composition = mission && COMPOSITION[mission.numero];
-    if (mission && composition) {
-      return <PageActivites mission={mission} composition={composition} profil={profil} theme={THEME} folio={numero} />;
+    const compositionMission = mission && composition[mission.numero];
+    if (mission && compositionMission) {
+      return <PageActivites mission={mission} composition={compositionMission} profil={profil} theme={THEME} folio={numero} />;
     }
     return <PageVide titre={page.titre} detail={`page ${numero} · ${page.detail}`} />;
   };

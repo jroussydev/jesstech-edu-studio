@@ -1,8 +1,8 @@
 import catalogue from '../../donnees/catalogue-jeux.json';
 import { changerPrenom, PRENOM_MAX } from '../cahier/profil.ts';
-import { NIVEAUX, type Profil } from '../types.ts';
+import { NIVEAUX, type Niveau, type Profil } from '../types.ts';
 
-// Valeurs factices pour ce qui n'est pas encore branché sur le profil (classe, difficultés, cahier, cette page).
+// Valeurs factices pour ce qui n'est pas encore branché sur le profil (difficultés, cahier, cette page).
 const DIFFICULTES = Object.entries(catalogue.difficultes);
 const VACANCES = [
   { id: 'toussaint', libelle: 'Toussaint (Halloween)', disponible: true },
@@ -40,7 +40,13 @@ export function Panneaux({ profil, onProfilChange }: PanneauxProps) {
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor="classe">Classe</label>
-          <select id="classe" name="classe" defaultValue="GS" className={CHAMP}>
+          <select
+            id="classe"
+            name="classe"
+            value={profil.niveau}
+            onChange={(e) => onProfilChange({ ...profil, niveau: e.target.value as Niveau })}
+            className={CHAMP}
+          >
             {NIVEAUX.map((niveau) => (
               <option key={niveau} value={niveau}>{niveau}</option>
             ))}
