@@ -1,6 +1,6 @@
 # 04 — Architecture · JessTech Edu Studio V1
 
-> Version 0.7 — 18/10/2026 — statut : à valider
+> Version 0.8 — 04/12/2026 — statut : à valider
 
 ## 1. Décisions techniques
 | Décision | Choix | Pourquoi |
@@ -21,7 +21,7 @@ jesstech-edu-studio/
 ├── public/                       favicon
 ├── src/
 │   ├── main.tsx                  imports des polices et des styles
-│   ├── App.tsx                   écran unique : état des réglages, trois zones
+│   ├── App.tsx                   écran unique : état des réglages et du profil, trois zones
 │   ├── app/                      interface (Tailwind), voir 05-maquettes.md §1
 │   │   ├── EnTete.tsx            logo + titre
 │   │   ├── BarreImpression.tsx   format, couleur / noir et blanc, imprimer
@@ -38,6 +38,7 @@ jesstech-edu-studio/
 │   │   ├── disposition.ts        rangées de la page activités, numéros des consignes (RG2, RG6)
 │   │   ├── habillages.ts         habillages manquants attribués sans répétition (RG14)
 │   │   ├── niveaux.ts            classe dans une plage du catalogue
+│   │   ├── profil.ts             modifications du profil par le formulaire (prénom borné, difficultés dans l'ordre du catalogue)
 │   │   ├── assemblage.ts         pages → faces de feuille (A4, A5 feuille par jour RG21, livret RG22)
 │   │   └── controles.ts          RG7 (répétition des mots)
 │   ├── pages/                    un composant par type de page
@@ -259,7 +260,7 @@ donnees/*.json ──► composer.ts ──► Page[] ──► assemblage.ts �
 - `tokens.css` : variables de couleur sur `:root`, redéfinies sous `:root[data-impression="nb"]`.
 - `Feuille.tsx` : la page est toujours rendue **à sa taille réelle** (A4 = 794 × 1123 px, A5 = 559 × 794 px à 96 dpi), en portrait, avec `container-type: inline-size` et tout le contenu en `cqw`.
 - `Face.tsx` : une face de feuille imprimée. En A4, une `Feuille` portrait ; en A5, une feuille A4 paysage (1123 × 794 px) coupée en deux moitiés, chacune avec une `Feuille` A5 centrée. À l'écran, c'est la face qui est réduite par `transform: scale()`, jamais en changeant sa largeur : les polices ne descendent donc jamais sous la taille minimale imposée par les navigateurs mobiles. L'échelle vient de `calculerEchelle` (`lib/echelle.ts`, fonction pure testée), appelée par le hook `useEchelle`.
-- `useAjustementTexte` (hook, appelé par `Feuille`) : avant l'affichage puis après le chargement des polices, mesure chaque bloc `.bloc-texte` (consigne, « Filou t'explique », note pour l'adulte) et réduit sa variable `--kb` tant qu'il déborde, puis `--kp` au niveau de la page (RG13). Le calcul est dans `lib/ajustement.ts` (fonction pure testée, réglages du prototype). Il est refait quand le format ou la clé de contenu de la `Feuille` change (numéro de page, et plus tard graines régénérées). Les faces cachées à l'écran sont en `visibility: hidden` et non `display: none` : elles restent mesurables, donc ajustées avant l'impression.
+- `useAjustementTexte` (hook, appelé par `Feuille`) : avant l'affichage puis après le chargement des polices, mesure chaque bloc `.bloc-texte` (consigne, « Filou t'explique », note pour l'adulte, prénom de l'en-tête) et réduit sa variable `--kb` tant qu'il déborde, puis `--kp` au niveau de la page (RG13). Le calcul est dans `lib/ajustement.ts` (fonction pure testée, réglages du prototype). Il est refait quand le format change, et dès que le contenu de la page change (autre page, prénom, activité régénérée) : un `MutationObserver` surveille les textes et les nœuds de la `Feuille`, pas les attributs, où l'ajustement écrit `--kb` et `--kp` (pas de boucle). Son rappel passe en microtâche, avant que la page soit dessinée : pas de clignotement. Un nouveau bloc de texte n'a qu'à porter la classe `.bloc-texte`. Les faces cachées à l'écran sont en `visibility: hidden` et non `display: none` : elles restent mesurables, donc ajustées avant l'impression.
 - `impression.css` : `@page { size: … ; margin: 0 }` injecté selon le format (A4 portrait en A4, A4 paysage en A5), `break-after: page` sur chaque face, interface masquée. Le livret s'imprime en recto verso, retournement sur le bord court (RG22).
 
 ## 7. Plan de démarrage
@@ -286,7 +287,13 @@ Les étapes 3 et suivantes suivent l'ordre de construction de la maquette (`05-m
    5 bis. ✅ Habillages « pas japonais », « rivière », « château en pierres » et « chemin à pointillés ».
    6. ✅ `useAjustementTexte` (RG13) : calcul pur dans `lib/ajustement.ts`, puis hook branché sur `Feuille`.
    7. ✅ Journal.
-5. **Formulaire** : prénom, classe et difficultés branchés sur le profil.
+5. ✅ **Formulaire** : prénom, classe et difficultés branchés sur le profil (état de `App`, non gardé au rechargement) :
+   1. ✅ Ajustement des textes relancé par un `MutationObserver` quand le contenu d'une page change ; plus de clé de contenu sur `Feuille`.
+   2. ✅ Prénom de l'en-tête en `.bloc-texte`, largeur bornée.
+   3. ✅ `cahier/profil.ts` (testé), profil dans l'état de `App`, prénom branché (20 caractères au plus).
+   4. ✅ Classe branchée : choix des habillages selon la classe (sans effet visible tant que le seul labyrinthe a son habillage écrit dans le cahier).
+   5. ✅ Difficultés enregistrées dans le profil (utilisées par `composer.ts` à l'étape 7).
+   6. ✅ Journal.
 6. **Boutons ↻** : régénération des activités de la page affichée.
 7. **Composition automatique du cahier** : `composer.ts` choisit les jeux de chaque mission dans le catalogue selon la classe et les difficultés de l'enfant (RG15 à RG20) et tire les variantes sans répétition (RG14, RG19). `attribuerHabillages` passe du choix dans l'ordre du catalogue à un seul tirage avec la graine du cahier (champ `graine` ajouté au type `Cahier` à cette étape, utilisé aussi par `composer.ts`), stable quand on régénère (décision du 2026-10-23). Il produit la composition sous la forme écrite à la main jusque-là (`CompositionMission`) : les pages et les générateurs n'ont rien à changer.
 

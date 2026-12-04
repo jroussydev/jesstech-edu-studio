@@ -92,3 +92,22 @@ Reste à faire :
 Problèmes rencontrés :
 - Les faces cachées à l'écran étaient en `display: none` : leurs textes ne se mesuraient pas, et seraient sortis non ajustés à l'impression. Elles sont maintenant en `visibility: hidden`, empilées sous la face courante.
 - Une coupure de courant pendant la correction de la doc des habillages : les trois fichiers vérifiés et réalignés avant le commit.
+
+## 2026-12-04 — Étape 5 : formulaire branché sur le cahier
+Fait :
+- Reprise après une pause : récapitulatif et plan de l'étape 5 validés.
+- RG13 : `useAjustementTexte` relance l'ajustement grâce à un `MutationObserver` (textes et nœuds de la `Feuille`, pas les attributs) ; la prop `cle` de `Feuille` est supprimée. L'étape 6 (↻) n'aura rien à ajouter (décision du jour).
+- Prénom de l'en-tête en `.bloc-texte`, largeur bornée à 24 cqw, sans retour à la ligne : un prénom long se réduit au lieu d'écraser le panneau.
+- `cahier/profil.ts` : `changerPrenom` (20 caractères au plus) et `basculerDifficulte` (ordre du catalogue), 6 tests (117 au total).
+- Profil dans l'état de `App`, passé à `Apercu` et `Panneaux` ; prénom, classe et difficultés branchés. Habillages recalculés quand la classe change.
+
+Reste à faire :
+- Étape 6 : boutons ↻ de la page affichée.
+- Étape 7 : `composer.ts` (c'est lui qui donnera un effet visible à la classe et aux difficultés), champ `graine` du `Cahier`.
+- Garder le profil au rechargement (aujourd'hui on repart de `mathieu.json`).
+- Prénom vide : la ligne du prénom n'a plus de hauteur ; prévoir une ligne d'écriture si on veut que l'enfant l'écrive à la main.
+- Pages de Clara ; autres types de pages ; variante facile du labyrinthe ; favicon.
+
+Problèmes rencontrés :
+- Changer de classe ne change encore rien de visible : le seul labyrinthe composé (mission 4) a son habillage écrit dans le cahier, et `attribuerHabillages` ne complète que les habillages manquants.
+- La vérification à l'écran (prénom long, A4 et A5, aperçu avant impression) reste à faire.

@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-04 — Ajustement des textes relancé par un MutationObserver
+Décision : `useAjustementTexte` observe la `Feuille` avec un `MutationObserver` (textes et nœuds, pas les attributs) et relance l'ajustement (RG13) dès que le contenu de la page change. La prop `cle` de `Feuille` est supprimée. Le prénom de l'en-tête devient un bloc `.bloc-texte` de largeur bornée.
+Pourquoi : chaque nouvelle source de texte (prénom, profil, graines régénérées par ↻, futurs types de pages) aurait dû être ajoutée à la main dans la clé, avec le risque d'en oublier une et d'imprimer un texte qui déborde. L'observateur voit tous les changements, sans boucle (l'ajustement n'écrit que des attributs `style`) et sans clignotement (rappel en microtâche, avant l'affichage).
+Écarté : une clé de contenu complétée à la main pour chaque cas ; un `ResizeObserver` sur chaque bloc, qui ne voit pas un texte plus long dans un bloc de taille fixe.
+
 ## 2026-10-23 — Habillages tirés au hasard avec la graine
 Décision : `attribuerHabillages` ne prend plus les habillages dans l'ordre du catalogue. Les habillages manquants sont tirés au hasard en un seul tirage pour tout le cahier, avec la graine du cahier, parmi les habillages conseillés pour la classe qui n'ont pas encore servi (RG14). Un nouveau tour ne commence que lorsque tous ont servi. « Régénérer » (↻) change la graine de l'activité, donc le labyrinthe, jamais son habillage. À l'étape 7, le type `Cahier` reçoit un champ `graine`, utilisé pour ce tirage et par `composer.ts`. D'ici là, l'habillage de la mission 4 reste écrit dans le cahier.
 Pourquoi : avec l'ordre du catalogue, tous les cahiers commencent par les mêmes habillages ; le tirage avec la graine du cahier varie d'un cahier à l'autre tout en restant reproductible. Un seul tirage global garantit l'absence de répétition sur tout le cahier, et l'habillage reste stable quand on régénère une activité.
