@@ -125,7 +125,11 @@
 
 .entete .panneau { flex: 1; }
 
+/* Largeur bornée : un prénom long déborde en largeur et se réduit (RG13) au lieu d'écraser le panneau. */
 .entete .prenom {
+  flex: none;
+  max-width: 24cqw;
+  overflow: hidden;
   font-size: calc(2.4cqw * var(--kp, 1) * var(--kb, 1));
   text-align: right;
   line-height: 1.2;
@@ -133,6 +137,7 @@
 
 .entete .prenom b {
   display: block;
+  white-space: nowrap;
   font-family: Grandstander, Andika, sans-serif;
   font-size: calc(3.6cqw * var(--kp, 1) * var(--kb, 1));
   color: var(--bois-fonce);

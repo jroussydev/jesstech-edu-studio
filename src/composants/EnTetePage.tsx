@@ -11,7 +11,7 @@ export function EnTetePage({ tag, titre, prenom }: EnTetePageProps) {
   return (
     <div className="entete">
       <Panneau tag={tag} titre={titre} />
-      <div className="prenom">
+      <div className="prenom bloc-texte">
         Prénom<b>{prenom}</b>
       </div>
     </div>
