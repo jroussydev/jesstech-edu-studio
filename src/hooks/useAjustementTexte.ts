@@ -15,9 +15,10 @@ function ajusterPage(feuille: HTMLElement) {
 
 /**
  * Ajuste les textes de la page référencée avant l'affichage, puis une seconde fois quand les polices sont chargées.
- * Refait à chaque changement de format ou de contenu (`cle` : numéro de page, et plus tard les graines régénérées par ↻).
+ * Refait à chaque changement de format, et dès que le contenu de la page change (autre page, prénom, activité régénérée) :
+ * un MutationObserver surveille les textes et les nœuds, pas les attributs, où l'ajustement écrit `--kb` et `--kp`.
  */
-export function useAjustementTexte(format: Format, cle: string | number) {
+export function useAjustementTexte(format: Format) {
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -28,10 +29,14 @@ export function useAjustementTexte(format: Format, cle: string | number) {
     document.fonts.ready.then(() => {
       if (actif) ajusterPage(feuille);
     });
+    // Rappel en microtâche : après le rendu de React, avant que la page soit dessinée.
+    const observateur = new MutationObserver(() => ajusterPage(feuille));
+    observateur.observe(feuille, { childList: true, characterData: true, subtree: true });
     return () => {
       actif = false;
+      observateur.disconnect();
     };
-  }, [format, cle]);
+  }, [format]);
 
   return ref;
 }
