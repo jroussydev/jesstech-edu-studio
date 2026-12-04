@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-04 — Régénération des activités sans backend
+Décision : les graines écrites par « Régénérer » (↻) sont gardées dans l'état de l'application, par mission et par rang d'activité, et perdues au rechargement, comme le profil. Elles sont appliquées à la composition après l'attribution des habillages, qui ne changent donc pas. Les boutons suivent les numéros des consignes de la page (RG6) ; en A5, ils sont regroupés par page de la feuille affichée. RG3 (03) et la maquette (05) sont mises à jour.
+Pourquoi : sans backend, le navigateur ne peut pas écrire dans `donnees/cahiers/`. La sauvegarde du profil et celle des graines se décideront ensemble.
+Écarté pour l'instant : le `localStorage` (propre à un appareil) et l'export du JSON du cahier, à reconsidérer avec la sauvegarde du profil.
+
 ## 2026-12-04 — Ajustement des textes relancé par un MutationObserver
 Décision : `useAjustementTexte` observe la `Feuille` avec un `MutationObserver` (textes et nœuds, pas les attributs) et relance l'ajustement (RG13) dès que le contenu de la page change. La prop `cle` de `Feuille` est supprimée. Le prénom de l'en-tête devient un bloc `.bloc-texte` de largeur bornée.
 Pourquoi : chaque nouvelle source de texte (prénom, profil, graines régénérées par ↻, futurs types de pages) aurait dû être ajoutée à la main dans la clé, avec le risque d'en oublier une et d'imprimer un texte qui déborde. L'observateur voit tous les changements, sans boucle (l'ajustement n'écrit que des attributs `style`) et sans clignotement (rappel en microtâche, avant l'affichage).

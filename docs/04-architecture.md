@@ -79,7 +79,7 @@ jesstech-edu-studio/
     └── cahiers/                  halloween-2026-mathieu.json, halloween-2026-clara.json (avec la composition)
 ```
 
-Le **thème** (`theme.json`, `missions.json`) contient ce qui est rédigé : titres, mots, « Filou t'explique », histoires, notes parent, graines. Le **cahier** (`cahiers/*.json`) contient ce qui est choisi pour un enfant : la composition de chaque mission (activités et disposition). Elle est écrite à la main en V1 et sera produite par `composer.ts` ensuite, sous la même forme ; « Régénérer » y écrit les graines (RG3).
+Le **thème** (`theme.json`, `missions.json`) contient ce qui est rédigé : titres, mots, « Filou t'explique », histoires, notes parent, graines. Le **cahier** (`cahiers/*.json`) contient ce qui est choisi pour un enfant : la composition de chaque mission (activités et disposition). Elle est écrite à la main en V1 et sera produite par `composer.ts` ensuite, sous la même forme. Les graines de « Régénérer » (RG3) sont gardées dans l'état de l'application et appliquées à la composition, sans backend pour les écrire dans le JSON (décision du 2026-12-04).
 
 ## 3. Modèle de données (`src/types.ts`)
 ```ts
@@ -169,7 +169,7 @@ export interface ActiviteConfig {
   variante: string;                    // une des variantes du jeu dans le catalogue, tirée sans remise (RG14)
   habillage?: string;                  // pour un jeu qui en a : écrit dans le cahier, sinon attribué sans répétition (RG14)
   params?: Record<string, unknown>;    // objets du thème, ex. { objet: 'fantome' }
-  graine?: number;                     // écrite par « Régénérer » ; sinon graine de la mission + rang × 97 (RG3)
+  graine?: number;                     // posée par « Régénérer » ; sinon graine de la mission + rang × 97 (RG3)
 }
 
 export type PictoId =

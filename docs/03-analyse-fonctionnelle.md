@@ -1,6 +1,6 @@
 # 03 — Analyse fonctionnelle · JessTech Edu Studio V1
 
-> Version 0.2 — 18/10/2026 — statut : à valider
+> Version 0.3 — 04/12/2026 — statut : à valider
 > Entrées : `00-vision.md`, `01-cahier-des-charges.md`, `02-analyse-des-besoins.md`, aperçu « cahier-halloween-apercu.html ».
 
 ## 1. Acteur et périmètre
@@ -51,7 +51,7 @@ Une mission = une **double page** : activités à gauche (page paire), histoire 
 |---|---|
 | RG1 | **Activités par page** selon profil et format : Mathieu A4 = 3, A5 = 2 ; Clara A4 = 2, A5 = 1. Les activités en trop passent sur une page supplémentaire insérée juste après, puis une page blanche « Mes dessins » est ajoutée si nécessaire pour garder la parité des doubles pages (RG10). |
 | RG2 | **Disposition** : chaque mission définit sa mise en page en rangées de 1 ou 2 blocs. L'encadré « Filou t'explique » est un bloc comme les autres et peut se placer à côté d'une activité. Une rangée de 2 blocs est plus haute (×1,5). Sans disposition fournie, les activités `demi` consécutives sont mises côte à côte et l'encadré occupe toute la largeur en haut. |
-| RG3 | **Graine** : chaque activité est générée avec `graine de la mission + rang × 97`. Même graine = même page. « Régénérer » incrémente la graine de cette activité seulement et la sauvegarde dans le JSON du cahier. |
+| RG3 | **Graine** : chaque activité est générée avec `graine de la mission + rang × 97`. Même graine = même page. « Régénérer » incrémente la graine de cette activité seulement, sans changer son habillage (RG14). En V1, sans backend, la graine régénérée est gardée tant que l'application est ouverte et perdue au rechargement ; sa sauvegarde (navigateur ou export du JSON du cahier) viendra avec celle du profil. |
 | RG4 | **Couleurs** : uniquement via les variables CSS du thème. Le mode noir et blanc remplace les variables et passe les images en niveaux de gris. Aucune couleur écrite en dur dans un composant. |
 | RG5 | **Tailles** : relatives à la largeur de la page (`cqw`). Le passage A4 → A5 ne demande aucune mise en page spécifique. |
 | RG6 | **Consigne** : un pictogramme d'action + une phrase, une seule action. Numérotée dans l'ordre de la page. |

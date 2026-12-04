@@ -1,6 +1,6 @@
 # 05 — Maquettes · JessTech Edu Studio
 
-> Version 0.3 — 18/10/2026 — statut : à valider
+> Version 0.4 — 04/12/2026 — statut : à valider
 
 ## 1. Interface de l'application (esquisse du 18/10/2026)
 Esquisse : `docs/maquettes/esquisse-interface-2026-10-18.jpg`
@@ -39,7 +39,7 @@ Un seul écran, en trois zones :
 | | Difficultés | Cases à cocher (les 13 difficultés du catalogue) |
 | Panneau « Le cahier » | Personnage | Plus tard (Filou seul en V1) : grisé |
 | | Vacances | Liste : Toussaint (Halloween), Noël, Pâques… ; seules les vacances disponibles sont actives |
-| Panneau « Cette page » | ↻ Activité 1, 2, 3 | Un bouton par activité **de la page affichée** : tire une autre version de cette activité (nouvelle graine, RG3). Absent sur les pages sans activité (couverture, imagier…) |
+| Panneau « Cette page » | ↻ Activité 1, 2, 3 | Un bouton par activité **de la page affichée** : tire une autre version de cette activité (nouvelle graine, RG3). Numérotés comme les consignes de la page (RG6). En A5, les boutons des deux pages de la feuille sont regroupés sous « Page N ». Absents sur les pages sans activité (couverture, imagier…) : une phrase le signale |
 
 ## 2. Ordre de construction (pour vérifier chaque étape à l'écran)
 1. **Coquille** : la mise en page des trois zones, avec des valeurs factices. Les réglages Couleur / Noir et blanc et Format marchent déjà (variables de `tokens.css`, constante `FORMATS`).
