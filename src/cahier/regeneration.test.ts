@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ActiviteConfig, CompositionMission, Mission } from '../types.ts';
 import { graineActivite } from './mission.ts';
-import { appliquerGraines, regenerer } from './regeneration.ts';
+import { activitesDesPages, appliquerGraines, regenerer } from './regeneration.ts';
 
 const MISSION = { numero: 4, graine: 404 } as Mission;
 const LABY: ActiviteConfig = { type: 'labyrinthe', variante: 'grille carrée', habillage: 'cheminDeTerre' };
@@ -55,5 +55,29 @@ describe('appliquerGraines', () => {
 
   it('ignore les missions sans graine régénérée', () => {
     expect(appliquerGraines(COMPOSITION, { 9: { 0: 1 } })).toEqual(COMPOSITION);
+  });
+});
+
+describe('activitesDesPages', () => {
+  // Page 12 : activités de la mission 4 ; page 13 : histoire ; page 20 : mission 8, pas encore composée.
+  const missionDePage = (page: number) => ({ 12: 4, 20: 8 } as Record<number, number>)[page];
+
+  it('numérote les activités comme les consignes, avec leur rang dans la composition', () => {
+    // Disposition [['explique', 1], [0]] : l'activité de rang 1 porte la consigne 1.
+    expect(activitesDesPages([12], missionDePage, COMPOSITION)).toEqual([
+      { page: 12, mission: 4, activites: [{ numero: 1, rang: 1 }, { numero: 2, rang: 0 }] },
+    ]);
+  });
+
+  it('omet les pages sans activité, les missions non composées et les moitiés blanches', () => {
+    expect(activitesDesPages([13, null], missionDePage, COMPOSITION)).toEqual([]);
+    expect(activitesDesPages([20], missionDePage, COMPOSITION)).toEqual([]);
+  });
+
+  it('garde l’ordre des deux pages d’une face A5', () => {
+    const deuxMissions = { ...COMPOSITION, 5: { disposition: [[0]], activites: [COMPTER] } };
+    const missions = (page: number) => ({ 12: 4, 14: 5 } as Record<number, number>)[page];
+    const pages = activitesDesPages([14, 12], missions, deuxMissions).map((p) => p.page);
+    expect(pages).toEqual([14, 12]);
   });
 });

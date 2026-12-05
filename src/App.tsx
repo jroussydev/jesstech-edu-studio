@@ -7,7 +7,8 @@ import { Panneaux } from './app/Panneaux.tsx';
 import { TaillePapier } from './app/TaillePapier.tsx';
 import { calculerFaces, completerLivret } from './cahier/assemblage.ts';
 import { attribuerHabillages } from './cahier/habillages.ts';
-import { CAHIER, CATALOGUE, PROFIL } from './donnees.ts';
+import { activitesDesPages, appliquerGraines, regenerer, type Graines } from './cahier/regeneration.ts';
+import { CAHIER, CATALOGUE, MISSIONS, PROFIL } from './donnees.ts';
 import type { Assemblage, Format, ModeImpression, Profil } from './types.ts';
 
 // Un seul écran en trois zones (docs/05-maquettes.md §1) ; sur téléphone, les panneaux passent sous l'aperçu.
@@ -19,11 +20,13 @@ export function App() {
   const [profil, setProfil] = useState<Profil>(PROFIL);
 
   // En attendant composer.ts : la composition écrite à la main, habillages manquants attribués sans répétition (RG14)
-  // parmi ceux conseillés pour la classe de l'enfant.
-  const composition = useMemo(
+  // parmi ceux conseillés pour la classe de l'enfant, puis graines posées par ↻ (RG3), perdues au rechargement.
+  const habillee = useMemo(
     () => attribuerHabillages(CAHIER.composition, CATALOGUE, profil.niveau),
     [profil.niveau],
   );
+  const [graines, setGraines] = useState<Graines>({});
+  const composition = useMemo(() => appliquerGraines(habillee, graines), [habillee, graines]);
 
   // Le livret plié est complété au multiple de 4 pages (RG22).
   const livret = format === 'A5' && assemblage === 'livret';
@@ -33,6 +36,17 @@ export function App() {
   // L'index demandé est ramené dans les bornes quand le nombre de faces change (A4 ↔ A5).
   const [indexDemande, setIndexDemande] = useState(0);
   const index = Math.min(indexDemande, faces.length - 1);
+  const pagesAffichees = activitesDesPages(faces[index].pages, (n) => pages[n - 1].missionActivites, composition);
+
+  // La graine actuelle est relue dans l'état le plus récent : deux clics rapides donnent bien deux graines.
+  const regenererActivite = (numeroMission: number, rang: number) => {
+    const mission = MISSIONS.find((m) => m.numero === numeroMission);
+    if (!mission) return;
+    setGraines((actuelles) => {
+      const config = appliquerGraines(habillee, actuelles)[numeroMission].activites[rang];
+      return regenerer(actuelles, mission, rang, config);
+    });
+  };
 
   // Le mode bascule les variables de tokens.css, définies sur :root.
   useEffect(() => {
@@ -62,7 +76,12 @@ export function App() {
           profil={profil}
         />
       </div>
-      <Panneaux profil={profil} onProfilChange={setProfil} />
+      <Panneaux
+        profil={profil}
+        onProfilChange={setProfil}
+        pagesAffichees={pagesAffichees}
+        onRegenerer={regenererActivite}
+      />
     </div>
   );
 }

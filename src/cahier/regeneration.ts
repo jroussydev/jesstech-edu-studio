@@ -1,4 +1,5 @@
 import type { ActiviteConfig, CompositionMission, Mission } from '../types.ts';
+import { rangeesDePage } from './disposition.ts';
 import { graineActivite } from './mission.ts';
 
 /** Graines posées par « Régénérer » (RG3) : numéro de mission → rang de l'activité dans la composition → graine.
@@ -28,4 +29,30 @@ export function appliquerGraines(
     };
   }
   return resultat;
+}
+
+/** Activités régénérables d'une page : `numero` est celui de la consigne (RG6), `rang` celui de l'activité dans la composition. */
+export interface ActivitesDePage {
+  page: number;
+  mission: number;
+  activites: { numero: number; rang: number }[];
+}
+
+/** Activités des pages d'une face affichée, dans l'ordre des consignes ; les pages sans activité sont omises.
+    `missionDePage` donne la mission d'une page activités, ou undefined pour les autres pages. */
+export function activitesDesPages(
+  pages: (number | null)[],
+  missionDePage: (page: number) => number | undefined,
+  composition: Record<number, CompositionMission>,
+): ActivitesDePage[] {
+  return pages.flatMap((page) => {
+    if (page === null) return [];
+    const mission = missionDePage(page);
+    const compositionMission = mission === undefined ? undefined : composition[mission];
+    if (mission === undefined || !compositionMission) return [];
+    const activites = rangeesDePage(compositionMission.disposition)
+      .flatMap((rangee) => rangee.blocs)
+      .flatMap((bloc) => (bloc.type === 'activite' ? [{ numero: bloc.numero, rang: bloc.index }] : []));
+    return [{ page, mission, activites }];
+  });
 }
