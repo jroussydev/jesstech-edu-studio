@@ -111,3 +111,20 @@ Reste à faire :
 Problèmes rencontrés :
 - Changer de classe ne change encore rien de visible : le seul labyrinthe composé (mission 4) a son habillage écrit dans le cahier, et `attribuerHabillages` ne complète que les habillages manquants.
 - La vérification à l'écran (prénom long, A4 et A5, aperçu avant impression) reste à faire.
+
+## 2026-12-04 au 2026-12-05 — Étape 6 : boutons ↻
+Fait :
+- Doc : graines régénérées gardées dans l'état de l'application, perdues au rechargement (choix a) ; RG3 (03) et panneau « Cette page » (05) mis à jour (décision du 2026-12-04).
+- `cahier/regeneration.ts` : `regenerer` (graine actuelle + 1, RG3), `appliquerGraines` (habillage, variante et paramètres inchangés), `activitesDesPages` (boutons numérotés comme les consignes, RG6). 10 tests (127 au total).
+- Feuille affichée, pages, faces et composition remontées dans `App`, qui les passe à `Apercu` et à `Panneaux`.
+- Panneau « Cette page » : un bouton ↻ par activité, regroupés sous « Page N » (deux pages par feuille en A5), libellés pour les lecteurs d'écran, phrase quand la feuille n'a pas d'activité. Le changement de graine est relu dans l'état le plus récent (deux clics rapides = deux tirages).
+
+Reste à faire :
+- Étape 7 : `composer.ts`, champ `graine` du `Cahier`, habillages tirés avec cette graine.
+- Sauvegarde du profil et des graines (navigateur ou export du JSON du cahier), à décider ensemble.
+- Configurer eslint : `npx eslint` ne trouve pas de fichier de configuration.
+- Prénom vide sans ligne d'écriture ; pages de Clara ; autres types de pages ; variante facile du labyrinthe ; favicon.
+
+Problèmes rencontrés :
+- Sur la mission 4, le labyrinthe est la 3ᵉ activité du cahier mais porte la consigne 1 : les boutons suivent les numéros des consignes (`rangeesDePage`), pas l'ordre du cahier.
+- La vérification à l'écran des étapes 5 et 6 reste à faire.

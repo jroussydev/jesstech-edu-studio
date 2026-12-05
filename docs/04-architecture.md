@@ -1,6 +1,6 @@
 # 04 — Architecture · JessTech Edu Studio V1
 
-> Version 0.8 — 04/12/2026 — statut : à valider
+> Version 0.9 — 05/12/2026 — statut : à valider
 
 ## 1. Décisions techniques
 | Décision | Choix | Pourquoi |
@@ -21,7 +21,7 @@ jesstech-edu-studio/
 ├── public/                       favicon
 ├── src/
 │   ├── main.tsx                  imports des polices et des styles
-│   ├── App.tsx                   écran unique : état des réglages et du profil, trois zones
+│   ├── App.tsx                   écran unique : état des réglages, du profil, des graines et de la feuille affichée ; pages, faces, composition ; trois zones
 │   ├── app/                      interface (Tailwind), voir 05-maquettes.md §1
 │   │   ├── EnTete.tsx            logo + titre
 │   │   ├── BarreImpression.tsx   format, couleur / noir et blanc, imprimer
@@ -39,6 +39,7 @@ jesstech-edu-studio/
 │   │   ├── habillages.ts         habillages manquants attribués sans répétition (RG14)
 │   │   ├── niveaux.ts            classe dans une plage du catalogue
 │   │   ├── profil.ts             modifications du profil par le formulaire (prénom borné, difficultés dans l'ordre du catalogue)
+│   │   ├── regeneration.ts       graines posées par ↻ (RG3), appliquées à la composition ; activités des pages affichées
 │   │   ├── assemblage.ts         pages → faces de feuille (A4, A5 feuille par jour RG21, livret RG22)
 │   │   └── controles.ts          RG7 (répétition des mots)
 │   ├── pages/                    un composant par type de page
@@ -294,7 +295,12 @@ Les étapes 3 et suivantes suivent l'ordre de construction de la maquette (`05-m
    4. ✅ Classe branchée : choix des habillages selon la classe (sans effet visible tant que le seul labyrinthe a son habillage écrit dans le cahier).
    5. ✅ Difficultés enregistrées dans le profil (utilisées par `composer.ts` à l'étape 7).
    6. ✅ Journal.
-6. **Boutons ↻** : régénération des activités de la page affichée.
+6. ✅ **Boutons ↻** : régénération des activités de la page affichée (graines gardées dans l'état de `App`, perdues au rechargement, décision du 2026-12-04) :
+   1. ✅ Doc : RG3 sans backend (03), panneau « Cette page » (05).
+   2. ✅ `cahier/regeneration.ts` : `regenerer` (graine actuelle + 1) et `appliquerGraines` (habillage inchangé), testés.
+   3. ✅ Feuille affichée, pages, faces et composition remontées dans `App` ; `Apercu` ne fait plus qu'afficher.
+   4. ✅ `activitesDesPages` (numéros des consignes, testé) et boutons ↻ dans `Panneaux`, regroupés par page en A5.
+   5. ✅ Journal.
 7. **Composition automatique du cahier** : `composer.ts` choisit les jeux de chaque mission dans le catalogue selon la classe et les difficultés de l'enfant (RG15 à RG20) et tire les variantes sans répétition (RG14, RG19). `attribuerHabillages` passe du choix dans l'ordre du catalogue à un seul tirage avec la graine du cahier (champ `graine` ajouté au type `Cahier` à cette étape, utilisé aussi par `composer.ts`), stable quand on régénère (décision du 2026-10-23). Il produit la composition sous la forme écrite à la main jusque-là (`CompositionMission`) : les pages et les générateurs n'ont rien à changer.
 
 Commits prévus (étape 3, un par sous-étape) :
