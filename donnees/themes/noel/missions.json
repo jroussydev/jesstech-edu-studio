@@ -1,0 +1,379 @@
+[
+  {
+    "numero": 1,
+    "semaine": 1,
+    "titre": "Le sapin de la forêt",
+    "mots": ["sapin"],
+    "explique": {
+      "mathieu": {
+        "texte": "Le sapin est un arbre. Ses aiguilles restent vertes tout l'hiver. À Noël, on décore un sapin avec des boules et des guirlandes.",
+        "question": "De quelle couleur est le sapin ?"
+      },
+      "clara": {
+        "texte": "Le sapin est un arbre tout vert.",
+        "question": "Montre-moi le sapin !"
+      }
+    },
+    "histoire": {
+      "mathieu": "Noël approche ! La forêt prépare une grande fête. Filou cherche le plus beau sapin. Il en trouve un, grand et tout vert : « Ce sera le sapin de la fête ! »",
+      "clara": "Filou trouve un grand sapin tout vert pour la fête."
+    },
+    "creative": {
+      "mathieu": [
+        { "type": "coloriage", "variante": "petites zones (GS)", "params": { "scene": ["sapin", "flocon"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" },
+        { "type": "repasseLettres", "variante": "capitales", "params": { "maj": "SAPIN", "min": "sapin" } }
+      ],
+      "clara": [
+        { "type": "coloriage", "variante": "grandes zones (TPS)", "params": { "scene": ["sapin"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" }
+      ]
+    },
+    "parent": {
+      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « sapin ». Pendant les jeux, nommez chaque image avec lui.",
+      "clara": "Lisez la phrase, montrez l'image et dites « sapin ». Laissez-la répéter et montrer du doigt. 5 minutes par jeu suffisent."
+    },
+    "graine": 2601
+  },
+  {
+    "numero": 2,
+    "semaine": 1,
+    "titre": "Le bonhomme de neige",
+    "mots": ["bonhommeDeNeige"],
+    "explique": {
+      "mathieu": {
+        "texte": "Le bonhomme de neige est fait avec de la neige. On roule deux grosses boules, puis on ajoute des yeux, un nez et une écharpe. Quand il fait chaud, il fond.",
+        "question": "Que faut-il pour faire un bonhomme de neige ?"
+      },
+      "clara": {
+        "texte": "Le bonhomme de neige est tout blanc.",
+        "question": "Montre-moi son nez !"
+      }
+    },
+    "histoire": {
+      "mathieu": "Il a neigé cette nuit. Filou roule deux grosses boules et fait un bonhomme de neige. Soudain, le bonhomme ouvre les yeux : « Bonjour Filou ! Je peux venir à la fête ? »",
+      "clara": "Filou fait un bonhomme de neige. Il ouvre les yeux : bonjour !"
+    },
+    "creative": {
+      "mathieu": [
+        { "type": "coloriage", "variante": "petites zones (GS)", "params": { "scene": ["bonhommeDeNeige", "sapin"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" },
+        { "type": "repasseLettres", "variante": "capitales", "params": { "maj": "BONHOMME", "min": "bonhomme" } }
+      ],
+      "clara": [
+        { "type": "coloriage", "variante": "grandes zones (TPS)", "params": { "scene": ["bonhommeDeNeige"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" }
+      ]
+    },
+    "parent": {
+      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « bonhomme de neige ». Pendant les jeux, nommez chaque image avec lui.",
+      "clara": "Lisez la phrase, montrez l'image et dites « bonhomme de neige ». Laissez-la répéter et montrer du doigt. 5 minutes par jeu suffisent."
+    },
+    "graine": 2602
+  },
+  {
+    "numero": 3,
+    "semaine": 1,
+    "titre": "La danse des flocons",
+    "mots": ["flocon"],
+    "explique": {
+      "mathieu": {
+        "texte": "Le flocon est un petit morceau de neige. Il tombe du ciel quand il fait très froid. Il est léger, et il fond dans la main.",
+        "question": "Il est chaud ou froid, le flocon ?"
+      },
+      "clara": {
+        "texte": "Le flocon tombe du ciel. Il est froid.",
+        "question": "Fais tomber les flocons avec tes doigts !"
+      }
+    },
+    "histoire": {
+      "mathieu": "Des flocons tombent du ciel. Ils dansent et tournent dans le vent. Filou tire la langue pour en attraper un. Brr, c'est froid !",
+      "clara": "Les flocons dansent. Filou en attrape un sur sa langue. Brr !"
+    },
+    "creative": {
+      "mathieu": [
+        { "type": "coloriage", "variante": "petites zones (GS)", "params": { "scene": ["flocon", "bonnet"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" },
+        { "type": "repasseLettres", "variante": "capitales", "params": { "maj": "FLOCON", "min": "flocon" } }
+      ],
+      "clara": [
+        { "type": "coloriage", "variante": "grandes zones (TPS)", "params": { "scene": ["flocon"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" }
+      ]
+    },
+    "parent": {
+      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « flocon ». S'il neige, regardez les flocons ensemble par la fenêtre.",
+      "clara": "Lisez la phrase, montrez l'image et dites « flocon ». Laissez-la répéter et montrer du doigt. S'il neige, regardez les flocons ensemble."
+    },
+    "graine": 2603
+  },
+  {
+    "numero": 4,
+    "semaine": 1,
+    "titre": "Le bonnet perdu",
+    "mots": ["bonnet"],
+    "explique": {
+      "mathieu": {
+        "texte": "Le bonnet se met sur la tête. Il garde les oreilles au chaud quand il fait froid. En hiver, on le porte avec une écharpe et des moufles.",
+        "question": "Où met-on le bonnet ?"
+      },
+      "clara": {
+        "texte": "Le bonnet tient chaud à la tête.",
+        "question": "Montre-moi ta tête !"
+      }
+    },
+    "histoire": {
+      "mathieu": "Le bonhomme de neige est triste : le vent a emporté son bonnet ! Filou cherche partout. Le bonnet est accroché dans un buisson. Filou le remet sur la tête de son ami.",
+      "clara": "Le bonhomme de neige a perdu son bonnet. Filou le retrouve !"
+    },
+    "creative": {
+      "mathieu": [
+        { "type": "coloriage", "variante": "petites zones (GS)", "params": { "scene": ["bonnet", "bonhommeDeNeige"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" },
+        { "type": "repasseLettres", "variante": "capitales", "params": { "maj": "BONNET", "min": "bonnet" } }
+      ],
+      "clara": [
+        { "type": "coloriage", "variante": "grandes zones (TPS)", "params": { "scene": ["bonnet"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" }
+      ]
+    },
+    "parent": {
+      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « bonnet ». Pendant les jeux, nommez chaque image avec lui.",
+      "clara": "Lisez la phrase, montrez l'image et dites « bonnet ». Laissez-la répéter et montrer du doigt. 5 minutes par jeu suffisent."
+    },
+    "graine": 2604
+  },
+  {
+    "numero": 5,
+    "semaine": 1,
+    "titre": "La nuit des étoiles",
+    "mots": ["etoile", "boule"],
+    "explique": {
+      "mathieu": {
+        "texte": "Les étoiles brillent dans le ciel, la nuit. À Noël, on pose une étoile en haut du sapin. La boule est ronde : on l'accroche aux branches.",
+        "question": "Où met-on l'étoile sur le sapin ?"
+      },
+      "clara": {
+        "texte": "L'étoile brille. La boule est ronde.",
+        "question": "Montre-moi l'étoile !"
+      }
+    },
+    "histoire": {
+      "mathieu": "La nuit tombe et les étoiles brillent. Filou et le bonhomme de neige décorent le sapin. Ils accrochent des boules sur les branches. Tout en haut, Filou pose une étoile dorée.",
+      "clara": "Filou met des boules sur le sapin, et une étoile tout en haut."
+    },
+    "creative": {
+      "mathieu": [
+        { "type": "coloriage", "variante": "petites zones (GS)", "params": { "scene": ["boule", "etoile"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" },
+        { "type": "repasseLettres", "variante": "capitales", "params": { "maj": "ÉTOILE", "min": "étoile" } }
+      ],
+      "clara": [
+        { "type": "coloriage", "variante": "grandes zones (TPS)", "params": { "scene": ["etoile"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" }
+      ]
+    },
+    "parent": {
+      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « étoile » et « boule ». Pendant les jeux, nommez chaque image avec lui.",
+      "clara": "Lisez la phrase, montrez l'image et dites « étoile », puis « boule ». Laissez-la répéter et montrer du doigt. 5 minutes par jeu suffisent."
+    },
+    "graine": 2605
+  },
+  {
+    "numero": 6,
+    "semaine": 2,
+    "titre": "La lettre au Père Noël",
+    "mots": ["pereNoel", "cadeau"],
+    "explique": {
+      "mathieu": {
+        "texte": "Le Père Noël a une barbe blanche et un habit rouge. Les enfants lui envoient une lettre ou un dessin. Le cadeau est emballé dans du papier, avec un nœud.",
+        "question": "De quelle couleur est l'habit du Père Noël ?"
+      },
+      "clara": {
+        "texte": "Le Père Noël apporte les cadeaux.",
+        "question": "Montre-moi le cadeau !"
+      }
+    },
+    "histoire": {
+      "mathieu": "Filou met un costume de lutin et porte sa lettre au chalet du Père Noël. Le Père Noël la lit en souriant : « Tu veux m'aider à emballer les cadeaux ? » Filou fait les plus beaux nœuds.",
+      "clara": "Le Père Noël emballe les cadeaux. Filou l'aide !"
+    },
+    "creative": {
+      "mathieu": [
+        { "type": "coloriage", "variante": "petites zones (GS)", "params": { "scene": ["pereNoel", "cadeau"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" },
+        { "type": "repasseLettres", "variante": "grandes lettres puis petites", "params": { "maj": "CADEAU", "min": "cadeau" } }
+      ],
+      "clara": [
+        { "type": "coloriage", "variante": "grandes zones (TPS)", "params": { "scene": ["cadeau"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" }
+      ]
+    },
+    "parent": {
+      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « Père Noël » et « cadeau ». Vous pouvez dessiner ensemble une lettre au Père Noël.",
+      "clara": "Lisez la phrase, montrez l'image et dites « Père Noël », puis « cadeau ». Laissez-la répéter et montrer du doigt. 5 minutes par jeu suffisent."
+    },
+    "graine": 2606
+  },
+  {
+    "numero": 7,
+    "semaine": 2,
+    "titre": "Le petit renne perdu",
+    "mots": ["renne"],
+    "explique": {
+      "mathieu": {
+        "texte": "Le renne est un vrai animal. Il vit là où il fait très froid, et il a des bois sur la tête. Dans les histoires, les rennes tirent le traîneau du Père Noël.",
+        "question": "Qu'est-ce que le renne a sur la tête ?"
+      },
+      "clara": {
+        "texte": "Le renne a des bois sur la tête.",
+        "question": "Fais les bois avec tes mains !"
+      }
+    },
+    "histoire": {
+      "mathieu": "Dans la forêt, Filou entend pleurer. C'est un petit renne perdu ! « Je ne trouve plus le chalet du Père Noël. » Filou lui montre le chemin, et le petit renne retrouve sa maman.",
+      "clara": "Un petit renne est perdu. Filou le ramène chez lui."
+    },
+    "creative": {
+      "mathieu": [
+        { "type": "coloriage", "variante": "petites zones (GS)", "params": { "scene": ["renne", "sapin"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" },
+        { "type": "repasseLettres", "variante": "grandes lettres puis petites", "params": { "maj": "RENNE", "min": "renne" } }
+      ],
+      "clara": [
+        { "type": "coloriage", "variante": "grandes zones (TPS)", "params": { "scene": ["renne"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" }
+      ]
+    },
+    "parent": {
+      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « renne ». Pendant les jeux, nommez chaque image avec lui.",
+      "clara": "Lisez la phrase, montrez l'image et dites « renne ». Laissez-la répéter et montrer du doigt. 5 minutes par jeu suffisent."
+    },
+    "graine": 2607
+  },
+  {
+    "numero": 8,
+    "semaine": 2,
+    "titre": "Le traîneau coincé",
+    "mots": ["traineau"],
+    "explique": {
+      "mathieu": {
+        "texte": "Le traîneau glisse sur la neige. Il n'a pas de roues. Le traîneau du Père Noël est tiré par des rennes.",
+        "question": "Il a des roues, le traîneau ?"
+      },
+      "clara": {
+        "texte": "Le traîneau glisse sur la neige.",
+        "question": "Fais glisser ta main comme un traîneau !"
+      }
+    },
+    "histoire": {
+      "mathieu": "Oh non ! Le traîneau du Père Noël est coincé dans la neige. Filou pousse, les rennes tirent : un, deux, trois… Le traîneau glisse à nouveau. Hourra !",
+      "clara": "Le traîneau est coincé. Filou pousse : ça glisse !"
+    },
+    "creative": {
+      "mathieu": [
+        { "type": "coloriage", "variante": "petites zones (GS)", "params": { "scene": ["traineau", "cadeau"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" },
+        { "type": "repasseLettres", "variante": "grandes lettres puis petites", "params": { "maj": "TRAÎNEAU", "min": "traîneau" } }
+      ],
+      "clara": [
+        { "type": "coloriage", "variante": "grandes zones (TPS)", "params": { "scene": ["traineau"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" }
+      ]
+    },
+    "parent": {
+      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « traîneau ». Pendant les jeux, nommez chaque image avec lui.",
+      "clara": "Lisez la phrase, montrez l'image et dites « traîneau ». Laissez-la répéter et montrer du doigt. 5 minutes par jeu suffisent."
+    },
+    "graine": 2608
+  },
+  {
+    "numero": 9,
+    "semaine": 2,
+    "titre": "Les chaussettes de Noël",
+    "mots": ["chaussette", "sucreDOrge"],
+    "explique": {
+      "mathieu": {
+        "texte": "La chaussette se met au pied. À Noël, on accroche une grande chaussette au mur. Le sucre d'orge est un bonbon rayé, rouge et blanc.",
+        "question": "De quelles couleurs est le sucre d'orge ?"
+      },
+      "clara": {
+        "texte": "La chaussette va au pied. Le sucre d'orge, c'est sucré.",
+        "question": "Montre-moi ton pied !"
+      }
+    },
+    "histoire": {
+      "mathieu": "Au chalet, Filou accroche les chaussettes de Noël, une pour chaque ami. Le Père Noël glisse un sucre d'orge dans chacune. Chut, c'est une surprise !",
+      "clara": "Filou accroche les chaussettes. Dedans, il y a des sucres d'orge !"
+    },
+    "creative": {
+      "mathieu": [
+        { "type": "coloriage", "variante": "petites zones (GS)", "params": { "scene": ["chaussette", "sucreDOrge"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" },
+        { "type": "repasseLettres", "variante": "grandes lettres puis petites", "params": { "maj": "CHAUSSETTE", "min": "chaussette" } }
+      ],
+      "clara": [
+        { "type": "coloriage", "variante": "grandes zones (TPS)", "params": { "scene": ["chaussette"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" }
+      ]
+    },
+    "parent": {
+      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « chaussette » et « sucre d'orge ». Pendant les jeux, nommez chaque image avec lui.",
+      "clara": "Lisez la phrase, montrez l'image et dites « chaussette », puis « sucre d'orge ». Laissez-la répéter et montrer du doigt. 5 minutes par jeu suffisent."
+    },
+    "graine": 2609
+  },
+  {
+    "numero": 10,
+    "semaine": 2,
+    "titre": "Le grand déguisement",
+    "mots": [],
+    "explique": {
+      "mathieu": {
+        "texte": "Tu connais maintenant 12 mots de Noël ! Montre chaque image du cahier et dis son nom.",
+        "question": "Quel mot tu préfères ?"
+      },
+      "clara": {
+        "texte": "Tu connais plein de mots de Noël ! Montre et dis : sapin, flocon, renne, cadeau.",
+        "question": "Lequel tu préfères ?"
+      }
+    },
+    "histoire": {
+      "mathieu": "C'est le soir de la fête. Filou met des bois sur sa tête et un nez rouge. Qui est-ce ? C'est Filou, déguisé en renne ! Il part retrouver ses amis au grand sapin.",
+      "clara": "Filou met des bois et un nez rouge. Coucou ! C'est Filou le renne !"
+    },
+    "creative": {
+      "mathieu": [
+        { "type": "coloriage", "variante": "petites zones (GS)", "params": { "scene": ["renne", "etoile"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" },
+        { "type": "repasseLettres", "variante": "grandes lettres puis petites", "params": { "maj": "NOËL", "min": "Noël" } }
+      ],
+      "clara": [
+        { "type": "coloriage", "variante": "grandes zones (TPS)", "params": { "scene": ["renne"] } },
+        { "type": "gommettes", "variante": "ronds sur un dessin" }
+      ]
+    },
+    "parent": {
+      "mathieu": "Montrez les images de l'imagier une par une : il dit le nom, puis vous le répétez ensemble. Félicitez-le pour tous les mots retenus.",
+      "clara": "Montrez quatre images de l'imagier et dites leur nom ensemble. Félicitez-la pour chaque mot dit ou montré."
+    },
+    "graine": 2610
+  },
+  {
+    "numero": 0,
+    "semaine": 2,
+    "titre": "La nuit de Noël",
+    "mots": [],
+    "explique": {},
+    "histoire": {
+      "mathieu": "Filou est déguisé en renne. Tous ses amis l'attendent au grand sapin pour la fête de Noël ! Mais la forêt est pleine de chemins. Aide Filou à trouver le bon.",
+      "clara": "Filou va au grand sapin. Ses amis l'attendent !"
+    },
+    "creative": {},
+    "parent": {
+      "mathieu": "À l'arrivée, demandez-lui de nommer chaque ami : bonhomme de neige, renne, Père Noël, et le sapin avec ses cadeaux.",
+      "clara": "Arrêtez-vous à chaque ami sur le chemin et dites son nom ensemble : bonhomme de neige, renne, Père Noël, sapin."
+    },
+    "graine": 2600
+  }
+]
