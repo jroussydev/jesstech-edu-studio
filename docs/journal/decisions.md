@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-05 — Cahier de Noël d'abord, par les prototypes
+Décision : les cahiers de Noël de Mathieu et Clara sont faits avant la suite de l'application, à partir des prototypes HTML (`reference/`), comme ceux de la Toussaint, pour des PDF prêts le 17/12 (vacances le 19/12). Thème Père Noël et hiver, sans élément religieux. Les données de Noël sont écrites au format de l'application (`donnees/themes/noel/theme.json`, `missions.json`, `donnees/cahiers/noel-2026-*.json`) et lues par le prototype servi par `npm run dev`. Claude rédige les brouillons des textes, relus et corrigés par Jessica. L'étape 7 (`composer.ts`) reprend après les vacances.
+Pourquoi : l'application ne sait afficher que la page activités et 3 jeux ; porter toutes les pages, 13 générateurs et le changement de thème en 12 jours est trop risqué. Les prototypes produisent déjà un cahier complet. Écrire les données au format de l'application évite de les réécrire ensuite.
+Écarté : porter tout dans l'application React avant le 17/12 ; un prototype avec ses données écrites dans le JS, à recopier plus tard.
+
 ## 2026-12-04 — Régénération des activités sans backend
 Décision : les graines écrites par « Régénérer » (↻) sont gardées dans l'état de l'application, par mission et par rang d'activité, et perdues au rechargement, comme le profil. Elles sont appliquées à la composition après l'attribution des habillages, qui ne changent donc pas. Les boutons suivent les numéros des consignes de la page (RG6) ; en A5, ils sont regroupés par page de la feuille affichée. RG3 (03) et la maquette (05) sont mises à jour.
 Pourquoi : sans backend, le navigateur ne peut pas écrire dans `donnees/cahiers/`. La sauvegarde du profil et celle des graines se décideront ensemble.

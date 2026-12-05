@@ -1,7 +1,8 @@
 # JessTech Edu Studio
 
 Générateur React de cahiers d'activités imprimables (A4/A5) pour enfants, mis en scène par Filou le renard.
-Premier objectif : les cahiers d'Halloween de Mathieu (5 ans, GS) et Clara (2 ans), à imprimer pour les vacances de la Toussaint (début le samedi 17 octobre 2026).
+Premier objectif : les cahiers d'Halloween de Mathieu (5 ans, GS) et Clara (2 ans), à imprimer pour les vacances de la Toussaint (début le samedi 17 octobre 2026). Fait, avec les prototypes.
+Objectif en cours : les cahiers de Noël de Mathieu et Clara (Père Noël et hiver, sans élément religieux), faits à partir des prototypes avec des données au format de l'application ; PDF prêts le jeudi 17 décembre 2026 (vacances le samedi 19). L'application React reprend ensuite à l'étape 7 (voir `docs/journal/decisions.md`, 2026-12-05).
 
 ## À lire avant de coder
 - `docs/README.md` : index de la documentation.
