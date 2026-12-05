@@ -158,19 +158,19 @@ function chalet(l = false) {
   <path d="M32 58 V70 M26 64 H38 M68 58 V70 M62 64 H74" stroke="${T}" stroke-width="1.8"/>`;
 }
 
-/* vb : cadre du dessin ; min, pl, art : pour les consignes (« Entoure le nombre de sapins. »). */
+/* vb : cadre du dessin ; min, pl, art, fem : pour les consignes (« Entoure toutes les étoiles. »). */
 export const OBJ = {
   sapin:           { f: sapin, vb: '0 0 100 108', min: 'sapin', pl: 'sapins', art: 'le' },
   bonhommeDeNeige: { f: (l) => bonhommeDeNeige({}, l), vb: '0 14 100 96', min: 'bonhomme de neige', pl: 'bonshommes de neige', art: 'le' },
   flocon:          { f: flocon, vb: '0 0 100 100', min: 'flocon', pl: 'flocons', art: 'le' },
   bonnet:          { f: bonnet, vb: '0 0 100 84', min: 'bonnet', pl: 'bonnets', art: 'le' },
-  etoile:          { f: etoile, vb: '0 0 100 100', min: 'étoile', pl: 'étoiles', art: "l'" },
-  boule:           { f: boule, vb: '0 -2 100 100', min: 'boule', pl: 'boules', art: 'la' },
+  etoile:          { f: etoile, vb: '0 0 100 100', min: 'étoile', pl: 'étoiles', art: "l'", fem: true },
+  boule:           { f: boule, vb: '0 -2 100 100', min: 'boule', pl: 'boules', art: 'la', fem: true },
   pereNoel:        { f: pereNoel, vb: '0 4 100 98', min: 'Père Noël', pl: 'Pères Noël', art: 'le' },
   cadeau:          { f: (l) => cadeau({}, l), vb: '0 4 100 94', min: 'cadeau', pl: 'cadeaux', art: 'le' },
   renne:           { f: (l) => renne({}, l), vb: '0 0 100 104', min: 'renne', pl: 'rennes', art: 'le' },
   traineau:        { f: traineau, vb: '0 34 100 56', min: 'traîneau', pl: 'traîneaux', art: 'le' },
-  chaussette:      { f: chaussette, vb: '0 0 100 100', min: 'chaussette', pl: 'chaussettes', art: 'la' },
+  chaussette:      { f: chaussette, vb: '0 0 100 100', min: 'chaussette', pl: 'chaussettes', art: 'la', fem: true },
   sucreDOrge:      { f: sucreDOrge, vb: '0 0 100 104', min: "sucre d'orge", pl: "sucres d'orge", art: 'le' },
   chalet:          { f: chalet, vb: '0 8 100 90', min: 'chalet', pl: 'chalets', art: 'le' },
 };
