@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dessins de Noël</title>
+<link rel="stylesheet" href="./couleurs.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--ui-bg);color:var(--ui-fg);font-family:Andika,"Trebuchet MS",Verdana,sans-serif}
+h1{margin:0 0 4px;font-size:1.3rem;color:var(--ui-accent)}
+h2{margin:24px 0 8px;font-size:1.05rem}
+.barre{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+button{font:inherit;padding:4px 12px;border-radius:999px;border:1px solid var(--ui-accent);background:transparent;color:var(--ui-fg);cursor:pointer}
+button[aria-pressed="true"]{background:var(--ui-accent);color:var(--ui-bar)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.carte{background:var(--papier);color:var(--trait);border:1px solid var(--ui-line);border-radius:10px;padding:10px}
+.carte h3{margin:0 0 6px;font-size:.95rem}
+.vues{display:flex;gap:8px;align-items:flex-end}
+.vue{flex:1;text-align:center;font-size:.7rem;color:var(--doux)}
+.vue svg{display:block;width:100%;height:90px}
+.vue.petit svg{height:28px}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.options .vue{flex:0 0 120px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="silhouette"><feFlood style="flood-color:var(--trait)"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+</defs></svg>
+<h1>Dessins de Noël</h1>
+<div class="barre">
+  <button type="button" id="couleur" aria-pressed="true">Couleur</button>
+  <button type="button" id="nb" aria-pressed="false">Noir et blanc</button>
+</div>
+<main id="planche"></main>
+<script type="module">
+import { OBJ, bonhommeDeNeige, place } from './dessins.js';
+
+const vue = (contenu, vb, legende, cls = '') =>
+  `<div class="vue ${cls}"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${legende}">${contenu}</svg>${legende}</div>`;
+
+const cartes = Object.entries(OBJ).map(([cle, o]) => `<article class="carte"><h3>${o.min} <small>(${cle})</small></h3><div class="vues">
+  ${vue(o.f(false), o.vb, 'couleur')}${vue(o.f(true), o.vb, 'à colorier')}
+  ${vue(`<g filter="url(#silhouette)">${o.f(false)}</g>`, o.vb, 'ombre')}${vue(o.f(false), o.vb, 'petit', 'petit')}
+</div></article>`).join('');
+
+const variantes = [
+  ['modèle', {}], ['sans écharpe', { echarpe: false }], ['2 boutons', { boutons: 2 }],
+  ['nez rond', { nez: 'rond' }], ['sans bras', { bras: false }],
+];
+const options = variantes.map(([nom, o]) => vue(bonhommeDeNeige(o), OBJ.bonhommeDeNeige.vb, nom)).join('');
+
+document.getElementById('planche').innerHTML = `<h2>Les dessins</h2><div class="grille">${cartes}</div>
+  <h2>Bonhomme de neige : options pour « trouve le même »</h2><div class="carte options">${options}</div>`;
+
+function choisir(id) {
+  if (id === 'nb') document.documentElement.dataset.impression = 'nb'; else delete document.documentElement.dataset.impression;
+  for (const b of document.querySelectorAll('.barre button')) b.setAttribute('aria-pressed', String(b.id === id));
+}
+for (const id of ['couleur', 'nb']) document.getElementById(id).addEventListener('click', () => choisir(id));
+// planche-dessins.html?nb : ouvre directement en noir et blanc (captures d'écran).
+if (new URLSearchParams(location.search).has('nb')) choisir('nb');
+</script>
+</body>
+</html>

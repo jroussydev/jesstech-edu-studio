@@ -1,0 +1,28 @@
+/* Couleurs du thème Noël (docs/themes/noel.md §4), pour les prototypes de Noël.
+   Mêmes variables que les prototypes d'Halloween ; les anciennes (--citrouille, --mousse)
+   pointent vers les nouvelles, pour que la mise en page des prototypes reste inchangée.
+   Le mode noir et blanc redéfinit les mêmes variables. */
+:root{
+  --ui-bg:#EAF0F2; --ui-fg:#23302A; --ui-bar:#FCFEFD; --ui-line:#C9D6D2; --ui-accent:#2F6B47;
+  --papier:#FFFFFF; --trait:#2B2A28; --bois-fonce:#6B4423; --bois:#9C6B3C; --bois-clair:#C8975A;
+  --panneau-texte:#FFF6E6; --peau:#F6D9C0;
+  --rouge:#C8382E; --sapin:#2F7D4F; --or:#E8B547; --nuit:#2D4A7A; --neige:#FFFFFF; --glace:#D6E8F5;
+  --carotte:#E57A2E; --echarpe:#4C7AB3;
+  --citrouille:var(--rouge); --mousse:var(--sapin); --violet:var(--nuit); --fantome:var(--neige);
+  --encadre:#FBF1E1; --histoire:#EAF3EC; --chemin:#E3EEF6; --doux:#5F6B66;
+  --gommette-a:var(--rouge); --gommette-b:var(--sapin); --gommette-c:var(--nuit);
+  --semaine-1:var(--sapin); --semaine-2:var(--rouge); --repere:var(--semaine-1);
+  --image-filtre:none;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--ui-bg:#151C19;--ui-fg:#E6EFEA;--ui-bar:#1F2824;--ui-line:#34433C;--ui-accent:#E8B547}
+}
+:root[data-theme="dark"]{--ui-bg:#151C19;--ui-fg:#E6EFEA;--ui-bar:#1F2824;--ui-line:#34433C;--ui-accent:#E8B547}
+:root[data-impression="nb"]{
+  --trait:#222; --bois-fonce:#333; --bois:#BDBDBD; --bois-clair:#E2E2E2; --panneau-texte:#1E1E1E; --peau:#EEEEEE;
+  --rouge:#8A8A8A; --sapin:#5E5E5E; --or:#CFCFCF; --nuit:#4A4A4A; --neige:#FFFFFF; --glace:#EBEBEB;
+  --carotte:#A8A8A8; --echarpe:#7A7A7A;
+  --encadre:#F2F2F2; --histoire:#F2F2F2; --chemin:#E8E8E8; --doux:#555;
+  --gommette-a:#666; --gommette-b:#666; --gommette-c:#666; --semaine-1:#444; --semaine-2:#444;
+  --image-filtre:grayscale(1) contrast(1.05);
+}
