@@ -1,0 +1,29 @@
+{
+  "id": "noel",
+  "titre": "Le cahier de Noël de Filou",
+  "sousTitre": "2 semaines d'aventures, de jeux et de coloriages",
+  "couverture": "couverture.jpg",
+  "couleursSemaines": ["--semaine-1", "--semaine-2"],
+  "symboleProgression": "etoile",
+  "mots": [
+    { "id": "sapin", "maj": "SAPIN", "min": "sapin", "image": "sapin" },
+    { "id": "bonhommeDeNeige", "maj": "BONHOMME DE NEIGE", "min": "bonhomme de neige", "image": "bonhommeDeNeige" },
+    { "id": "flocon", "maj": "FLOCON", "min": "flocon", "image": "flocon" },
+    { "id": "bonnet", "maj": "BONNET", "min": "bonnet", "image": "bonnet" },
+    { "id": "etoile", "maj": "ÉTOILE", "min": "étoile", "image": "etoile" },
+    { "id": "boule", "maj": "BOULE", "min": "boule", "image": "boule" },
+    { "id": "pereNoel", "maj": "PÈRE NOËL", "min": "Père Noël", "image": "pereNoel" },
+    { "id": "cadeau", "maj": "CADEAU", "min": "cadeau", "image": "cadeau" },
+    { "id": "renne", "maj": "RENNE", "min": "renne", "image": "renne" },
+    { "id": "traineau", "maj": "TRAÎNEAU", "min": "traîneau", "image": "traineau" },
+    { "id": "chaussette", "maj": "CHAUSSETTE", "min": "chaussette", "image": "chaussette" },
+    { "id": "sucreDOrge", "maj": "SUCRE D'ORGE", "min": "sucre d'orge", "image": "sucreDOrge" }
+  ],
+  "costumes": [
+    { "missions": [1, 2], "image": "filou-echarpe.png", "libelle": "Filou avec une écharpe" },
+    { "missions": [3, 4, 5], "image": "filou-bonnet.png", "libelle": "Filou avec un bonnet et des moufles" },
+    { "missions": [6, 7, 8, 9], "image": "filou-lutin.png", "libelle": "Filou en lutin" },
+    { "missions": [10, 0], "image": "filou-renne.png", "libelle": "Filou déguisé en renne" }
+  ],
+  "decorations": ["flocon", "etoile", "boule", "sucreDOrge"]
+}
