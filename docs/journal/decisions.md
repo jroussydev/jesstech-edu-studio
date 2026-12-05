@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-05 — RG14 quand le catalogue manque de formes, page créative quotidienne
+Décision : quand un jeu revient plus souvent que le catalogue n'a de formes adaptées à la classe de l'enfant, une forme peut servir à nouveau ; chaque répétition est listée dans `docs/themes/noel.md` (§5 et §6) et vérifiée par `src/donnees-noel.test.ts`, qui refuse toute autre répétition. La page créative de chaque mission (coloriage, gommettes, et mot à repasser en GS) est une habitude quotidienne (RG17) : elle garde la même forme tous les jours, hors du compte de RG14 ; seul le mot à repasser change de forme d'une semaine à l'autre.
+Pourquoi : avec 10 missions, certains jeux (ombres, intrus, compter, associer) reviennent 4 fois pour 2 ou 3 formes en GS, et en TPS seule une forme de « trouve le même » ou des « ombres » convient. Écrire les répétitions noir sur blanc les rend visibles au lieu de les laisser passer.
+Écarté : retirer ces jeux des missions (moins de jeux de vocabulaire, besoin principal de Mathieu) ; donner à Clara des formes prévues pour des classes plus grandes.
+
 ## 2026-12-05 — Cahier de Noël d'abord, par les prototypes
 Décision : les cahiers de Noël de Mathieu et Clara sont faits avant la suite de l'application, à partir des prototypes HTML (`reference/`), comme ceux de la Toussaint, pour des PDF prêts le 17/12 (vacances le 19/12). Thème Père Noël et hiver, sans élément religieux. Les données de Noël sont écrites au format de l'application (`donnees/themes/noel/theme.json`, `missions.json`, `donnees/cahiers/noel-2026-*.json`) et lues par le prototype servi par `npm run dev`. Claude rédige les brouillons des textes, relus et corrigés par Jessica. L'étape 7 (`composer.ts`) reprend après les vacances.
 Pourquoi : l'application ne sait afficher que la page activités et 3 jeux ; porter toutes les pages, 13 générateurs et le changement de thème en 12 jours est trop risqué. Les prototypes produisent déjà un cahier complet. Écrire les données au format de l'application évite de les réécrire ensuite.
