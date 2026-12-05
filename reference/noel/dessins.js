@@ -67,6 +67,85 @@ function boule(l = false) {
   <path d="M17 50 Q33 42 50 50 T83 50 M17 66 Q33 58 50 66 T83 66" fill="none" stroke="${T}" stroke-width="2.4"/>`;
 }
 
+/* ---------- Semaine 2 : chez le Père Noël ---------- */
+function pereNoel(l = false) {
+  return `<path d="M22 42 Q34 6 70 14 L84 34 Q66 24 58 42 Z" fill="${C('var(--rouge)', l)}" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="84" cy="36" r="7" fill="${C('var(--neige)', l)}" stroke="${T}" stroke-width="3"/>
+  <circle cx="50" cy="60" r="20" fill="${C('var(--peau)', l)}" stroke="${T}" stroke-width="3"/>
+  <rect x="18" y="37" width="64" height="13" rx="6.5" fill="${C('var(--neige)', l)}" stroke="${T}" stroke-width="3"/>
+  <circle cx="43" cy="57" r="2.8" fill="${T}"/><circle cx="57" cy="57" r="2.8" fill="${T}"/>
+  <path d="M28 62 Q28 96 50 98 Q72 96 72 62 Q66 74 50 74 Q34 74 28 62 Z" fill="${C('var(--neige)', l)}" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 70 Q42 63 33 70 Q42 76 50 70 Q58 76 67 70 Q58 63 50 70 Z" fill="${C('var(--neige)', l)}" stroke="${T}" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="50" cy="65" r="4" fill="${C('var(--peau)', l)}" stroke="${T}" stroke-width="2.4"/>`;
+}
+
+/* Options pour « trouve le même » : nœud, motif ('uni', 'rayures' ou 'pois'), étiquette. */
+export function cadeau(o = {}, l = false) {
+  const { noeud = true, motif = 'uni', etiquette = false } = o;
+  let s = `<rect x="14" y="42" width="72" height="52" fill="${C('var(--rouge)', l)}" stroke="${T}" stroke-width="3"/>`;
+  if (motif === 'rayures') s += `<path d="M24 42 V94 M34 42 V94 M66 42 V94 M76 42 V94" stroke="${T}" stroke-width="2.4"/>`;
+  if (motif === 'pois') for (const [x, y] of [[26, 54], [32, 80], [72, 56], [76, 82], [22, 70], [68, 72]]) {
+    s += `<circle cx="${x}" cy="${y}" r="3.6" fill="${C('var(--neige)', l)}" stroke="${T}" stroke-width="2"/>`;
+  }
+  s += `<rect x="10" y="30" width="80" height="14" fill="${C('var(--rouge)', l)}" stroke="${T}" stroke-width="3"/>
+  <rect x="44" y="30" width="12" height="64" fill="${C('var(--or)', l)}" stroke="${T}" stroke-width="2.6"/>`;
+  if (noeud) s += `<path d="M50 30 Q34 8 25 20 Q28 32 50 30 Q72 32 75 20 Q66 8 50 30 Z" fill="${C('var(--or)', l)}" stroke="${T}" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="50" cy="30" r="4" fill="${C('var(--or)', l)}" stroke="${T}" stroke-width="2.4"/>`;
+  if (etiquette) s += `<path d="M62 56 L80 52 L84 66 L66 70 Z" fill="${C('var(--neige)', l)}" stroke="${T}" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M62 56 Q58 50 56 46" fill="none" stroke="${T}" stroke-width="1.8"/><circle cx="66" cy="57" r="1.6" fill="${T}"/>`;
+  return s;
+}
+
+/* Options pour « trouve le même » : bois, nez ('rouge' ou 'noir'), collier. */
+export function renne(o = {}, l = false) {
+  const { bois = true, nez = 'rouge', collier = true } = o;
+  let s = '';
+  if (bois) {
+    const p = 'M40 32 L31 8 M34 20 L22 15 M32 13 L27 4 M60 32 L69 8 M66 20 L78 15 M68 13 L73 4';
+    s += `<path d="${p}" fill="none" stroke="${T}" stroke-width="9" stroke-linecap="round"/>
+  <path d="${p}" fill="none" stroke="${C('var(--bois-clair)', l)}" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  s += `<ellipse cx="26" cy="42" rx="11" ry="5.5" transform="rotate(-25 26 42)" fill="${C('var(--bois)', l)}" stroke="${T}" stroke-width="2.6"/>
+  <ellipse cx="74" cy="42" rx="11" ry="5.5" transform="rotate(25 74 42)" fill="${C('var(--bois)', l)}" stroke="${T}" stroke-width="2.6"/>
+  <path d="M34 36 Q50 26 66 36 Q72 56 62 76 Q56 90 50 90 Q44 90 38 76 Q28 56 34 36 Z" fill="${C('var(--bois)', l)}" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="50" cy="78" rx="13" ry="10" fill="${C('var(--bois-clair)', l)}" stroke="${T}" stroke-width="2.6"/>
+  <circle cx="42" cy="52" r="3.2" fill="${T}"/><circle cx="58" cy="52" r="3.2" fill="${T}"/>`;
+  s += nez === 'noir'
+    ? `<ellipse cx="50" cy="72" rx="5" ry="4" fill="${T}"/>`
+    : `<circle cx="50" cy="72" r="6" fill="${C('var(--rouge)', l)}" stroke="${T}" stroke-width="2.4"/>`;
+  if (collier) s += `<path d="M36 88 Q50 98 64 88" fill="none" stroke="${T}" stroke-width="9" stroke-linecap="round"/>
+  <path d="M36 88 Q50 98 64 88" fill="none" stroke="${C('var(--rouge)', l)}" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="50" cy="97" r="4.5" fill="${C('var(--or)', l)}" stroke="${T}" stroke-width="2.4"/>`;
+  return s;
+}
+
+function traineau(l = false) {
+  return `<path d="M24 84 V70 M64 84 V70" stroke="${T}" stroke-width="4"/>
+  <path d="M8 84 H80 Q94 84 92 70" fill="none" stroke="${T}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M14 72 H76 Q86 72 88 56 L88 40 Q76 42 72 52 H24 Q14 52 14 62 Z" fill="${C('var(--rouge)', l)}" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M20 63 H80" fill="none" stroke="${T}" stroke-width="2.4" stroke-dasharray="5 4"/>`;
+}
+
+function chaussette(l = false) {
+  return `<path d="M36 22 H64 V60 L80 70 Q90 78 84 88 Q78 96 66 92 L42 80 Q34 76 36 66 Z" fill="${C('var(--rouge)', l)}" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M70 64 Q76 74 70 90 M36 44 H64" fill="none" stroke="${T}" stroke-width="2.4"/>
+  <path d="M38 12 Q30 2 40 4" fill="none" stroke="${T}" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="32" y="10" width="36" height="16" rx="3" fill="${C('var(--neige)', l)}" stroke="${T}" stroke-width="3"/>`;
+}
+
+function sucreDOrge(l = false) {
+  const p = 'M42 94 V38 Q42 14 60 14 Q78 14 78 32';
+  // Rayures rouges en couleur ; à colorier, de fines barres marquent le bord de chaque rayure.
+  const rayures = l
+    ? `<path d="${p}" fill="none" stroke="${T}" stroke-width="11" stroke-dasharray="1.6 5.4"/>`
+    : `<path d="${p}" fill="none" stroke="var(--rouge)" stroke-width="11" stroke-dasharray="7 7"/>`;
+  // Cadre invisible : le filtre des ombres mesure la forme sans l'épaisseur du trait, et couperait la canne.
+  return `<rect x="30" y="2" width="60" height="104" fill="none"/>
+  <path d="${p}" fill="none" stroke="${T}" stroke-width="17" stroke-linecap="round"/>
+  <path d="${p}" fill="none" stroke="${C('var(--neige)', l)}" stroke-width="11" stroke-linecap="round"/>
+  ${rayures}`;
+}
+
 /* Arrivée de labyrinthe, n'est pas un mot du cahier. */
 function chalet(l = false) {
   return `<rect x="64" y="18" width="11" height="22" fill="${C('var(--rouge)', l)}" stroke="${T}" stroke-width="2.6"/>
@@ -87,6 +166,12 @@ export const OBJ = {
   bonnet:          { f: bonnet, vb: '0 0 100 84', min: 'bonnet', pl: 'bonnets', art: 'le' },
   etoile:          { f: etoile, vb: '0 0 100 100', min: 'étoile', pl: 'étoiles', art: "l'" },
   boule:           { f: boule, vb: '0 -2 100 100', min: 'boule', pl: 'boules', art: 'la' },
+  pereNoel:        { f: pereNoel, vb: '0 4 100 98', min: 'Père Noël', pl: 'Pères Noël', art: 'le' },
+  cadeau:          { f: (l) => cadeau({}, l), vb: '0 4 100 94', min: 'cadeau', pl: 'cadeaux', art: 'le' },
+  renne:           { f: (l) => renne({}, l), vb: '0 0 100 104', min: 'renne', pl: 'rennes', art: 'le' },
+  traineau:        { f: traineau, vb: '0 34 100 56', min: 'traîneau', pl: 'traîneaux', art: 'le' },
+  chaussette:      { f: chaussette, vb: '0 0 100 100', min: 'chaussette', pl: 'chaussettes', art: 'la' },
+  sucreDOrge:      { f: sucreDOrge, vb: '0 0 100 104', min: "sucre d'orge", pl: "sucres d'orge", art: 'le' },
   chalet:          { f: chalet, vb: '0 8 100 90', min: 'chalet', pl: 'chalets', art: 'le' },
 };
 

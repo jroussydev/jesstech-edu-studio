@@ -35,7 +35,7 @@ button[aria-pressed="true"]{background:var(--ui-accent);color:var(--ui-bar)}
 </div>
 <main id="planche"></main>
 <script type="module">
-import { OBJ, bonhommeDeNeige, place } from './dessins.js';
+import { OBJ, bonhommeDeNeige, cadeau, renne } from './dessins.js';
 
 const vue = (contenu, vb, legende, cls = '') =>
   `<div class="vue ${cls}"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${legende}">${contenu}</svg>${legende}</div>`;
@@ -45,14 +45,25 @@ const cartes = Object.entries(OBJ).map(([cle, o]) => `<article class="carte"><h3
   ${vue(`<g filter="url(#silhouette)">${o.f(false)}</g>`, o.vb, 'ombre')}${vue(o.f(false), o.vb, 'petit', 'petit')}
 </div></article>`).join('');
 
-const variantes = [
-  ['modèle', {}], ['sans écharpe', { echarpe: false }], ['2 boutons', { boutons: 2 }],
-  ['nez rond', { nez: 'rond' }], ['sans bras', { bras: false }],
+// Dessins qui ont des options pour « trouve le même » : modèle, puis une différence à la fois.
+const OPTIONS = [
+  ['Bonhomme de neige', bonhommeDeNeige, OBJ.bonhommeDeNeige.vb, [
+    ['modèle', {}], ['sans écharpe', { echarpe: false }], ['2 boutons', { boutons: 2 }],
+    ['nez rond', { nez: 'rond' }], ['sans bras', { bras: false }],
+  ]],
+  ['Cadeau', cadeau, OBJ.cadeau.vb, [
+    ['modèle', {}], ['sans nœud', { noeud: false }], ['rayures', { motif: 'rayures' }],
+    ['pois', { motif: 'pois' }], ['étiquette', { etiquette: true }],
+  ]],
+  ['Renne', renne, OBJ.renne.vb, [
+    ['modèle', {}], ['sans bois', { bois: false }], ['nez noir', { nez: 'noir' }], ['sans collier', { collier: false }],
+  ]],
 ];
-const options = variantes.map(([nom, o]) => vue(bonhommeDeNeige(o), OBJ.bonhommeDeNeige.vb, nom)).join('');
+const options = OPTIONS.map(([titre, f, vb, variantes]) =>
+  `<h2>${titre} : options pour « trouve le même »</h2><div class="carte options">${variantes.map(([nom, o]) => vue(f(o), vb, nom)).join('')}</div>`,
+).join('');
 
-document.getElementById('planche').innerHTML = `<h2>Les dessins</h2><div class="grille">${cartes}</div>
-  <h2>Bonhomme de neige : options pour « trouve le même »</h2><div class="carte options">${options}</div>`;
+document.getElementById('planche').innerHTML = `<h2>Les dessins</h2><div class="grille">${cartes}</div>${options}`;
 
 function choisir(id) {
   if (id === 'nb') document.documentElement.dataset.impression = 'nb'; else delete document.documentElement.dataset.impression;
