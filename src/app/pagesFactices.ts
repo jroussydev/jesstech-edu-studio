@@ -31,3 +31,7 @@ export const PAGES_FACTICES: PageFactice[] = [
   { titre: 'Mission finale', detail: 'la dernière ligne droite' },
   { titre: 'Bravo', detail: 'la fête de la forêt' },
 ];
+
+// Pages ajoutées au livret plié seulement.
+export const DESSINS: PageFactice = { titre: 'Mes dessins', detail: 'page libre' };
+export const QUATRIEME: PageFactice = { titre: '4ᵉ de couverture', detail: 'dos du livret' };

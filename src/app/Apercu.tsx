@@ -1,47 +1,32 @@
-import { useMemo, useState } from 'react';
-import { calculerFaces, completerLivret, libelleFace, tailleFace } from '../cahier/assemblage.ts';
-import { attribuerHabillages } from '../cahier/habillages.ts';
-import { CAHIER, CATALOGUE, MISSIONS, THEME } from '../donnees.ts';
+import { libelleFace, tailleFace } from '../cahier/assemblage.ts';
+import { MISSIONS, THEME } from '../donnees.ts';
 import { useEchelle } from '../hooks/useEchelle.ts';
 import { Face } from '../pages/Face.tsx';
 import { PageActivites } from '../pages/PageActivites.tsx';
 import { PageVide } from '../pages/PageVide.tsx';
-import type { Assemblage, Format, Profil } from '../types.ts';
-import { PAGES_FACTICES, type PageFactice } from './pagesFactices.ts';
+import type { CompositionMission, Face as FaceImprimee, Format, Profil } from '../types.ts';
+import type { PageFactice } from './pagesFactices.ts';
 import { Reduction } from './Reduction.tsx';
 
 // La feuille n'est jamais affichée à plus de 81 % de sa taille réelle (comme le prototype).
 const PLAFOND_ECHELLE = 0.81;
-
-const DESSINS: PageFactice = { titre: 'Mes dessins', detail: 'page libre' };
-const QUATRIEME: PageFactice = { titre: '4ᵉ de couverture', detail: 'dos du livret' };
 
 const BOUTON_PAGE =
   'interface-seulement rounded-full border border-ligne px-3 py-2 text-xl disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 interface ApercuProps {
   format: Format;
-  assemblage: Assemblage;
+  pages: PageFactice[];
+  faces: FaceImprimee[];
+  index: number;                        // face affichée, déjà ramenée dans les bornes
+  onIndexChange: (index: number) => void;
+  composition: Record<number, CompositionMission>;
   profil: Profil;
 }
 
-export function Apercu({ format, assemblage, profil }: ApercuProps) {
-  // En attendant composer.ts : la composition écrite à la main, habillages manquants attribués sans répétition (RG14)
-  // parmi ceux conseillés pour la classe de l'enfant.
-  const composition = useMemo(
-    () => attribuerHabillages(CAHIER.composition, CATALOGUE, profil.niveau),
-    [profil.niveau],
-  );
-  // Le livret plié est complété au multiple de 4 pages (RG22).
-  const livret = format === 'A5' && assemblage === 'livret';
-  const pages = livret ? completerLivret(PAGES_FACTICES, DESSINS, QUATRIEME) : PAGES_FACTICES;
-  const faces = calculerFaces(pages.length, format, assemblage);
+export function Apercu({ format, pages, faces, index, onIndexChange, composition, profil }: ApercuProps) {
   const { largeur, hauteur } = tailleFace(format);
   const { ref, echelle } = useEchelle(largeur, PLAFOND_ECHELLE);
-
-  // L'index demandé est ramené dans les bornes quand le nombre de faces change (A4 ↔ A5).
-  const [indexDemande, setIndexDemande] = useState(0);
-  const index = Math.min(indexDemande, faces.length - 1);
   const compteur = libelleFace(faces, index, format);
 
   // En attendant composer.ts : les pages activités composées sont rendues en vrai, les autres restent des pages de test.
@@ -61,7 +46,7 @@ export function Apercu({ format, assemblage, profil }: ApercuProps) {
         type="button"
         aria-label="Feuille précédente"
         disabled={index === 0}
-        onClick={() => setIndexDemande(index - 1)}
+        onClick={() => onIndexChange(index - 1)}
         className={BOUTON_PAGE}
       >
         ◀
@@ -79,7 +64,7 @@ export function Apercu({ format, assemblage, profil }: ApercuProps) {
         type="button"
         aria-label="Feuille suivante"
         disabled={index === faces.length - 1}
-        onClick={() => setIndexDemande(index + 1)}
+        onClick={() => onIndexChange(index + 1)}
         className={BOUTON_PAGE}
       >
         ▶
