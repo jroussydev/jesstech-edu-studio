@@ -110,7 +110,6 @@ Reste à faire :
 
 Problèmes rencontrés :
 - Changer de classe ne change encore rien de visible : le seul labyrinthe composé (mission 4) a son habillage écrit dans le cahier, et `attribuerHabillages` ne complète que les habillages manquants.
-- La vérification à l'écran (prénom long, A4 et A5, aperçu avant impression) reste à faire.
 
 ## 2026-12-04 au 2026-12-05 — Étape 6 : boutons ↻
 Fait :
@@ -118,6 +117,7 @@ Fait :
 - `cahier/regeneration.ts` : `regenerer` (graine actuelle + 1, RG3), `appliquerGraines` (habillage, variante et paramètres inchangés), `activitesDesPages` (boutons numérotés comme les consignes, RG6). 10 tests (127 au total).
 - Feuille affichée, pages, faces et composition remontées dans `App`, qui les passe à `Apercu` et à `Panneaux`.
 - Panneau « Cette page » : un bouton ↻ par activité, regroupés sous « Page N » (deux pages par feuille en A5), libellés pour les lecteurs d'écran, phrase quand la feuille n'a pas d'activité. Le changement de graine est relu dans l'état le plus récent (deux clics rapides = deux tirages).
+- Étapes 5 et 6 vérifiées à l'écran le 2026-12-05 : prénom long ajusté en A4 et en A5, boutons ↻ (habillage gardé, textes ajustés), aperçu avant impression sans débordement.
 
 Reste à faire :
 - Étape 7 : `composer.ts`, champ `graine` du `Cahier`, habillages tirés avec cette graine.
@@ -127,4 +127,3 @@ Reste à faire :
 
 Problèmes rencontrés :
 - Sur la mission 4, le labyrinthe est la 3ᵉ activité du cahier mais porte la consigne 1 : les boutons suivent les numéros des consignes (`rangeesDePage`), pas l'ordre du cahier.
-- La vérification à l'écran des étapes 5 et 6 reste à faire.
