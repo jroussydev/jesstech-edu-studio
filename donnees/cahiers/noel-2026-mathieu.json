@@ -1,0 +1,96 @@
+{
+  "id": "noel-2026-mathieu",
+  "profil": "mathieu",
+  "theme": "noel",
+  "missions": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0],
+  "format": "A4",
+  "impression": "couleur",
+  "composition": {
+    "1": {
+      "disposition": [["explique", 0], [1, 2]],
+      "activites": [
+        { "type": "ombres", "variante": "4 objets", "params": { "objets": ["sapin", "flocon", "bonnet", "etoile"] } },
+        { "type": "compter", "largeur": "demi", "variante": "jusqu'à 5", "params": { "objet": "sapin" } },
+        { "type": "labyrinthe", "largeur": "demi", "variante": "grille carrée", "params": { "arrivee": "sapin" } }
+      ]
+    },
+    "2": {
+      "disposition": [["explique", 1], [0, 2]],
+      "activites": [
+        { "type": "chercheTrouve", "largeur": "demi", "variante": "grille", "params": { "cible": "bonhommeDeNeige", "autres": ["sapin", "flocon", "bonnet"] } },
+        { "type": "motImage", "variante": "3 mots", "params": { "objets": ["bonhommeDeNeige", "sapin", "flocon"] } },
+        { "type": "suite", "largeur": "demi", "variante": "AB", "params": { "a": "bonhommeDeNeige", "b": "sapin" } }
+      ]
+    },
+    "3": {
+      "disposition": [["explique", 0], [1, 2]],
+      "activites": [
+        { "type": "intrus", "variante": "objet différent", "params": { "objet": "flocon", "intrus": "etoile" } },
+        { "type": "compter", "largeur": "demi", "variante": "jusqu'à 10", "params": { "objet": "flocon" } },
+        { "type": "labyrinthe", "largeur": "demi", "variante": "avec objets à ramasser", "params": { "arrivee": "bonhommeDeNeige", "objet": "flocon" } }
+      ]
+    },
+    "4": {
+      "disposition": [["explique", 2], [0, 1]],
+      "activites": [
+        { "type": "trouveLeMeme", "largeur": "demi", "variante": "détails fins (GS)", "params": { "objet": "bonhommeDeNeige" } },
+        { "type": "ombres", "largeur": "demi", "variante": "3 objets", "params": { "objets": ["bonnet", "bonhommeDeNeige", "sapin"] } },
+        { "type": "suite", "variante": "AAB", "params": { "a": "bonnet", "b": "flocon" } }
+      ]
+    },
+    "5": {
+      "disposition": [["explique", 0], [1, 2]],
+      "activites": [
+        { "type": "chercheTrouve", "variante": "scène en désordre", "params": { "cible": "etoile", "autres": ["boule", "flocon", "sapin"] } },
+        { "type": "motImage", "largeur": "demi", "variante": "4 mots", "params": { "objets": ["etoile", "boule", "bonnet", "flocon"] } },
+        { "type": "intrus", "largeur": "demi", "variante": "objet différent", "params": { "objet": "boule", "intrus": "flocon" } }
+      ]
+    },
+    "6": {
+      "disposition": [["explique", 0], [1, 2]],
+      "activites": [
+        { "type": "ombres", "variante": "4 objets", "params": { "objets": ["pereNoel", "cadeau", "bonhommeDeNeige", "etoile"] } },
+        { "type": "compter", "largeur": "demi", "variante": "objets en désordre ou alignés", "params": { "objet": "cadeau" } },
+        { "type": "labyrinthe", "largeur": "demi", "variante": "en forme d'objet", "params": { "arrivee": "chalet" } }
+      ]
+    },
+    "7": {
+      "disposition": [["explique", 1], [0, 2]],
+      "activites": [
+        { "type": "trouveLeMeme", "largeur": "demi", "variante": "1 parmi 4", "params": { "objet": "cadeau" } },
+        { "type": "suite", "variante": "ABB", "params": { "a": "renne", "b": "sapin" } },
+        { "type": "motImage", "largeur": "demi", "variante": "mots en script", "params": { "objets": ["renne", "cadeau", "pereNoel"] } }
+      ]
+    },
+    "8": {
+      "disposition": [["explique", 0], [1, 2]],
+      "activites": [
+        { "type": "intrus", "variante": "catégorie différente (GS)", "params": { "objets": ["boule", "etoile", "sucreDOrge"], "intrus": "traineau" } },
+        { "type": "compter", "largeur": "demi", "variante": "jusqu'à 10", "params": { "objet": "renne" } },
+        { "type": "labyrinthe", "largeur": "demi", "variante": "grille ronde", "params": { "arrivee": "traineau" } }
+      ]
+    },
+    "9": {
+      "disposition": [["explique", 1], [0, 2]],
+      "activites": [
+        { "type": "chercheTrouve", "largeur": "demi", "variante": "objets tournés", "params": { "cible": "chaussette", "autres": ["sucreDOrge", "cadeau", "boule"] } },
+        { "type": "ombres", "variante": "3 objets", "params": { "objets": ["chaussette", "sucreDOrge", "traineau"] } },
+        { "type": "suite", "largeur": "demi", "variante": "ABC", "params": { "a": "chaussette", "b": "sucreDOrge", "c": "etoile" } }
+      ]
+    },
+    "10": {
+      "disposition": [["explique", 0], [1, 2]],
+      "activites": [
+        { "type": "trouveLeMeme", "variante": "détails fins (GS)", "params": { "objet": "renne" } },
+        { "type": "motImage", "largeur": "demi", "variante": "4 mots", "params": { "objets": ["traineau", "chaussette", "sucreDOrge", "bonnet"] } },
+        { "type": "intrus", "largeur": "demi", "variante": "catégorie différente (GS)", "params": { "objets": ["pereNoel", "renne", "bonhommeDeNeige"], "intrus": "cadeau" } }
+      ]
+    },
+    "0": {
+      "disposition": [[0]],
+      "activites": [
+        { "type": "labyrinthe", "variante": "grand labyrinthe final", "params": { "arrivee": "sapin", "amis": ["bonhommeDeNeige", "renne", "pereNoel", "cadeau"] } }
+      ]
+    }
+  }
+}

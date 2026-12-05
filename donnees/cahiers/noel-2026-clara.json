@@ -1,0 +1,86 @@
+{
+  "id": "noel-2026-clara",
+  "profil": "clara",
+  "theme": "noel",
+  "missions": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0],
+  "format": "A4",
+  "impression": "couleur",
+  "composition": {
+    "1": {
+      "disposition": [["explique", 0], [1]],
+      "activites": [
+        { "type": "trouveLeMeme", "variante": "1 parmi 2 (TPS)", "params": { "objet": "sapin", "autre": "bonnet" } },
+        { "type": "cheminDoigt", "variante": "vague", "params": { "arrivee": "sapin" } }
+      ]
+    },
+    "2": {
+      "disposition": [["explique", 0], [1]],
+      "activites": [
+        { "type": "montreObjet", "variante": "parmi 2", "params": { "cible": "bonhommeDeNeige", "autres": ["sapin"] } },
+        { "type": "pointilles", "variante": "traits horizontaux", "params": { "cibles": ["bonhommeDeNeige", "bonhommeDeNeige", "bonhommeDeNeige"] } }
+      ]
+    },
+    "3": {
+      "disposition": [["explique", 0], [1]],
+      "activites": [
+        { "type": "ombres", "variante": "2 objets", "params": { "objets": ["flocon", "sapin"] } },
+        { "type": "gommettes", "variante": "quantité imposée", "params": { "objet": "flocon", "n": 3 } }
+      ]
+    },
+    "4": {
+      "disposition": [["explique", 0], [1]],
+      "activites": [
+        { "type": "trouveLeMeme", "variante": "1 parmi 2 (TPS)", "params": { "objet": "bonnet", "autre": "flocon" } },
+        { "type": "cheminDoigt", "variante": "zigzag", "params": { "arrivee": "bonnet" } }
+      ]
+    },
+    "5": {
+      "disposition": [["explique", 0], [1]],
+      "activites": [
+        { "type": "montreObjet", "variante": "parmi 4", "params": { "cible": "etoile", "autres": ["boule", "sapin", "flocon"] } },
+        { "type": "gommettes", "variante": "remplir une forme", "params": { "objet": "boule" } }
+      ]
+    },
+    "6": {
+      "disposition": [["explique", 0], [1]],
+      "activites": [
+        { "type": "trouveLeMeme", "variante": "1 parmi 2 (TPS)", "params": { "objet": "cadeau", "autre": "sapin" } },
+        { "type": "pointilles", "variante": "vagues", "params": { "cibles": ["cadeau", "cadeau", "cadeau"] } }
+      ]
+    },
+    "7": {
+      "disposition": [["explique", 0], [1]],
+      "activites": [
+        { "type": "ombres", "variante": "2 objets", "params": { "objets": ["renne", "bonhommeDeNeige"] } },
+        { "type": "cheminDoigt", "variante": "créneaux", "params": { "arrivee": "renne" } }
+      ]
+    },
+    "8": {
+      "disposition": [["explique", 0], [1]],
+      "activites": [
+        { "type": "montreObjet", "variante": "parmi 4", "params": { "cible": "traineau", "autres": ["renne", "cadeau", "sapin"] } },
+        { "type": "gommettes", "variante": "ligne de ronds à suivre", "params": { "objet": "cadeau" } }
+      ]
+    },
+    "9": {
+      "disposition": [["explique", 0], [1]],
+      "activites": [
+        { "type": "trouveLeMeme", "variante": "1 parmi 2 (TPS)", "params": { "objet": "chaussette", "autre": "sucreDOrge" } },
+        { "type": "pointilles", "variante": "ponts", "params": { "cibles": ["chaussette", "chaussette", "chaussette"] } }
+      ]
+    },
+    "10": {
+      "disposition": [["explique", 0], [1]],
+      "activites": [
+        { "type": "ombres", "variante": "2 objets", "params": { "objets": ["pereNoel", "renne"] } },
+        { "type": "montreObjet", "variante": "parmi 4", "params": { "cible": "renne", "autres": ["pereNoel", "traineau", "chaussette"] } }
+      ]
+    },
+    "0": {
+      "disposition": [[0]],
+      "activites": [
+        { "type": "cheminDoigt", "variante": "avec obstacles", "params": { "arrivee": "sapin", "amis": ["bonhommeDeNeige", "renne", "pereNoel"] } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "clara",
+  "prenom": "Clara",
+  "age": 2,
+  "niveau": "TPS",
+  "adaptations": {
+    "difficultes": ["vocabulaire", "motricite"],
+    "consigne": "orale",
+    "activitesParPage": { "A4": 2, "A5": 1 },
+    "densite": "faible",
+    "repetitionMots": 3,
+    "motAColorier": false
+  }
+}

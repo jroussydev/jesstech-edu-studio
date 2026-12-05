@@ -54,16 +54,18 @@ Les 8 jeux du prototype de Mathieu. Chaque jeu revient au plus 2 fois par semain
 
 | Mission | Disposition | Jeux (forme) |
 |---|---|---|
-| 1 | Filou + 1 / 2 et 3 | ombres (sapin, flocon, bonnet, étoile) · compter les sapins (jusqu'à 5) · labyrinthe vers le sapin |
+| 1 | Filou + 1 / 2 et 3 | ombres (4 objets : sapin, flocon, bonnet, étoile) · compter les sapins (jusqu'à 5) · labyrinthe en grille carrée vers le sapin |
 | 2 | Filou + 2 / 1 et 3 | cherche et trouve les bonshommes de neige (grille) · associer 3 images et mots · suite AB (bonhomme, sapin) |
-| 3 | Filou + 1 / 2 et 3 | intrus (objet différent : flocons et une étoile) · compter les flocons (jusqu'à 10, en désordre) · labyrinthe vers le bonhomme de neige |
-| 4 | Filou + 3 / 1 et 2 | trouve le même (bonhomme de neige : écharpe, boutons, nez, bras) · ombres (3 objets) · suite AAB (bonnet, flocon) |
-| 5 | Filou + 1 / 2 et 3 | cherche et trouve les étoiles (scène en désordre) · associer 4 images et mots · intrus (boules et un flocon) |
-| 6 | Filou + 1 / 2 et 3 | ombres (Père Noël, cadeau, bonhomme, étoile) · compter les cadeaux (alignés) · labyrinthe vers le chalet |
-| 7 | Filou + 2 / 1 et 3 | trouve le même (cadeau : nœud, rayures, pois, étiquette) · suite ABB (renne, sapin) · associer 3 images et mots |
-| 8 | Filou + 1 / 2 et 3 | intrus (catégorie différente : ce qui se met sur le sapin) · compter les rennes (jusqu'à 10) · grand labyrinthe vers le traîneau |
+| 3 | Filou + 1 / 2 et 3 | intrus (objet différent : flocons et une étoile) · compter les flocons (jusqu'à 10) · labyrinthe avec des flocons à ramasser, vers le bonhomme de neige |
+| 4 | Filou + 3 / 1 et 2 | trouve le même (détails fins : bonhomme de neige) · ombres (3 objets) · suite AAB (bonnet, flocon) |
+| 5 | Filou + 1 / 2 et 3 | cherche et trouve les étoiles (scène en désordre) · associer 4 images et mots · intrus (objet différent : boules et un flocon) |
+| 6 | Filou + 1 / 2 et 3 | ombres (4 objets : Père Noël, cadeau, bonhomme, étoile) · compter les cadeaux (en désordre ou alignés) · labyrinthe en forme d'objet vers le chalet |
+| 7 | Filou + 2 / 1 et 3 | trouve le même (1 parmi 4 : cadeau) · suite ABB (renne, sapin) · associer 3 mots en script |
+| 8 | Filou + 1 / 2 et 3 | intrus (catégorie : ce qui se met sur le sapin, et le traîneau) · compter les rennes (jusqu'à 10) · labyrinthe en grille ronde vers le traîneau |
 | 9 | Filou + 2 / 1 et 3 | cherche et trouve les chaussettes (objets tournés) · ombres (3 objets) · suite ABC (chaussette, sucre d'orge, étoile) |
-| 10 | Filou + 1 / 2 et 3 | trouve le même (renne : bois, nez, collier) · associer 4 images et mots · intrus (catégorie : les animaux) |
+| 10 | Filou + 1 / 2 et 3 | trouve le même (détails fins : renne) · associer 4 images et mots · intrus (catégorie : les personnages, et le cadeau) |
+
+Formes qui servent deux fois, faute de formes adaptées à la GS dans le catalogue : ombres (4 objets, 3 objets), intrus (objet différent, catégorie), compter (jusqu'à 10), trouve le même (détails fins), associer (4 mots).
 
 Page créative de chaque mission : scène à colorier avec gommettes, et **mot du jour à repasser en pointillés** (au lieu de « colorie les lettres ») : c'est le jeu d'écriture quotidien demandé pour la GS (RG17, `06` §8).
 
@@ -73,18 +75,20 @@ Les 6 jeux du prototype de Clara. Le jeu de motricité fine quotidien (RG17) est
 | Mission | Jeux (forme) |
 |---|---|
 | 1 | montre le même (sapin / bonnet) · chemin au doigt en vague vers le sapin |
-| 2 | montre le bonhomme de neige (parmi 4) · pointillés horizontaux vers 3 bonshommes |
-| 3 | montre l'ombre (flocon, sapin) · gommettes sur 3 flocons |
+| 2 | montre le bonhomme de neige (parmi 2) · pointillés horizontaux vers 3 bonshommes |
+| 3 | montre l'ombre (flocon, sapin) · gommettes sur 3 flocons (quantité imposée) |
 | 4 | montre le même (bonnet / flocon) · chemin au doigt en zigzag vers le bonnet |
-| 5 | montre l'étoile (parmi 4) · gommettes sur 3 boules |
+| 5 | montre l'étoile (parmi 4) · gommettes pour remplir une boule |
 | 6 | montre le même (cadeau / sapin) · pointillés en vagues vers 3 cadeaux |
 | 7 | montre l'ombre (renne, bonhomme) · chemin au doigt en créneaux vers le renne |
-| 8 | montre le traîneau (parmi 4) · gommettes sur 3 cadeaux |
+| 8 | montre le traîneau (parmi 4) · ligne de gommettes jusqu'au cadeau |
 | 9 | montre le même (chaussette / sucre d'orge) · pointillés en ponts vers 3 chaussettes |
 | 10 | montre l'ombre (Père Noël, renne) · montre le renne (parmi 4) |
 
+Formes qui reviennent, seules adaptées à la TPS dans le catalogue : montre le même (1 parmi 2, 4 fois), montre l'ombre (2 objets, 3 fois), montre… parmi 4 (3 fois).
+
 ## 7. Fin du cahier et bonus
-- **Mission finale** : Mathieu, grand labyrinthe jusqu'au grand sapin ; Clara, grand chemin au doigt avec un arrêt à chaque ami. Les amis : bonhomme de neige, renne, Père Noël, et le sapin avec ses cadeaux.
+- **Mission finale** : Mathieu, grand labyrinthe jusqu'au grand sapin ; Clara, grand chemin au doigt (« avec obstacles ») avec un arrêt à chaque ami. Les amis : bonhomme de neige, renne, Père Noël, et le sapin avec ses cadeaux.
 - **Bravo** : la fête de Noël de la forêt à colorier.
 - **Bonus à faire ensemble** : marionnettes des amis de Noël (8 pour Mathieu, 4 grandes pour Clara) et masque de Filou en renne.
 
