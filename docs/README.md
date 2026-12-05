@@ -16,6 +16,7 @@ La documentation est rangée en trois familles :
 | `05-maquettes.md` | Maquettes et références visuelles |
 | `06-catalogue-jeux.md` | Les 97 jeux : catégories, difficultés, supports, variantes ; règles RG14 à RG20 |
 | `07-feuille-de-route.md` | Parcours cible V2, idées, étapes V1 à V3 |
+| `themes/noel.md` | Contenu du cahier de Noël : histoire, mots, costumes de Filou, jeux de chaque mission pour Mathieu et Clara |
 
 ## Le journal
 | Fichier | Contenu |
