@@ -30,3 +30,4 @@ Voir `methode/README.md`.
 ## Autour de la doc
 - Données : `donnees/catalogue-jeux.json`, `donnees/themes/`
 - Prototypes de référence : `reference/` (à ouvrir dans un navigateur)
+- Filou par thème : `reference/themes/` (4 poses et une scène avec ses amis pour 8 thèmes ; voir son `LISEZMOI.md`)
