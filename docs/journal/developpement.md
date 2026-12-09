@@ -230,3 +230,15 @@ Fait :
 Reste à faire :
 - Pastilles numérotées des pages dorées encore pâles en noir et blanc (à décider).
 - Tirer les PDF définitifs du 17/12 depuis l'application.
+
+## 2026-12-09 (suite) — Étape 10 : variété et difficulté des activités
+Fait :
+- Labyrinthes : taille selon la classe (GS 7 × 9 à côté d'un bloc, 13 × 6 en pleine largeur) ; grille ronde, forme d'objet (sapin, maison) et objets à ramasser sur le bon chemin vraiment dessinés (`lib/labyrinthe.ts` : formes, `chemin`).
+- Pages création : scène tirée avec la graine de la mission (`cahier/scene.ts`) ; gommettes sur le dessin, autour ou en guirlande, à tour de rôle.
+- Chemins au doigt et pointillés : tracés tirés avec la graine (`lib/traces.ts`), toutes les formes du catalogue (spirale, colimaçon, double chemin, boucles, ronds…).
+- Cherche et trouve : scène en désordre et objets tournés différents de la grille. Compter : « jusqu'à 5 », « jusqu'à 10 » et « en désordre » enfin distincts.
+- Cahiers : plus aucune forme plus de deux fois ; cibles des pointillés de Clara variées. 399 tests verts, vérifié à l'écran (couleur et noir et blanc).
+
+Reste à faire :
+- Relire les deux cahiers imprimés, puis tirer les PDF du 17/12.
+- Un cahier d'Halloween régénéré n'est plus identique au PDF d'octobre (accepté).
