@@ -28,6 +28,15 @@ describe('paramètres des activités composées', () => {
     }
   });
 
+  it('donnent à « trouve le même » un dessin qui a des détails à comparer, de la mission s\'il y en a', () => {
+    const [m2] = avecParametres([{ type: 'trouveLeMeme', variante: '1 parmi 4' }], mission(2), THEME, creerRng(5));
+    expect(m2.params).toEqual({ objet: 'bonhommeDeNeige' });   // mission 2 : bonhomme de neige
+    for (let graine = 0; graine < 10; graine++) {
+      const [m1] = avecParametres([{ type: 'trouveLeMeme', variante: '1 parmi 4' }], mission(1), THEME, creerRng(graine));
+      expect(['bonhommeDeNeige', 'cadeau', 'renne']).toContain(m1.params?.objet);   // mission 1 : sapin, sans détails
+    }
+  });
+
   it('prennent les mots du thème pour la mission finale, qui n\'en introduit pas', () => {
     const [a] = avecParametres([{ type: 'labyrinthe', variante: 'grand labyrinthe final' }], mission(0), THEME, creerRng(3));
     expect(THEME.mots.map((w) => w.image)).toContain(a.params?.arrivee);

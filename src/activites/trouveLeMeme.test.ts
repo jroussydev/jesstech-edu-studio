@@ -2,6 +2,22 @@ import { describe, expect, it } from 'vitest';
 import { creerRng } from '../lib/rng.ts';
 import { tirerTrouveLeMeme } from './trouveLeMeme.tsx';
 
+describe('tirerTrouveLeMeme pour les dessins de Noël', () => {
+  it.each(['bonhommeDeNeige', 'cadeau', 'renne'])('%s : le modèle et trois dessins qui ont chacun un seul détail de différent', (objet) => {
+    for (let graine = 0; graine < 20; graine++) {
+      const { modele, choix } = tirerTrouveLeMeme(creerRng(graine), objet);
+      expect(choix).toHaveLength(4);
+      expect(choix.filter((o) => JSON.stringify(o) === JSON.stringify(modele))).toHaveLength(1);
+      expect(new Set(choix.map((o) => JSON.stringify(o))).size).toBe(4);
+      for (const o of choix) expect(Object.keys(o).length).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('signale un dessin sans détails à comparer', () => {
+    expect(() => tirerTrouveLeMeme(creerRng(1), 'sapin')).toThrow(/pas de détails/);
+  });
+});
+
 describe('tirerTrouveLeMeme', () => {
   it('propose le modèle et trois fantômes différents d’un seul détail', () => {
     const { modele, choix } = tirerTrouveLeMeme(creerRng(1));

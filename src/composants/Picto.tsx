@@ -9,6 +9,12 @@ const DESSINS: Record<PictoId, JSX.Element> = {
       <circle cx="24" cy="24" r="6" fill="var(--citrouille)" />
     </>
   ),
+  doigt: (
+    <>
+      <rect x="19" y="4" width="10" height="24" rx="5" fill="var(--papier)" stroke="var(--bois-fonce)" strokeWidth="2.6" />
+      <rect x="11" y="22" width="26" height="22" rx="8" fill="var(--papier)" stroke="var(--bois-fonce)" strokeWidth="2.6" />
+    </>
+  ),
   compte: (
     <>
       <circle cx="10" cy="30" r="5" fill="var(--bois-fonce)" />

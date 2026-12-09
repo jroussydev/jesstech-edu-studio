@@ -175,7 +175,7 @@ export interface ActiviteConfig {
 }
 
 export type PictoId =
-  | 'entoure' | 'compte' | 'chemin' | 'relie' | 'colorie' | 'colle'
+  | 'entoure' | 'doigt' | 'compte' | 'chemin' | 'relie' | 'colorie' | 'colle'
   | 'livre' | 'ciseaux' | 'paille' | 'bouche' | 'oreille';
 
 /** Consigne d'une activité : un pictogramme + une phrase, une seule action (RG6). */

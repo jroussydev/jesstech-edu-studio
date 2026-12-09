@@ -156,9 +156,11 @@ export function choisirJeux({ catalogue, profil, missions, cahier }: EntreeCompo
     compter(mission.semaine, jeux[mission.numero]);
   });
 
+  // RG16 vaut pour une semaine complète (5 missions) : un cahier d'essai d'une mission n'est pas averti.
   for (const semaine of [...new Set(ordinaires.map((m) => m.semaine))].sort()) {
     const vues = categoriesSemaine(semaine).size;
-    if (vues < CATEGORIES_PAR_SEMAINE) avertissements.push(`Semaine ${semaine} : ${vues} catégories au lieu de ${CATEGORIES_PAR_SEMAINE} (RG16).`);
+    const complete = ordinaires.filter((m) => m.semaine === semaine).length >= 5;
+    if (complete && vues < CATEGORIES_PAR_SEMAINE) avertissements.push(`Semaine ${semaine} : ${vues} catégories au lieu de ${CATEGORIES_PAR_SEMAINE} (RG16).`);
   }
   return { jeux, avertissements };
 }

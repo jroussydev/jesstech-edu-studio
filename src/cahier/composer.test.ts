@@ -229,6 +229,15 @@ describe('cahier composé avec les missions écrites', () => {
   });
 });
 
+describe('cahier d\'une seule mission', () => {
+  it('ne signale pas RG16, qui vaut pour une semaine complète', () => {
+    const e = entree(profilMathieuJson as Profil, cahierMathieuJson);
+    const { jeux, avertissements } = choisirJeux({ ...e, cahier: { ...e.cahier, missions: [4] } });
+    expect(Object.keys(jeux)).toEqual(['4']);
+    expect(avertissements).toEqual([]);
+  });
+});
+
 describe('cahier pour le profil du formulaire', () => {
   const mathieu = profilMathieuJson as Profil;
   const cahier = cahierMathieuJson as Cahier;
