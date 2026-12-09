@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-09 — Missions écrites gardées pour le profil enregistré seulement
+Décision : dans l'aperçu, les missions écrites à la main dans le cahier JSON sont gardées tant que la classe et les difficultés du formulaire sont celles du profil enregistré. Si l'une change, tout le cahier est composé par `composer.ts` (`cahierPourProfil`). Le nombre de jeux par page reste celui du profil enregistré.
+Pourquoi : une composition écrite pour Mathieu en GS ne convient plus à une autre classe ou à d'autres difficultés ; sans cette règle, changer le formulaire ne changerait rien à l'écran (le cahier d'Halloween n'a que la mission 4, écrite).
+Écarté : garder les missions écrites quel que soit le profil ; un bouton « composition écrite / automatique » (à revoir avec les profils enregistrés, étape 9).
+
 ## 2026-12-09 — Composition automatique : étape 7 avant Noël dans l'application
 Décision : l'étape 7 (`composer.ts`) commence maintenant, avant d'intégrer Noël dans l'application (étape 8, Mathieu d'abord). `composer.ts` choisit parmi tout le catalogue adapté à la classe ; un jeu que l'application ne sait pas encore dessiner s'affiche en zone « Jeu à venir ». Une mission écrite à la main dans le cahier JSON est gardée et compte dans les règles. Précisions de RG14 à RG20 (`06-catalogue-jeux.md` §7 bis) : la page créative compte pour RG17 ; RG20 se lit « en TPS, au plus un jeu à vivre par mission » ; une forme marquée d'une classe (« (TPS) », « (GS) ») est réservée à cette classe ; la forme de la mission finale est désignée dans le catalogue (champ `finale`) ; quand aucune combinaison ne respecte tout, RG15 est assouplie et un avertissement est rendu.
 Pourquoi : les PDF de Noël sortent des prototypes, l'application peut reprendre sans attendre les vacances ; composer d'abord évite d'écrire à la main la composition de chaque nouveau thème. Choisir dans tout le catalogue permet de respecter RG16 (5 catégories par semaine) et montre ce qui reste à porter. Les cahiers de Noël écrits à la main n'utilisent aucun jeu « à vivre » en TPS : la lecture « au plus » les garde valides.

@@ -163,3 +163,21 @@ Reste à faire :
 Problèmes rencontrés :
 - Le contour pointillé d'une police fait des traits parasites là où les lettres se chevauchent : les lettres sont dessinées trait par trait.
 - Les nouveaux dessins de Filou ne correspondaient pas aux 4 costumes prévus le 05/12 : répartition revue avec Jessica.
+
+## 2026-12-09 (suite) — Étape 7 : composition automatique du cahier
+Fait :
+- Algorithme décrit dans `06-catalogue-jeux.md` §7 bis ; étape 7 avancée avant Noël dans l'application (décision du jour).
+- Champ `graine` du `Cahier` (Halloween et Noël) ; champ `finale` du catalogue (labyrinthe, chemin au doigt).
+- `src/cahier/composer.ts` : choix des jeux (RG15 à RG18, RG20, assouplissement de RG15 avec avertissement), formes sans répétition et en progression (RG14, RG19), mission finale, disposition (RG2), `composerCahier`.
+- `src/cahier/parametres.ts` : objets du thème pour `compter`, `labyrinthe`, `trouveLeMeme`.
+- `attribuerHabillages` : ordre tiré une fois pour le cahier avec sa graine (décision du 2026-10-23).
+- Aperçu branché sur `composerCahier` ; missions écrites gardées pour le profil enregistré seulement (décision du jour) ; zone « Jeu à venir » avec le nom du jeu et sa forme. Vérifié à l'écran : GS écrit, TPS, GS avec « nombres ».
+- 195 tests verts (composition testée sur les 10 missions de Noël pour Mathieu et Clara, sans aucun avertissement).
+
+Reste à faire :
+- Étape 8 : Noël dans l'application (choix du thème, Mathieu d'abord).
+- Porter les jeux qui s'affichent en « Jeu à venir », en commençant par ceux des cahiers de Noël ; leur règle de paramètres s'ajoute dans `parametres.ts`.
+- `trouveLeMeme` de l'application dessine toujours le fantôme : lire `params.objet`.
+
+Problèmes rencontrés :
+- Les données d'Halloween n'ont que la mission 4, écrite à la main : sans la règle du profil enregistré, l'aperçu ne montrait aucun changement.
