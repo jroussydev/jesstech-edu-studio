@@ -114,6 +114,10 @@
   font-size: calc(2.2cqw * var(--kp, 1) * var(--kb, 1));
 }
 
+/* Noir et blanc : le doré des pages finale, Bravo et bonus devient un gris trop clair pour un texte blanc ;
+   l'étiquette passe sur fond noir (vérifié à l'impression, page Bonus 3). */
+:root[data-impression="nb"] .tag { background: var(--trait); }
+
 /* En-tête : panneau + prénom */
 .entete {
   flex: none;
