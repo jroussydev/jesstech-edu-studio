@@ -45,7 +45,7 @@
     "6": {
       "disposition": [["explique", 0], [1]],
       "activites": [
-        { "type": "gommettes", "variante": "ronds sur un dessin", "params": { "objet": "cadeau" } },
+        { "type": "gommettes", "variante": "ronds sur un dessin", "params": { "objet": "cadeau", "n": 2 } },
         { "type": "pointilles", "variante": "vagues", "params": { "cibles": ["cadeau", "pereNoel", "etoile"] } }
       ]
     },
@@ -64,7 +64,7 @@
       ]
     },
     "9": {
-      "disposition": [["explique", 0], [1]],
+      "disposition": [["explique", 1], [0]],
       "activites": [
         { "type": "cheminDoigt", "variante": "escalier", "params": { "arrivee": "chaussette" } },
         { "type": "pointilles", "variante": "ponts", "params": { "cibles": ["chaussette", "sucreDOrge", "boule"] } }
