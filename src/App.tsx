@@ -8,7 +8,7 @@ import { TaillePapier } from './app/TaillePapier.tsx';
 import { calculerFaces, completerLivret } from './cahier/assemblage.ts';
 import { cahierPourProfil, composerCahier } from './cahier/composer.ts';
 import { activitesDesPages, appliquerGraines, regenerer, type Graines } from './cahier/regeneration.ts';
-import { CATALOGUE, donneesDuTheme, PROFIL, type ThemeId } from './donnees.ts';
+import { cahierPour, CATALOGUE, donneesDuTheme, PROFIL, PROFILS, THEMES, type ThemeId } from './donnees.ts';
 import type { Assemblage, Format, ModeImpression, Profil } from './types.ts';
 
 // Un seul écran en trois zones (docs/05-maquettes.md §1) ; sur téléphone, les panneaux passent sous l'aperçu.
@@ -17,17 +17,23 @@ export function App() {
   const [impression, setImpression] = useState<ModeImpression>('couleur');
   const [assemblage, setAssemblage] = useState<Assemblage>('jour');
   // Le formulaire part du profil enregistré ; il n'est pas gardé au rechargement.
+  // Enfant choisi : son profil enregistré ; le formulaire part de lui et n'est pas gardé au rechargement.
+  const [enfant, setEnfant] = useState(PROFIL.id);
+  const enregistre = PROFILS.find((p) => p.id === enfant) ?? PROFIL;
   const [profil, setProfil] = useState<Profil>(PROFIL);
-  // Vacances choisies : thème, missions et cahier de l'enfant (donnees.ts).
+  // Vacances choisies : thème et missions (donnees.ts), cahier de l'enfant pour ce thème.
   const [themeId, setThemeId] = useState<ThemeId>('halloween');
-  const { theme, missions, cahier } = donneesDuTheme(themeId);
+  const { theme, missions } = donneesDuTheme(themeId);
+  // Le panneau ne propose que les thèmes qui ont un cahier pour l'enfant.
+  const themesDisponibles = (Object.keys(THEMES) as ThemeId[]).filter((id) => cahierPour(id, enfant));
+  const cahier = cahierPour(themeId, enfant)!;
 
   // Cahier composé pour le profil du formulaire (06-catalogue-jeux.md §7 bis) : missions écrites gardées tant que
   // classe et difficultés sont celles du profil enregistré, puis graines posées par ↻ (RG3), perdues au rechargement.
   const compose = useMemo(() => composerCahier(
-    { catalogue: CATALOGUE, profil, missions, cahier: cahierPourProfil(cahier, PROFIL, profil) },
+    { catalogue: CATALOGUE, profil, missions, cahier: cahierPourProfil(cahier, enregistre, profil) },
     theme,
-  ), [profil, missions, cahier, theme]);
+  ), [profil, missions, cahier, theme, enregistre]);
   useEffect(() => {
     for (const avertissement of compose.avertissements) console.warn(avertissement);
   }, [compose]);
@@ -38,6 +44,19 @@ export function App() {
   const changerTheme = (id: ThemeId) => {
     setThemeId(id);
     setGraines({});
+  };
+
+  // Un autre enfant : son profil enregistré, et un thème qui a son cahier (le même s'il existe).
+  const changerEnfant = (id: string) => {
+    const choisi = PROFILS.find((p) => p.id === id);
+    if (!choisi) return;
+    setEnfant(id);
+    setProfil(choisi);
+    setGraines({});
+    if (!cahierPour(themeId, id)) {
+      const autre = (Object.keys(THEMES) as ThemeId[]).find((t) => cahierPour(t, id));
+      if (autre) setThemeId(autre);
+    }
   };
 
   // Le livret plié est complété au multiple de 4 pages (RG22).
@@ -102,7 +121,11 @@ export function App() {
         pagesAffichees={pagesAffichees}
         onRegenerer={regenererActivite}
         theme={themeId}
+        themesDisponibles={themesDisponibles}
         onThemeChange={changerTheme}
+        enfant={enfant}
+        enfants={PROFILS}
+        onEnfantChange={changerEnfant}
       />
     </div>
   );

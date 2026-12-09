@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { costumePour } from './cahier/mission.ts';
 import {
-  CAHIER, CATALOGUE, donneesDuTheme, imageTheme, MISSIONS, PROFIL, THEME, THEMES, type ThemeId,
+  CAHIER, CAHIERS, cahierPour, CATALOGUE, donneesDuTheme, imageTheme, MISSIONS, PROFIL, PROFILS, THEME, THEMES, type ThemeId,
 } from './donnees.ts';
 import { illustrationPour } from './illustrations/index.tsx';
 
@@ -60,11 +60,14 @@ describe('cahier de Mathieu', () => {
   });
 });
 
-describe.each(Object.entries(THEMES))('données du thème %s', (id, { theme, missions, cahier }) => {
-  it('relient le thème, ses missions et le cahier de Mathieu', () => {
+describe.each(CAHIERS.map((c) => [c.id, c] as const))('cahier %s', (_, cahier) => {
+  const id = cahier.theme as ThemeId;
+  const { theme, missions } = donneesDuTheme(id);
+
+  it('relie un thème chargé, ses missions et un profil enregistré', () => {
     expect(theme.id).toBe(id);
-    expect(cahier.theme).toBe(id);
-    expect(cahier.profil).toBe(PROFIL.id);
+    expect(PROFILS.map((p) => p.id)).toContain(cahier.profil);
+    expect(cahierPour(id, cahier.profil)).toBe(cahier);
     for (const numero of cahier.missions) expect(missions.map((m) => m.numero)).toContain(numero);
   });
 
@@ -80,9 +83,11 @@ describe.each(Object.entries(THEMES))('données du thème %s', (id, { theme, mis
     for (const cle of [...images, ...theme.decorations, ...params]) expect(() => illustrationPour(cle), cle).not.toThrow();
   });
 
-  it('sont rendues par donneesDuTheme', () => {
-    expect(donneesDuTheme(id as ThemeId)).toEqual({ theme, missions, cahier });
-  });
+});
+
+it('n\'a pas de cahier d\'Halloween pour Clara', () => {
+  expect(cahierPour('halloween', 'clara')).toBeUndefined();
+  expect(Object.keys(THEMES)).toEqual(['halloween', 'noel']);
 });
 
 it('signale une image absente du thème', () => {

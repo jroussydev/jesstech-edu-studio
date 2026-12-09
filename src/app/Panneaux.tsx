@@ -25,14 +25,29 @@ interface PanneauxProps {
   pagesAffichees: ActivitesDePage[];    // activités des pages de la feuille affichée (1 en A4, jusqu'à 2 en A5)
   onRegenerer: (mission: number, rang: number) => void;
   theme: ThemeId;
+  themesDisponibles: ThemeId[];          // thèmes qui ont un cahier pour l'enfant choisi
   onThemeChange: (theme: ThemeId) => void;
+  enfant: string;
+  enfants: Profil[];                     // profils enregistrés
+  onEnfantChange: (id: string) => void;
 }
 
-export function Panneaux({ profil, onProfilChange, pagesAffichees, onRegenerer, theme, onThemeChange }: PanneauxProps) {
+export function Panneaux({
+  profil, onProfilChange, pagesAffichees, onRegenerer,
+  theme, themesDisponibles, onThemeChange, enfant, enfants, onEnfantChange,
+}: PanneauxProps) {
   return (
     <aside className="interface-seulement flex flex-col gap-6 border-ligne bg-barre p-4 lg:border-l">
       <section className="flex flex-col gap-2">
         <h2 className={TITRE}>L’enfant</h2>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="enfant">Enfant</label>
+          <select id="enfant" name="enfant" value={enfant} onChange={(e) => onEnfantChange(e.target.value)} className={CHAMP}>
+            {enfants.map((p) => (
+              <option key={p.id} value={p.id}>{p.prenom}</option>
+            ))}
+          </select>
+        </div>
         <div className="flex flex-col gap-1">
           <label htmlFor="prenom">Prénom</label>
           <input
@@ -100,7 +115,7 @@ export function Panneaux({ profil, onProfilChange, pagesAffichees, onRegenerer, 
             className={CHAMP}
           >
             {VACANCES.map((v) => (
-              <option key={v.id} value={v.id} disabled={!v.theme}>{v.libelle}</option>
+              <option key={v.id} value={v.id} disabled={!v.theme || !themesDisponibles.includes(v.theme)}>{v.libelle}</option>
             ))}
           </select>
         </div>
