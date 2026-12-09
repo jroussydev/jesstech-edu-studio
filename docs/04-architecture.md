@@ -321,7 +321,20 @@ Les étapes 3 et suivantes suivent l'ordre de construction de la maquette (`05-m
    5. Liste « Vacances » du panneau : Noël disponible ; le thème choisi est un état de `App` qui pilote les données, la composition, la page activités et `data-vacances` ; les graines ↻ repartent de zéro au changement de thème.
    6. Vérification à l'écran (cahier de Noël de Mathieu, couleur et noir et blanc) et journal.
 
-   Les pages autres que « activités » restent des pages factices (titres génériques) jusqu'à leur portage ; les jeux de Noël pas encore portés s'affichent en « Jeu à venir ». En plus du plan : « trouve le même » dessine le modèle choisi par `params.objet` (fantôme, bonhomme de neige, cadeau, renne), avec la mise en page en carré du prototype à côté d'un autre bloc et la forme TPS « montre le même » (picto `doigt`).
+   Les pages autres que « activités » restaient des pages factices jusqu'à l'étape 9 ; les jeux de Noël pas encore portés s'affichent en « Jeu à venir ». En plus du plan : « trouve le même » dessine le modèle choisi par `params.objet` (fantôme, bonhomme de neige, cadeau, renne), avec la mise en page en carré du prototype à côté d'un autre bloc et la forme TPS « montre le même » (picto `doigt`).
+9. **Cahiers de Noël imprimables depuis l'application** (commencée le 2026-12-09 ; le prototype reste la solution de secours pour les PDF du 17/12) : toutes les pages de `reference/noel/pages.js` et tous les jeux des deux cahiers portés en React, sans changer leur rendu.
+   1. Plan et décision du jour.
+   2. Choix de l'enfant dans le panneau (Mathieu, Clara) ; un thème sans cahier pour l'enfant n'est pas proposé.
+   3. `cahier/pages.ts` : liste typée des pages d'un cahier (couverture, ouverture, progression, imagiers, activités et création de chaque mission, finale, bravo, puis les pages bonus non numérotées) à la place de `pagesFactices.ts` ; l'aperçu rend chaque type, une page pas encore portée reste une page de test.
+   4. Jeux de Mathieu : `ombres`, `chercheTrouve`, `intrus`, `suite`, `motImage`.
+   5. Jeux de Clara : `montreObjet`, `gommettes`, `cheminDoigt`, `pointilles` ; formes finales du labyrinthe et du chemin au doigt.
+   6. Pages couverture, ouverture, « Mes étoiles » et imagiers.
+   7. Page « histoire et création » : scène à colorier et à décorer de gommettes, mot à repasser (lettres de `reference/noel/lettres.js`).
+   8. Mission finale et page « Bravo ».
+   9. Activité bonus : mode d'emploi, marionnettes, carte de Noël.
+   10. Vérification (PDF des deux cahiers comparés au prototype, couleur et noir et blanc) et journal.
+
+   Les textes et dessins propres à un thème (récit d'ouverture, page « Bravo », activité bonus) vont dans `theme.json` (champs facultatifs) : un thème qui ne les a pas encore garde une page de test.
 
 Commits prévus (étape 3, un par sous-étape) :
 - `feat: coquille de l'interface en trois zones`

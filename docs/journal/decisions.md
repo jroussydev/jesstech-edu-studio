@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-09 — Imprimer les cahiers de Noël depuis l'application
+Décision : l'étape 9 porte dans l'application toutes les pages et tous les jeux des cahiers de Noël de Mathieu et Clara, pour les imprimer directement. Le prototype `reference/noel/` reste la solution de secours : si l'application n'est pas prête et vérifiée le 15/12, les PDF du 17/12 viennent du prototype. Les textes et dessins propres à un thème (récit d'ouverture, page « Bravo », activité bonus) sont rangés dans `theme.json`, en champs facultatifs.
+Pourquoi : demande de Jessica ; l'application devient l'outil d'impression, sans attendre la V2 ; garder le prototype protège la date du 17/12.
+Écarté : abandonner le prototype tout de suite ; écrire ces textes en dur dans les composants (ils changent à chaque thème).
+
 ## 2026-12-09 — Piste « thèmes et amis de Filou »
 Décision : piste notée dans la feuille de route (`07` §5 quater), à concevoir après les vacances de Noël : 8 thèmes (montagne, mer, forêt, carnaval, sports d'hiver, automne, printemps, piscine) en plus d'Halloween, Noël et Pâques, chacun avec un nom simple et une période seulement indicative ; cinq amis de Filou (Pompon, Biscotte, Noisette, Barnabé, Miette) qui guident les consignes selon le type d'activité. Rien n'est codé avant.
 Pourquoi : les poses de Filou et les scènes des 8 thèmes sont prêtes (`reference/themes/`) ; des amis liés aux types d'activité donnent envie de suivre les consignes et une trame aux histoires.
