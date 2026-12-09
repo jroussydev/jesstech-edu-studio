@@ -43,7 +43,6 @@ export function jeuxPossibles(catalogue: Jeu[], niveau: Niveau, exclus: Set<stri
   return catalogue.filter((jeu) =>
     niveauDansPlage(niveau, jeu.niveaux)
     && jeu.support !== 'bricolage'
-    && (jeu.support !== 'vivre' || niveau === 'TPS')
     && !exclus.has(jeu.id)
     && formesPermises(jeu, niveau).length > 0);
 }
@@ -87,6 +86,19 @@ export function choisirJeux({ catalogue, profil, missions, cahier }: EntreeCompo
   const horsFicheSemaine = (semaine: number) => [...usagesSemaine(semaine).entries()]
     .filter(([type]) => ['decoupe', 'jeu'].includes(jeuDe.get(type)?.support ?? ''))
     .reduce((total, [, fois]) => total + fois, 0);
+  const aVivre = (jeu: Jeu | undefined) => jeu?.support === 'vivre';
+  const vivreSemaine = (semaine: number) => [...usagesSemaine(semaine).keys()].some((type) => aVivre(jeuDe.get(type)));
+
+  // RG20 : la mission qui reçoit le jeu « à vivre » de la semaine, si aucune mission écrite n'en a déjà un :
+  // la troisième de la semaine (le mercredi), ou la dernière mission non écrite si elle vient avant.
+  const missionAVivre = new Map<number, number>();
+  for (const semaine of new Set(ordinaires.map((m) => m.semaine))) {
+    if (vivreSemaine(semaine)) continue;
+    const libres = ordinaires.filter((m) => m.semaine === semaine).map((m, rang) => ({ m, rang }))
+      .filter(({ m }) => !ecrits(m.numero));
+    const choisie = libres.find(({ rang }) => rang >= 2) ?? libres[libres.length - 1];
+    if (choisie) missionAVivre.set(semaine, choisie.m.numero);
+  }
 
   const jeux: Record<number, string[]> = {};
   const avertissements: string[] = [];
@@ -103,6 +115,7 @@ export function choisirJeux({ catalogue, profil, missions, cahier }: EntreeCompo
     const vues = categoriesSemaine(mission.semaine);
     const socleFait = creatifs(mission).some((type) => socle.includes(jeuDe.get(type)?.categorie as Categorie));
     const horsFiche = horsFicheSemaine(mission.semaine);
+    const avecVivre = missionAVivre.get(mission.semaine) === mission.numero;
 
     // Rangement (§7 bis, point 2) : catégorie nouvelle dans la semaine, difficulté cochée, forme jamais servie ;
     // à égalité, l'ordre tiré avec la graine.
@@ -113,9 +126,11 @@ export function choisirJeux({ catalogue, profil, missions, cahier }: EntreeCompo
     // Souplesse 0 : toutes les règles ; 1 : deux missions de suite permises ; 2 : plus de 2 fois par semaine.
     const chercher = (souplesse: number): Jeu[] | null => {
       const permis = (jeu: Jeu) => (souplesse >= 1 || !voisins.has(jeu.id))
-        && (souplesse >= 2 || (usages.get(jeu.id) ?? 0) < MAX_PAR_SEMAINE);
+        && (souplesse >= 2 || (usages.get(jeu.id) ?? 0) < MAX_PAR_SEMAINE)
+        && (avecVivre || !aVivre(jeu));                                                                  // RG20
       const valide = (choix: Jeu[]) => {
         const categories = choix.map((j) => j.categorie);
+        if (avecVivre && !choix.some(aVivre)) return false;                                               // RG20
         if (nombre >= 2 && new Set(categories).size < 2) return false;                                   // RG16
         if (!socleFait && socle.length && !categories.some((c) => socle.includes(c))) return false;       // RG17
         if (difficultes.size && choix.filter(travaille).length < Math.ceil(nombre / 2)) return false;    // RG18
@@ -161,6 +176,7 @@ export function choisirJeux({ catalogue, profil, missions, cahier }: EntreeCompo
     const vues = categoriesSemaine(semaine).size;
     const complete = ordinaires.filter((m) => m.semaine === semaine).length >= 5;
     if (complete && vues < CATEGORIES_PAR_SEMAINE) avertissements.push(`Semaine ${semaine} : ${vues} catégories au lieu de ${CATEGORIES_PAR_SEMAINE} (RG16).`);
+    if (complete && !vivreSemaine(semaine)) avertissements.push(`Semaine ${semaine} : pas de jeu à vivre (RG20).`);
   }
   return { jeux, avertissements };
 }

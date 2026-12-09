@@ -90,14 +90,13 @@ describe.each(ENFANTS)('jeux choisis pour %s', (_, profil, cahierJson) => {
     }
   });
 
-  it('limite les jeux à découper ou à plusieurs, et les jeux à vivre (RG20)', () => {
+  it('limite les jeux à découper ou à plusieurs, et met un jeu à vivre par semaine, le mercredi (RG20)', () => {
     for (const s of [1, 2]) {
       const ids = semaine(s).flatMap((m) => jeux[m.numero]);
       expect(ids.filter((id) => ['decoupe', 'jeu'].includes(jeu(id).support)).length).toBeLessThanOrEqual(1);
-    }
-    for (const m of ordinaires) {
-      const vivre = jeux[m.numero].filter((id) => jeu(id).support === 'vivre').length;
-      expect(vivre).toBeLessThanOrEqual(profil.niveau === 'TPS' ? 1 : 0);
+      const avecVivre = semaine(s).filter((m) => jeux[m.numero].some((id) => jeu(id).support === 'vivre'));
+      expect(avecVivre).toEqual([semaine(s)[2]]);
+      expect(jeux[semaine(s)[2].numero].filter((id) => jeu(id).support === 'vivre')).toHaveLength(1);
     }
   });
 
