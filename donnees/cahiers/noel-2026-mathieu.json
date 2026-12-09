@@ -52,7 +52,7 @@
       "activites": [
         { "type": "ombres", "variante": "4 objets", "params": { "objets": ["pereNoel", "cadeau", "bonhommeDeNeige", "etoile"] } },
         { "type": "compter", "largeur": "demi", "variante": "objets en désordre ou alignés", "params": { "objet": "cadeau" } },
-        { "type": "labyrinthe", "largeur": "demi", "variante": "en forme d'objet", "params": { "arrivee": "chalet" } }
+        { "type": "labyrinthe", "largeur": "demi", "variante": "en forme d'objet", "params": { "arrivee": "chalet", "forme": "maison" } }
       ]
     },
     "7": {

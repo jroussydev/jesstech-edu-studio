@@ -1,11 +1,11 @@
-import { centre, couloirs, type Point } from '../../lib/labyrinthe.ts';
+import { casesActives, centre, couloirs, type Point } from '../../lib/labyrinthe.ts';
 import type { HabillageProps } from './habillages.ts';
 
 /** Des pierres plates le long des couloirs : une au centre de chaque case, une au milieu de chaque passage.
     Angle et forme varient avec le rang de la pierre (sans tirage : la graine ne sert qu'à la structure). */
 export function PasJaponais({ labyrinthe, grille }: HabillageProps) {
   const pierres: Point[] = [
-    ...labyrinthe.cellules.map((_, i) => centre(labyrinthe, grille, i)),
+    ...casesActives(labyrinthe).map((i) => centre(labyrinthe, grille, i)),
     ...couloirs(labyrinthe, grille).map(([a, b]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })),
   ];
   const rx = grille.cote * 0.21;
