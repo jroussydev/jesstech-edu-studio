@@ -303,16 +303,25 @@ Les étapes 3 et suivantes suivent l'ordre de construction de la maquette (`05-m
    3. ✅ Feuille affichée, pages, faces et composition remontées dans `App` ; `Apercu` ne fait plus qu'afficher.
    4. ✅ `activitesDesPages` (numéros des consignes, testé) et boutons ↻ dans `Panneaux`, regroupés par page en A5.
    5. ✅ Journal.
-7. **Composition automatique du cahier** (commencée le 2026-12-09, avant Noël dans l'application ; algorithme dans `06-catalogue-jeux.md` §7 bis) :
-   1. Conception (06 §7 bis, décision du jour).
-   2. Champ `graine` du `Cahier` (JSON d'Halloween et de Noël).
-   3. `composer.ts` : choix des jeux de chaque mission (RG15 à RG18, RG20), testé sur les 10 missions de Noël pour Mathieu et Clara.
-   4. Formes sans répétition et en progression (RG14, RG19), forme finale (champ `finale` du catalogue).
-   5. `parametres.ts` : objets du thème pour les jeux portés.
-   6. Disposition (RG2) et habillages tirés avec la graine du cahier.
-   7. Branchement dans `App` (missions écrites gardées), zone « Jeu à venir », journal.
+7. ✅ **Composition automatique du cahier** (faite le 2026-12-09, avant Noël dans l'application ; algorithme dans `06-catalogue-jeux.md` §7 bis) :
+   1. ✅ Conception (06 §7 bis, décision du jour).
+   2. ✅ Champ `graine` du `Cahier` (JSON d'Halloween et de Noël).
+   3. ✅ `composer.ts` : choix des jeux de chaque mission (RG15 à RG18, RG20), testé sur les 10 missions de Noël pour Mathieu et Clara.
+   4. ✅ Formes sans répétition et en progression (RG14, RG19), forme finale (champ `finale` du catalogue).
+   5. ✅ `parametres.ts` : objets du thème pour les jeux portés.
+   6. ✅ Disposition (RG2) et habillages tirés avec la graine du cahier.
+   7. ✅ Branchement dans `App` (missions écrites gardées pour le profil enregistré, décision du 2026-12-09), zone « Jeu à venir », journal.
 
    `composer.ts` choisit les jeux de chaque mission dans le catalogue selon la classe et les difficultés de l'enfant (RG15 à RG20) et tire les variantes sans répétition (RG14, RG19). `attribuerHabillages` passe du choix dans l'ordre du catalogue à un seul tirage avec la graine du cahier (champ `graine` ajouté au type `Cahier` à cette étape, utilisé aussi par `composer.ts`), stable quand on régénère (décision du 2026-10-23). Il produit la composition sous la forme écrite à la main jusque-là (`CompositionMission`) : les pages et les générateurs n'ont rien à changer.
+8. **Noël dans l'application** (Mathieu d'abord ; Clara quand l'application saura choisir un profil) :
+   1. Plan de l'étape (ce paragraphe).
+   2. `donnees.ts` charge tous les thèmes : `donneesDuTheme(id)` rend le thème, ses missions, le cahier de l'enfant et ses images (`import.meta.glob` sur `donnees/themes/*/images/`). `donnees.ts` reste le seul fichier qui lit `donnees/`.
+   3. Couleurs du thème : `tokens.css` redéfinit ses variables sous `[data-theme="noel"]` (valeurs de `reference/noel/couleurs.css`) ; le mode noir et blanc garde la priorité (règle « aucune couleur en dur »).
+   4. Dessins de Noël portés de `reference/noel/dessins.js` dans `src/illustrations/` et inscrits dans `ILLUSTRATIONS` ; un test vérifie que chaque mot de chaque thème a son dessin.
+   5. Liste « Vacances » du panneau : Noël disponible ; le thème choisi est un état de `App` qui pilote les données, la composition, la page activités et `data-theme` ; les graines ↻ repartent de zéro au changement de thème.
+   6. Vérification à l'écran (cahier de Noël de Mathieu, couleur et noir et blanc) et journal.
+
+   Les pages autres que « activités » restent des pages factices (titres génériques) jusqu'à leur portage ; les jeux de Noël pas encore portés s'affichent en « Jeu à venir ».
 
 Commits prévus (étape 3, un par sous-étape) :
 - `feat: coquille de l'interface en trois zones`
