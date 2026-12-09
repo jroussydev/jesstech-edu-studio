@@ -2,7 +2,7 @@
   "id": "noel",
   "titre": "Le cahier de Noël de Filou",
   "sousTitre": "2 semaines d'aventures, de jeux et de coloriages",
-  "couverture": "couverture.jpg",
+  "couverture": "filou-noel-bonnet.png",
   "couleursSemaines": ["--semaine-1", "--semaine-2"],
   "symboleProgression": "etoile",
   "mots": [
@@ -20,10 +20,9 @@
     { "id": "sucreDOrge", "maj": "SUCRE D'ORGE", "min": "sucre d'orge", "image": "sucreDOrge" }
   ],
   "costumes": [
-    { "missions": [1, 2], "image": "filou-echarpe.png", "libelle": "Filou avec une écharpe" },
-    { "missions": [3, 4, 5], "image": "filou-bonnet.png", "libelle": "Filou avec un bonnet et des moufles" },
-    { "missions": [6, 7, 8, 9], "image": "filou-lutin.png", "libelle": "Filou en lutin" },
-    { "missions": [10, 0], "image": "filou-renne.png", "libelle": "Filou déguisé en renne" }
+    { "missions": [1, 2, 3, 4, 5], "image": "filou-noel-echarpe.png", "libelle": "Filou avec une écharpe verte et une clochette" },
+    { "missions": [6, 7, 8, 9, 10], "image": "filou-noel-cadeau.png", "libelle": "Filou avec un cadeau et un sucre d'orge" },
+    { "missions": [0], "image": "filou-noel-pull-couronne.png", "libelle": "Filou en pull de Noël avec une couronne" }
   ],
   "decorations": ["flocon", "etoile", "boule", "sucreDOrge"]
 }

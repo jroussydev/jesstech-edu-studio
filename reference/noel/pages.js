@@ -25,7 +25,9 @@ const etoileDessin = (l) => `<svg viewBox="${OBJ.etoile.vb}" preserveAspectRatio
 /** Toutes les pages du cahier : [{ html, label, numerotee }]. */
 export function composer({ theme, missions, cahier, profil, image }){
   const PRENOM = profil.prenom, id = profil.id;
-  const costume = n => image(theme.costumes.find(c=>c.missions.includes(n)).image);
+  const costumeDe = n => theme.costumes.find(c=>c.missions.includes(n));
+  const costume = n => image(costumeDe(n).image);
+  const filou = n => `<img src="${costume(n)}" alt="${costumeDe(n).libelle}">`;
   const mission = n => missions.find(m=>m.numero===n);
   const motTheme = k => theme.mots.find(m=>m.id===k);
   const ctx = n => ({ filou: costume(n), mots: theme.mots.map(m=>m.id), niveau: profil.niveau });
@@ -40,7 +42,7 @@ export function composer({ theme, missions, cahier, profil, image }){
   function pageCouverture(num){
     return `<div class="page couverture" id="p${num}"><div class="feuille">
       <div class="panneau"><h2>${theme.titre}</h2><p class="sous-titre">${theme.sousTitre}</p></div>
-      <div class="illustration"><img src="${image(theme.couverture)}" alt="Filou le petit renard dans la forêt enneigée"></div>
+      <div class="illustration"><img src="${image(theme.couverture)}" alt="Filou le petit renard avec un bonnet de Père Noël"></div>
       <div class="appartient">Ce cahier appartient à<b>${PRENOM}</b></div></div></div>`;
   }
   function pageOuverture(num){
@@ -53,7 +55,7 @@ export function composer({ theme, missions, cahier, profil, image }){
         <div class="etape"><span class="n">2</span>${picto('colorie')}<span>Je fais les jeux de la mission.</span></div>
         <div class="etape"><span class="n">3</span>${etoileDessin(false)}<span>Je colorie mon étoile, page 3.</span></div>
       </div>
-      <div class="ouv-bas"><img src="${costume(1)}" alt="Filou avec une écharpe">${pourAdulte(tout_petit
+      <div class="ouv-bas">${filou(1)}${pourAdulte(tout_petit
         ? `une mission par jour, du lundi au vendredi. Lisez tout à voix haute et faites avec ${PRENOM}. Quelques minutes par page suffisent : arrêtez dès que l'enfant se lasse.`
         : `une mission par jour, du lundi au vendredi. Lisez les encadrés à voix haute, l'enfant n'a pas besoin de savoir lire. La mission finale se fait à la fin de la deuxième semaine.`)}</div>`);
   }
@@ -81,7 +83,7 @@ export function composer({ theme, missions, cahier, profil, image }){
     const { disposition, activites } = cahier.composition[m.numero];
     const ex = m.explique[id];
     const mots = m.mots.map(motTheme);
-    const explique = `<aside class="explique"><div class="haut"><img src="${costume(m.numero)}" alt="Filou"><div><h3>Filou t'explique</h3>
+    const explique = `<aside class="explique"><div class="haut">${filou(m.numero)}<div><h3>Filou t'explique</h3>
         ${mots.length ? `<div class="mot">${mots.map(w=>`<span class="maj">${w.maj}</span><span class="min">${w.min}</span>`).join('')}</div>` : ''}</div></div>
         <p>${ex.texte}</p>${ex.question ? `<p class="question">${ex.question}</p>` : ''}</aside>`;
     let k=0;
@@ -145,7 +147,7 @@ export function composer({ theme, missions, cahier, profil, image }){
     s+=dessin('sapin',62,74,78,150,true)+dessin('etoile',86,52,30,30,true)+dessin('bonhommeDeNeige',4,140,56,80,true)+dessin('renne',146,132,52,64,true)
       +dessin('pereNoel',18,64,44,44,true)+dessin('cadeau',140,198,36,32,true)+dessin('cadeau',64,204,30,26,true)+dessin('flocon',150,64,24,24,true)+dessin('flocon',170,96,16,16,true);
     return feuilleP(num, `<div class="panneau" style="text-align:center"><span class="tag">Mission accomplie</span><h2>Bravo ${PRENOM} !</h2></div>
-      <aside class="bravo"><img src="${costume(0)}" alt="Filou déguisé en renne"><p>Grâce à toi, Filou a retrouvé tous ses amis au grand sapin. Joyeux Noël ! N'oublie pas de colorier ton étoile dorée.</p></aside>
+      <aside class="bravo">${filou(0)}<p>Grâce à toi, Filou a retrouvé tous ses amis au grand sapin. Joyeux Noël ! N'oublie pas de colorier ton étoile dorée.</p></aside>
       <div class="zones"><section class="zone">${consigne(1,'colorie','Colorie la fête de Noël de la forêt.')}<div class="contenu">${svg(200,240,s,'La fête à colorier')}</div></section></div>`, '--repere:var(--or)');
   }
 

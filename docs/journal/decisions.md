@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-09 — Dessins définitifs de Filou pour Noël
+Décision : les 4 poses de Filou dessinées par Jessica remplacent les costumes prévus et la couverture provisoire. Bonnet de Père Noël sur la couverture, écharpe pour la semaine 1 (et l'ouverture), cadeau pour la semaine 2, pull avec couronne pour la mission finale et Bravo (`docs/themes/noel.md` §3, `theme.json`). La couverture montre Filou en entier sur un fond de neige (`object-fit: contain`). Les images provisoires sont retirées du dépôt.
+Pourquoi : les dessins sont prêts avant le 17/12 ; une pose par semaine garde un repère simple pour l'enfant. Bravo prend le costume de la mission 0 : le type `Theme` n'a pas à changer.
+Écarté : garder les 4 costumes de la décision du 05/12 (écharpe, bonnet, lutin, renne), qui n'ont pas été dessinés ; ajouter au type `Theme` un champ réservé à l'image de Bravo.
+
 ## 2026-12-09 — Piste du format A6 en livret de poche
 Décision : le format A6 en livret de poche est noté comme piste pour la V2 (`07-feuille-de-route.md` §5 ter), avec des polices choisies par thème. Rien n'est codé avant l'étape 7 ; le cahier des charges (01) et l'analyse fonctionnelle (03) seront mis à jour quand la piste sera validée.
 Pourquoi : un livret de Noël de 16 pages en A6 a été fait à la main pour Noël 2026, hors de l'application (Playwrite FR Trad pour les titres, Playpen Sans pour le texte), en plus des cahiers du prototype. Le format de poche mérite d'être proposé, mais l'objectif reste les PDF du 17/12.

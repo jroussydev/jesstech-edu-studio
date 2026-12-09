@@ -92,6 +92,9 @@ body{margin:0;background:var(--ui-bg);color:var(--ui-fg);font-family:Andika,"Tre
 .sous-titre{margin:.6cqw 0 0;font-size:calc(3cqw * var(--kp,1) * var(--kb,1));font-weight:700}
 .illustration{flex:1;min-height:0;border:.5cqw solid var(--bois-fonce);border-radius:3cqw;overflow:hidden}
 .illustration img{width:100%;height:100%;object-fit:cover;object-position:52% 50%;display:block;filter:var(--image-filtre)}
+/* Couverture de Noël : Filou détouré, posé en entier sur un fond de neige */
+.couverture .illustration{background:var(--glace)}
+.couverture .illustration img{object-fit:contain;padding:4cqw}
 .appartient{text-align:center;font-size:calc(3.2cqw * var(--kp,1) * var(--kb,1))}
 .appartient b{display:block;margin-top:.6cqw;font-family:Grandstander,Andika,sans-serif;font-size:calc(8cqw * var(--kp,1) * var(--kb,1));color:var(--bois-fonce)}
 

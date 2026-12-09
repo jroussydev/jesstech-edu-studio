@@ -1,6 +1,6 @@
 # Thème Noël · cahiers de Mathieu et Clara
 
-> Version 0.2 — 05/12/2026 — statut : validé
+> Version 0.3 — 09/12/2026 — statut : validé
 > Entrées : décision du 2026-12-05, prototypes `reference/apercu-cahier-mathieu.html` et `reference/apercu-cahier-clara.html`, `06-catalogue-jeux.md` §7 (RG14 à RG20) et §8.
 > Même structure que le cahier d'Halloween : couverture, ouverture, « Mes étoiles », imagier, 10 missions (5 par semaine) en double page, mission finale, bravo, activité bonus. Noël du Père Noël et de l'hiver, sans élément religieux.
 
@@ -35,15 +35,17 @@ Choisis pour être connus d'un enfant de 2 à 5 ans et dessinables avec des form
 
 Dessins en plus, qui ne sont pas des mots du cahier : le **chalet du Père Noël** (arrivée de labyrinthe, comme le moulin d'Halloween). Décorations semées dans les impasses des labyrinthes : flocon, étoile, boule, sucre d'orge.
 
-## 3. Filou et la couverture (à dessiner par Jessica)
-| Missions | Costume |
-|---|---|
-| 1, 2 | Filou avec une écharpe |
-| 3, 4, 5 | Filou avec un bonnet et des moufles |
-| 6 à 9 | Filou en lutin |
-| 10, finale, bravo, masque | Filou déguisé en renne (bois et nez rouge) |
+## 3. Filou et la couverture
+Dessins définitifs de Jessica (09/12/2026), ligne « Noël enchanté » de la planche « Les fêtes de l'année » : originaux et LISEZMOI dans `reference/noel/filou/`, copies dans `donnees/themes/noel/images/`.
 
-Couverture : Filou dans la forêt enneigée, devant un sapin. En attendant les dessins, le prototype affiche des images provisoires.
+| Pages | Filou |
+|---|---|
+| Couverture | avec le bonnet de Père Noël (`filou-noel-bonnet.png`) |
+| Ouverture, missions 1 à 5 (semaine 1) | avec l'écharpe verte et la clochette (`filou-noel-echarpe.png`) |
+| Missions 6 à 10 (semaine 2), marionnette | avec un cadeau et un sucre d'orge (`filou-noel-cadeau.png`) |
+| Mission finale, Bravo | en pull de Noël avec la couronne (`filou-noel-pull-couronne.png`) |
+
+Le masque du bonus reste Filou en renne, dessiné en SVG. Les dessins font environ 430 à 650 px de large : nets en vignette, un peu justes pour la couverture A4 (une version en meilleure résolution est à prévoir pour les prochains cahiers).
 
 ## 4. Couleurs
 Mêmes variables que le prototype, nouvelles valeurs : rouge de Noël à la place de l'orange, vert sapin pour la mousse, or gardé, bleu nuit, neige blanche. Semaine 1 en vert sapin, semaine 2 en rouge. Le mode noir et blanc reste celui du prototype.
@@ -100,4 +102,4 @@ Formes qui reviennent, seules adaptées à la TPS dans le catalogue : montre le 
 
 ## 9. Validation
 Validés par Jessica le 05/12/2026 : l'histoire et les titres, les 12 mots, les 4 costumes de Filou, le mot du jour à repasser (Mathieu) et les jeux de chaque mission (§5 et §6).
-Reste à fixer : la date à laquelle les dessins de Filou et la couverture seront prêts (images provisoires d'ici là).
+Le 09/12/2026 : dessins définitifs de Filou reçus ; ils remplacent les 4 costumes prévus au §3 (écharpe, bonnet et moufles, lutin, renne) et la couverture provisoire.
