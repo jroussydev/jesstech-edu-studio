@@ -143,3 +143,23 @@ Reste à faire :
 
 Problèmes rencontrés :
 - Avec 10 missions, certains jeux reviennent plus souvent que le catalogue n'a de formes adaptées à la GS ou à la TPS : répétitions listées dans `noel.md` et vérifiées par le test.
+
+## 2026-12-09 — Cahiers de Noël : jeux de Clara, Filou, mot à repasser
+Fait :
+- Reprise après une pause : état des lieux (étapes 5 et 6 déjà faites le 04/12), journal du 05/12 rattrapé.
+- Feuille de route v0.4 : piste du format A6 en livret de poche, avec des polices par thème (décision du jour).
+- Permissions de Claude Code dans `.claude/settings.local.json` (commandes sans risque autorisées, `rm`, `git push`, `git reset`, `git rebase`, `npm install` refusés).
+- Prototype de Noël : les 4 jeux qui manquaient à Clara (montre l'objet, gommettes, chemins au doigt, pointillés). Plus aucun « Jeu à venir ».
+- Consignes au doigt pour les ombres et « montre le même » en TPS.
+- Dessins définitifs de Filou (bonnet, écharpe, cadeau, pull avec couronne) à la place des images provisoires (décision du jour, `noel.md` §3).
+- Mot à repasser en vrais pointillés, tracé trait par trait (`reference/noel/lettres.js`), avec un point vert au départ de chaque trait.
+
+Reste à faire :
+- Relecture complète des deux cahiers, en couleur et en noir et blanc.
+- Impression test le 16/12, PDF le 17/12 (connexion internet nécessaire pour les polices Google Fonts).
+- Dessins de Filou en meilleure résolution pour les prochaines couvertures.
+- Après les vacances : étape 7 (`composer.ts`, champ `graine` du `Cahier`).
+
+Problèmes rencontrés :
+- Le contour pointillé d'une police fait des traits parasites là où les lettres se chevauchent : les lettres sont dessinées trait par trait.
+- Les nouveaux dessins de Filou ne correspondaient pas aux 4 costumes prévus le 05/12 : répartition revue avec Jessica.
