@@ -285,7 +285,7 @@ L'ordre du tableau est celui du catalogue.
 | RG17 | **Socle par niveau** : en GS, chaque mission contient un jeu d'écriture ou de graphisme ; en TPS, chaque mission contient un jeu de motricité fine. |
 | RG18 | **Priorité aux difficultés cochées** : au moins la moitié des jeux d'une mission travaillent une difficulté cochée, sans dépasser 2 jeux de la même catégorie par mission. |
 | RG19 | **Progression** : au sein d'un jeu, les variantes sont classées du plus simple au plus difficile et tirées dans cet ordre au fil des missions. |
-| RG20 | **Supports** : le cahier contient surtout des fiches ; au plus un jeu « à découper » ou « à plusieurs » par semaine ; en TPS, au plus un jeu « à vivre » par mission (pas de jeu « à vivre » dans la page activités à partir de la PS). |
+| RG20 | **Supports** : le cahier contient surtout des fiches ; au plus un jeu « à découper » ou « à plusieurs » par semaine ; **un jeu « à vivre » par semaine, pour toutes les classes** (un moment de jeu avec l'adulte, sans fiche : comptine, souffle…), au milieu de la semaine, jamais deux dans la même mission (décision du 2026-12-09). |
 
 ### 7 bis. Composition automatique (`src/cahier/composer.ts`)
 Fonction pure : catalogue + profil + thème + missions + cahier (avec sa graine) → composition de chaque mission (`CompositionMission`), sous la forme écrite à la main jusque-là. Même graine, même profil = même cahier (RG3).
@@ -294,16 +294,16 @@ Fonction pure : catalogue + profil + thème + missions + cahier (avec sa graine)
 - Une mission **écrite à la main** dans le cahier JSON est gardée telle quelle (comme « Verrouiller », `07` §1) ; ses jeux, formes et habillages comptent pour RG14 à RG20.
 - La **page créative** de la mission (`missions.json`, `creative`) compte pour RG17 : le mot à repasser (EC) est le jeu d'écriture quotidien de la GS, les gommettes de la scène (MF) le jeu de motricité fine de la TPS. Ses jeux ne sont pas repris dans la page activités, et restent hors du compte de RG14 (décision du 2026-12-05).
 
-**1. Jeux possibles.** Ceux dont la plage de classes contient la classe de l'enfant, sauf les jeux « bricolage » (l'activité bonus est à part) et ceux de la page créative de l'enfant. Les jeux « à vivre » ne sont possibles qu'en TPS (RG20). Tout le catalogue est possible, même un jeu que l'application ne sait pas encore dessiner : sa zone affiche « Jeu à venir ».
+**1. Jeux possibles.** Ceux dont la plage de classes contient la classe de l'enfant, sauf les jeux « bricolage » (l'activité bonus est à part) et ceux de la page créative de l'enfant. Les jeux « à vivre » sont possibles à toutes les classes (RG20). Tout le catalogue est possible, même un jeu que l'application ne sait pas encore dessiner : sa zone affiche « Jeu à venir ».
 
 **2. Missions ordinaires**, dans l'ordre du cahier. Nombre de jeux : `activitesParPage` du profil pour le format du cahier. Les jeux sont choisis ensemble pour la mission, parmi les jeux possibles rangés ainsi : d'abord ceux d'une catégorie pas encore vue dans la semaine (RG16), puis ceux qui travaillent une difficulté cochée (RG18), puis ceux qui ont encore une forme jamais servie (RG14) ; à égalité, l'ordre est tiré avec la graine. On garde la première combinaison qui respecte :
 - RG15 : le jeu a servi moins de 2 fois dans la semaine et pas dans la mission précédente ;
 - RG16 : au moins 2 catégories dans la mission ;
 - RG17 : si la page créative ne le fait pas déjà, un jeu d'écriture ou de graphisme (EC, GR) en GS, de motricité fine (MF) en TPS ;
 - RG18 : au moins la moitié des jeux travaillent une difficulté cochée (si le profil en a), au plus 2 jeux de la même catégorie ;
-- RG20 : au plus un jeu « à découper » ou « à plusieurs » par semaine ; en TPS, au plus un jeu « à vivre » par mission.
+- RG20 : au plus un jeu « à découper » ou « à plusieurs » par semaine ; un jeu « à vivre » par semaine : si aucune mission écrite de la semaine n'en a, la troisième mission de la semaine (le mercredi), ou la dernière non écrite si elle vient avant, en contient exactement un ; les autres missions n'en ont pas.
 
-Si aucune combinaison ne convient, la règle RG15 est assouplie (d'abord « pas deux missions de suite », puis « 2 fois par semaine ») et un **avertissement** est rendu avec la composition. Les 5 catégories par semaine (RG16) sont visées par le rangement ; si elles manquent, un avertissement aussi.
+Si aucune combinaison ne convient, la règle RG15 est assouplie (d'abord « pas deux missions de suite », puis « 2 fois par semaine ») et un **avertissement** est rendu avec la composition. Les 5 catégories par semaine (RG16) sont visées par le rangement ; si elles manquent, un avertissement aussi, de même pour une semaine complète sans jeu « à vivre ».
 
 **3. Formes (RG14, RG19).** Pour chaque jeu, dans l'ordre des missions : la première forme du catalogue (de la plus simple à la plus difficile) qui n'a pas encore servi dans le cahier. Une forme marquée d'une classe entre parenthèses (« 1 parmi 2 (TPS) », « détails fins (GS) », « cursive (fin GS) ») est réservée à cette classe. La forme de la mission finale (`finale` dans le catalogue) n'est jamais prise ailleurs. Quand toutes les formes ont servi, un nouveau tour commence : la graine de l'activité, différente, change les paramètres.
 

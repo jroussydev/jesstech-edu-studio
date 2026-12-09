@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-09 — Un jeu « à vivre » par semaine, pour toutes les classes
+Décision : RG20 change (`06-catalogue-jeux.md` §7). Chaque semaine contient un jeu « à vivre » (comptine avec les gestes, souffle…), pour toutes les classes et plus seulement en TPS, au milieu de la semaine. Les cahiers de Noël de Mathieu et Clara en reçoivent un par semaine, à la place d'une fiche dont la catégorie reste couverte ailleurs dans la semaine. Les comptines sont rangées dans le thème (`theme.json`).
+Pourquoi : les parents prennent rarement le temps de jouer avec leur enfant ; une fois par semaine, un jeu sans fiche à faire ensemble les y invite. Pour Clara, cela apporte aussi la 5e catégorie de la semaine (RG16).
+Écarté : garder les jeux « à vivre » à la TPS ; en mettre un par mission (trop pour l'adulte) ; ajouter un jeu sur fiche (« tri ») pour RG16.
+
 ## 2026-12-09 — Imprimer les cahiers de Noël depuis l'application
 Décision : l'étape 9 porte dans l'application toutes les pages et tous les jeux des cahiers de Noël de Mathieu et Clara, pour les imprimer directement. Le prototype `reference/noel/` reste la solution de secours : si l'application n'est pas prête et vérifiée le 15/12, les PDF du 17/12 viennent du prototype. Les textes et dessins propres à un thème (récit d'ouverture, page « Bravo », activité bonus) sont rangés dans `theme.json`, en champs facultatifs.
 Pourquoi : demande de Jessica ; l'application devient l'outil d'impression, sans attendre la V2 ; garder le prototype protège la date du 17/12.
