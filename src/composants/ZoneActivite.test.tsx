@@ -56,9 +56,14 @@ describe('PageActivites, mission 4 de Mathieu', () => {
     expect(zones[0]).toContain('>Arrivée<');
   });
 
-  it('fait compter 7 fantômes parmi 5, 8 et 7, comme le PDF imprimé', () => {
+  // Depuis l'étape 10, « jusqu'à 10 » fait vraiment compter de 6 à 10 (le PDF imprimé en octobre en avait 7, tirés de 4 à 7).
+  it('fait compter de 6 à 10 fantômes, le bon nombre parmi les trois proposés', () => {
     expect(zones[2]).toContain('Entoure le nombre de fantômes.');
-    expect(zones[2].match(/viewBox="0 0 100 110"/g)).toHaveLength(7);
-    expect([...zones[2].matchAll(/font-size="23"[^>]*>(\d+)</g)].map((r) => r[1])).toEqual(['5', '8', '7']);
+    const fantomes = zones[2].match(/viewBox="0 0 100 110"/g)?.length ?? 0;
+    expect(fantomes).toBeGreaterThanOrEqual(6);
+    expect(fantomes).toBeLessThanOrEqual(10);
+    const nombres = [...zones[2].matchAll(/font-size="23"[^>]*>(\d+)</g)].map((r) => Number(r[1]));
+    expect(nombres).toHaveLength(3);
+    expect(nombres).toContain(fantomes);
   });
 });

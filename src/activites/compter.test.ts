@@ -31,4 +31,29 @@ describe('tirerCompter', () => {
   it('est reproductible', () => {
     expect(tirerCompter(creerRng(7))).toEqual(tirerCompter(creerRng(7)));
   });
+
+  it('suit la forme : jusqu’à 5, jusqu’à 10, ou en désordre', () => {
+    for (let graine = 1; graine <= 50; graine++) {
+      const petit = tirerCompter(creerRng(graine), "jusqu'à 5");
+      expect(petit.nombre).toBeGreaterThanOrEqual(2);
+      expect(petit.nombre).toBeLessThanOrEqual(5);
+      expect([...petit.choix].sort((a, b) => a - b)).toEqual([petit.nombre - 1, petit.nombre, petit.nombre + 1]);
+
+      const grand = tirerCompter(creerRng(graine), "jusqu'à 10");
+      expect(grand.nombre).toBeGreaterThanOrEqual(6);
+      expect(grand.nombre).toBeLessThanOrEqual(10);
+      expect(grand.positions).toHaveLength(grand.nombre);
+      expect(new Set(grand.choix).size).toBe(3);
+      expect(grand.choix).toContain(grand.nombre);
+
+      const desordre = tirerCompter(creerRng(graine), 'objets en désordre ou alignés');
+      expect(desordre.nombre).toBeGreaterThanOrEqual(5);
+      expect(desordre.positions).toHaveLength(desordre.nombre);
+      expect(desordre.choix).toContain(desordre.nombre);
+      desordre.positions.forEach((p, i) => {
+        expect(p.x + desordre.taille).toBeLessThanOrEqual(200);
+        for (const q of desordre.positions.slice(i + 1)) expect(Math.hypot(p.x - q.x, p.y - q.y)).toBeGreaterThanOrEqual(desordre.taille);
+      });
+    }
+  });
 });

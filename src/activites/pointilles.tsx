@@ -9,6 +9,7 @@ import type { Generateur } from './registre.ts';
 const X0 = 60;
 const X1 = 236;
 const AMPLITUDE = 15;
+const COURBES_SERREES = ['spirales', 'boucles', 'ronds'];   // tirets plus courts : la forme reste lisible
 
 export const pointilles: Generateur = {
   type: 'pointilles',
@@ -29,7 +30,7 @@ export const pointilles: Generateur = {
           return (
             <g key={i}>
               <ImageFilou href={ctx.filou} x={4} y={y} largeur={40} hauteur={46} />
-              <path d={d} fill="none" stroke="var(--bois-fonce)" strokeWidth="3" strokeDasharray="7 6" strokeLinecap="round" />
+              <path d={d} fill="none" stroke="var(--bois-fonce)" strokeWidth="3" strokeDasharray={COURBES_SERREES.includes(config.variante) ? '4 4' : '7 6'} strokeLinecap="round" />
               <circle cx={debut.x} cy={debut.y} r="4.5" fill="var(--sapin)" />
               <Dessin cle={cle} x={248} y={y + 6} largeur={44} hauteur={44} />
             </g>

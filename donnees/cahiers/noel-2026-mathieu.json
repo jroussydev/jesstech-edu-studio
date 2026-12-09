@@ -50,7 +50,7 @@
     "6": {
       "disposition": [["explique", 0], [1, 2]],
       "activites": [
-        { "type": "ombres", "variante": "4 objets", "params": { "objets": ["pereNoel", "cadeau", "bonhommeDeNeige", "etoile"] } },
+        { "type": "pointilles", "variante": "boucles", "params": { "cibles": ["pereNoel", "cadeau", "etoile"] } },
         { "type": "compter", "largeur": "demi", "variante": "objets en désordre ou alignés", "params": { "objet": "cadeau" } },
         { "type": "labyrinthe", "largeur": "demi", "variante": "en forme d'objet", "params": { "arrivee": "chalet", "forme": "maison" } }
       ]
@@ -82,7 +82,7 @@
     "10": {
       "disposition": [["explique", 0], [1, 2]],
       "activites": [
-        { "type": "trouveLeMeme", "variante": "détails fins (GS)", "params": { "objet": "renne" } },
+        { "type": "pointilles", "variante": "spirales", "params": { "cibles": ["renne", "sapin", "flocon"] } },
         { "type": "motImage", "largeur": "demi", "variante": "4 mots", "params": { "objets": ["traineau", "chaussette", "sucreDOrge", "bonnet"] } },
         { "type": "intrus", "largeur": "demi", "variante": "catégorie différente (GS)", "params": { "objets": ["pereNoel", "renne", "bonhommeDeNeige"], "intrus": "cadeau" } }
       ]

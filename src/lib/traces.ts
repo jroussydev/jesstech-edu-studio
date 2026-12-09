@@ -163,7 +163,7 @@ export const POINTILLES: Record<string, (rng: Rng, l: Ligne) => string> = {
   spirales: (rng, { x0, x1, y, amplitude }) => {
     const n = entier(rng, 2, 3);
     const w = (x1 - x0) / n;
-    return Array.from({ length: n }, (_, k) => spirale(rng, x0 + (k + 0.5) * w, y, Math.min(amplitude, w / 2 - 4), 2)).join(' ');
+    return Array.from({ length: n }, (_, k) => spirale(rng, x0 + (k + 0.5) * w, y, Math.min(amplitude, w / 2 - 4), 4)).join(' ');
   },
 };
 

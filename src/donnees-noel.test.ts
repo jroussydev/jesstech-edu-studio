@@ -27,19 +27,18 @@ const MOTS = THEME.mots.map((m) => m.id);
 // Dessins du thème qui ne sont pas des mots du cahier (arrivée de labyrinthe).
 const DESSINS = [...MOTS, 'chalet'];
 
-// Formes qui reviennent faute de formes adaptées à la classe dans le catalogue (noel.md §5 et §6).
+// Formes qui reviennent deux fois, faute d'autres formes adaptées à la classe dans le catalogue (noel.md §5 et §6) :
+// le contenu change (dessins et tirages de la graine), jamais plus de deux fois (étape 10, décision du 2026-12-09).
 // Toute autre répétition est une erreur (RG14).
 const REPETITIONS: Record<string, Record<string, number>> = {
   mathieu: {
-    'ombres/4 objets': 2,
     'ombres/3 objets': 2,
     "compter/jusqu'à 10": 2,
-    'trouveLeMeme/détails fins (GS)': 2,
-    'motImage/4 mots': 2,
+    'motImage/4 mots': 2,          // lire des mots : le cœur de la GS
   },
   clara: {
-    'trouveLeMeme/1 parmi 2 (TPS)': 4,
-    'ombres/2 objets': 3,
+    'trouveLeMeme/1 parmi 2 (TPS)': 2,
+    'ombres/2 objets': 2,
     'montreObjet/parmi 4': 2,
   },
 };

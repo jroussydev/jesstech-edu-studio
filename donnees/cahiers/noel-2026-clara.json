@@ -45,7 +45,7 @@
     "6": {
       "disposition": [["explique", 0], [1]],
       "activites": [
-        { "type": "trouveLeMeme", "variante": "1 parmi 2 (TPS)", "params": { "objet": "cadeau", "autre": "sapin" } },
+        { "type": "gommettes", "variante": "ronds sur un dessin", "params": { "objet": "cadeau" } },
         { "type": "pointilles", "variante": "vagues", "params": { "cibles": ["cadeau", "pereNoel", "etoile"] } }
       ]
     },
@@ -66,14 +66,14 @@
     "9": {
       "disposition": [["explique", 0], [1]],
       "activites": [
-        { "type": "trouveLeMeme", "variante": "1 parmi 2 (TPS)", "params": { "objet": "chaussette", "autre": "sucreDOrge" } },
+        { "type": "cheminDoigt", "variante": "escalier", "params": { "arrivee": "chaussette" } },
         { "type": "pointilles", "variante": "ponts", "params": { "cibles": ["chaussette", "sucreDOrge", "boule"] } }
       ]
     },
     "10": {
       "disposition": [["explique", 0], [1]],
       "activites": [
-        { "type": "ombres", "variante": "2 objets", "params": { "objets": ["pereNoel", "renne"] } },
+        { "type": "ombres", "variante": "3 objets", "params": { "objets": ["pereNoel", "renne", "traineau"] } },
         { "type": "montreObjet", "variante": "parmi 4", "params": { "cible": "renne", "autres": ["pereNoel", "traineau", "chaussette"] } }
       ]
     },
