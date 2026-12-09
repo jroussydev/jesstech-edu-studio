@@ -90,6 +90,33 @@ describe('tirages des jeux de Mathieu', () => {
     }
   });
 
+  it('« cherche et trouve » : la scène en désordre éparpille des dessins de tailles différentes, sans chevauchement', () => {
+    for (let graine = 0; graine < 20; graine++) {
+      for (const demi of [true, false]) {
+        const { largeur, hauteur, dessins } = tirerChercheTrouve(creerRng(graine), demi, 'etoile', ['sapin', 'boule'], 'scène en désordre');
+        expect(dessins.length).toBeGreaterThan(demi ? 16 : 21);   // plus de dessins que la grille
+        expect([3, 4, 5]).toContain(dessins.filter((d) => d.cle === 'etoile').length);
+        expect(new Set(dessins.map((d) => Math.round(d.taille))).size).toBeGreaterThan(3);
+        dessins.forEach((d, i) => {
+          expect(d.x).toBeGreaterThanOrEqual(0);
+          expect(d.y + d.taille).toBeLessThanOrEqual(hauteur);
+          expect(d.x + d.taille).toBeLessThanOrEqual(largeur);
+          for (const e of dessins.slice(i + 1)) {
+            expect(Math.hypot(d.x + d.taille / 2 - e.x - e.taille / 2, d.y + d.taille / 2 - e.y - e.taille / 2)).toBeGreaterThanOrEqual((d.taille + e.taille) / 2 * 0.9);
+          }
+        });
+      }
+    }
+  });
+
+  it('« cherche et trouve » : les objets tournés le sont dans tous les sens, la grille à peine', () => {
+    const tournes = tirerChercheTrouve(creerRng(8), true, 'etoile', ['sapin', 'boule'], 'objets tournés').dessins;
+    expect(tournes.some((d) => Math.abs(d.angle) > 60)).toBe(true);
+    expect(tournes.some((d) => d.miroir)).toBe(true);
+    const grille = tirerChercheTrouve(creerRng(8), true, 'etoile', ['sapin', 'boule'], 'grille').dessins;
+    expect(grille.every((d) => Math.abs(d.angle) <= 15 && !d.miroir)).toBe(true);
+  });
+
   it('« suite » répète le motif et propose la bonne réponse parmi 3', () => {
     const { suite, reponses } = tirerSuite(creerRng(4), 'aab', { a: 'bonnet', b: 'flocon' }, ['bonnet', 'flocon', 'sapin', 'renne']);
     expect(suite).toEqual(['bonnet', 'bonnet', 'flocon', 'bonnet', 'bonnet']);
