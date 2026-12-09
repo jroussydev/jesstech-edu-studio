@@ -14,6 +14,52 @@ export function Boite({ x, y, largeur, hauteur }: BoiteProps) {
   return <rect x={x} y={y} width={largeur} height={hauteur} rx="8" fill="var(--encadre)" stroke="var(--bois-fonce)" strokeWidth="1.6" />;
 }
 
+/** Point de départ ou d'arrivée d'un trait à relier. */
+export function Point({ x, y }: { x: number; y: number }) {
+  return <circle cx={x} cy={y} r="4" fill="var(--bois-fonce)" />;
+}
+
+const GOMMETTES = ['var(--gommette-a)', 'var(--gommette-b)', 'var(--gommette-c)'];
+
+/** Rond pointillé où coller une gommette ; la couleur tourne entre les trois gommettes du thème. */
+export function Rond({ x, y, rayon, rang, trait = 2 }: { x: number; y: number; rayon: number; rang: number; trait?: number }) {
+  const couleur = GOMMETTES[rang % 3];
+  return (
+    <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={rayon} fill={couleur} fillOpacity=".16" stroke={couleur} strokeWidth={trait} strokeDasharray="4 3" />
+  );
+}
+
+/** Texte des dessins d'activité (Andika gras, couleur du trait). */
+export function Texte({ x, y, taille, ancre = 'middle', children }: { x: number; y: number; taille: number; ancre?: 'start' | 'middle' | 'end'; children: string | number }) {
+  return (
+    <text x={x} y={y} textAnchor={ancre} fontSize={taille} fontWeight="700" fill={TRAIT} fontFamily="Andika, sans-serif">
+      {children}
+    </text>
+  );
+}
+
+/** Chemin à suivre au doigt : une large route claire, des pointillés au milieu, un point de départ vert. */
+export function Route({ d, largeur }: { d: string; largeur: number }) {
+  const [, x, y] = /^M(\S+) (\S+)/.exec(d) ?? [];
+  return (
+    <>
+      <path d={d} fill="none" stroke="var(--chemin)" strokeWidth={largeur} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke="var(--bois-fonce)" strokeWidth="2.6" strokeDasharray="7 7" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={x} cy={y} r="6" fill="var(--sapin)" stroke={TRAIT} strokeWidth="2" />
+    </>
+  );
+}
+
+/** Ligne de séparation entre la question et les réponses. */
+export function Separateur({ x1, y1, x2, y2, epaisseur = 2.4 }: { x1: number; y1: number; x2: number; y2: number; epaisseur?: number }) {
+  return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--bois-fonce)" strokeWidth={epaisseur} strokeLinecap="round" />;
+}
+
+/** Filou dans le costume de la mission, placé dans un dessin d'activité. */
+export function ImageFilou({ href, x, y, largeur, hauteur }: { href: string; x: number; y: number; largeur: number; hauteur: number }) {
+  return <image href={href} x={x} y={y} width={largeur} height={hauteur} preserveAspectRatio="xMidYMid meet" style={{ filter: 'var(--image-filtre)' }} />;
+}
+
 /** Nombre à entourer, dans sa case (« compter »). */
 export function Chiffre({ x, y, valeur }: { x: number; y: number; valeur: number }) {
   return (

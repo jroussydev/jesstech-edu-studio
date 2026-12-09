@@ -34,7 +34,7 @@ export function ZoneActivite({ numero, config, graine, contexte }: ZoneActiviteP
 
   return (
     <section className="zone">
-      <Consigne numero={numero} consigne={generateur.consigne(config)} />
+      <Consigne numero={numero} consigne={generateur.consigne(config, contexte.profil)} />
       <div className="contenu">{generateur.rendre(config, { ...contexte, rng })}</div>
     </section>
   );

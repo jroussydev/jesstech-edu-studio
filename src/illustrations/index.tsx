@@ -18,6 +18,7 @@ export interface Illustration {
   singulier: string;
   pluriel: string;
   article: 'le' | 'la' | "l'";
+  feminin?: boolean;    // pour l'article élidé : « toutes les étoiles »
 }
 
 // Rempli au fil des activités portées (étape 4).
@@ -42,6 +43,7 @@ export const ILLUSTRATIONS: Record<string, Illustration> = {
     singulier: 'araignée',
     pluriel: 'araignées',
     article: "l'",
+    feminin: true,
   },
   bonbon: {
     dessiner: (aColorier) => <Bonbon aColorier={aColorier} />,
@@ -76,7 +78,7 @@ export const ILLUSTRATIONS: Record<string, Illustration> = {
   bonhommeDeNeige: { dessiner: (c) => <BonhommeDeNeige aColorier={c} />, viewBox: '0 14 100 96', singulier: 'bonhomme de neige', pluriel: 'bonshommes de neige', article: 'le' },
   flocon: { dessiner: (c) => <Flocon aColorier={c} />, viewBox: '0 0 100 100', singulier: 'flocon', pluriel: 'flocons', article: 'le' },
   bonnet: { dessiner: (c) => <Bonnet aColorier={c} />, viewBox: '0 0 100 84', singulier: 'bonnet', pluriel: 'bonnets', article: 'le' },
-  etoile: { dessiner: (c) => <Etoile aColorier={c} />, viewBox: '0 0 100 100', singulier: 'étoile', pluriel: 'étoiles', article: "l'" },
+  etoile: { dessiner: (c) => <Etoile aColorier={c} />, viewBox: '0 0 100 100', singulier: 'étoile', pluriel: 'étoiles', article: "l'", feminin: true },
   boule: { dessiner: (c) => <Boule aColorier={c} />, viewBox: '0 -2 100 100', singulier: 'boule', pluriel: 'boules', article: 'la' },
   pereNoel: { dessiner: (c) => <PereNoel aColorier={c} />, viewBox: '0 4 100 98', singulier: 'Père Noël', pluriel: 'Pères Noël', article: 'le' },
   cadeau: { dessiner: (c) => <Cadeau aColorier={c} />, viewBox: '0 4 100 94', singulier: 'cadeau', pluriel: 'cadeaux', article: 'le' },

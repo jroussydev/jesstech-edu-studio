@@ -3,8 +3,13 @@
 import type { JSX } from 'react';
 import type { Rng } from '../lib/rng.ts';
 import type { ActiviteConfig, ConsigneActivite, Mission, Profil, Theme } from '../types.ts';
+import { chercheTrouve } from './chercheTrouve.tsx';
 import { compter } from './compter.tsx';
+import { intrus } from './intrus.tsx';
 import { labyrinthe } from './labyrinthe/index.tsx';
+import { motImage } from './motImage.tsx';
+import { ombres } from './ombres.tsx';
+import { suite } from './suite.tsx';
 import { trouveLeMeme } from './trouveLeMeme.tsx';
 
 export interface ContexteActivite {
@@ -18,7 +23,7 @@ export interface ContexteActivite {
 
 export interface Generateur {
   type: string;                                        // id du jeu dans le catalogue
-  consigne(config: ActiviteConfig): ConsigneActivite;  // picto + phrase, déduits des paramètres
+  consigne(config: ActiviteConfig, profil?: Profil): ConsigneActivite;  // picto + phrase, déduits des paramètres (et de la classe)
   rendre(config: ActiviteConfig, ctx: ContexteActivite): JSX.Element;  // renvoie un <svg>
 }
 
@@ -27,6 +32,11 @@ export const REGISTRE: Record<string, Generateur> = {
   [trouveLeMeme.type]: trouveLeMeme,
   [compter.type]: compter,
   [labyrinthe.type]: labyrinthe,
+  [ombres.type]: ombres,
+  [chercheTrouve.type]: chercheTrouve,
+  [intrus.type]: intrus,
+  [suite.type]: suite,
+  [motImage.type]: motImage,
 };
 
 /** Générateur d'un type d'activité ; signale un type absent du registre. */

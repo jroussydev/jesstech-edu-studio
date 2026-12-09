@@ -1,9 +1,9 @@
 import { Dessin } from '../../illustrations/Dessin.tsx';
-import { illustrationPour, type Illustration } from '../../illustrations/index.tsx';
 import { centre, genererLabyrinthe, impasses, type Grille, type Labyrinthe } from '../../lib/labyrinthe.ts';
 import { melange } from '../../lib/melange.ts';
 import type { Rng } from '../../lib/rng.ts';
 import { parametreTexte } from '../parametres.ts';
+import { jusqua } from '../phrases.ts';
 import type { Generateur } from '../registre.ts';
 import { HABILLAGE_PAR_DEFAUT, HABILLAGES } from './habillages.ts';
 
@@ -26,12 +26,6 @@ export function tirerLabyrinthe(rng: Rng, demi: boolean, decorationsDuTheme: str
   return { labyrinthe, decorations: cases.map((c, i) => ({ case: c, cle: cles[i % cles.length] })) };
 }
 
-/** « jusqu'au moulin », « jusqu'à la lune », « jusqu'à l'araignée ». */
-function jusqua({ article, singulier }: Illustration): string {
-  if (article === 'le') return `jusqu'au ${singulier}`;
-  return article === "l'" ? `jusqu'à l'${singulier}` : `jusqu'à la ${singulier}`;
-}
-
 const ETIQUETTE = { fontSize: 8, fontWeight: 700, fill: 'var(--trait)', fontFamily: 'Andika, sans-serif', textAnchor: 'middle' } as const;
 
 export const labyrinthe: Generateur = {
@@ -39,7 +33,7 @@ export const labyrinthe: Generateur = {
 
   consigne: (config) => ({
     picto: 'chemin',
-    texte: `Trace le chemin de Filou ${jusqua(illustrationPour(parametreTexte(config, 'arrivee')))}.`,
+    texte: `Trace le chemin de Filou ${jusqua(parametreTexte(config, 'arrivee'))}.`,
   }),
 
   rendre: (config, ctx) => {
