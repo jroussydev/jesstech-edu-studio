@@ -323,7 +323,7 @@ Les étapes 3 et suivantes suivent l'ordre de construction de la maquette (`05-m
    6. Vérification à l'écran (cahier de Noël de Mathieu, couleur et noir et blanc) et journal.
 
    Les pages autres que « activités » restaient des pages factices jusqu'à l'étape 9 ; les jeux de Noël pas encore portés s'affichent en « Jeu à venir ». En plus du plan : « trouve le même » dessine le modèle choisi par `params.objet` (fantôme, bonhomme de neige, cadeau, renne), avec la mise en page en carré du prototype à côté d'un autre bloc et la forme TPS « montre le même » (picto `doigt`).
-9. **Cahiers de Noël imprimables depuis l'application** (commencée le 2026-12-09 ; le prototype reste la solution de secours pour les PDF du 17/12) : toutes les pages de `reference/noel/pages.js` et tous les jeux des deux cahiers portés en React, sans changer leur rendu.
+9. ✅ **Cahiers de Noël imprimables depuis l'application** (faite le 2026-12-09 ; le prototype reste la solution de secours pour les PDF du 17/12) : toutes les pages de `reference/noel/pages.js` et tous les jeux des deux cahiers portés en React, sans changer leur rendu.
    1. Plan et décision du jour.
    2. Choix de l'enfant dans le panneau (Mathieu, Clara) ; un thème sans cahier pour l'enfant n'est pas proposé.
    3. `cahier/pages.ts` : liste typée des pages d'un cahier (couverture, ouverture, progression, imagiers, activités et création de chaque mission, finale, bravo, puis les pages bonus non numérotées) à la place de `pagesFactices.ts` ; l'aperçu rend chaque type, une page pas encore portée reste une page de test.
@@ -336,6 +336,8 @@ Les étapes 3 et suivantes suivent l'ordre de construction de la maquette (`05-m
    10. Vérification (PDF des deux cahiers comparés au prototype, couleur et noir et blanc) et journal.
 
    Les textes et dessins propres à un thème (récit d'ouverture, page « Bravo », activité bonus) vont dans `theme.json` (champs facultatifs) : un thème qui ne les a pas encore garde une page de test.
+
+   Le rendu de chaque page est choisi par `pages/PageDuCahier.tsx` ; les lettres à repasser sont dans `lib/lettres.ts` (logique pure, testée) et dessinées par `composants/MotARepasser.tsx`. `lib/labyrinthe.ts` accepte une entrée et une sortie sur n'importe quel côté (grand labyrinthe final, de haut en bas).
 
 Commits prévus (étape 3, un par sous-étape) :
 - `feat: coquille de l'interface en trois zones`

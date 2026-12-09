@@ -199,3 +199,22 @@ Reste à faire :
 
 Problèmes rencontrés :
 - `Runtime.enable` du protocole de Chrome rejoue les messages de console du chargement précédent : un faux avertissement RG16 a semblé persister.
+
+## 2026-12-09 (suite) — Étape 9 : cahiers de Noël imprimables depuis l'application
+Fait :
+- Choix de l'enfant dans le panneau (Mathieu, Clara) ; liste typée des pages du cahier (`cahier/pages.ts`).
+- Les 9 jeux de Noël encore « à venir » portés : `ombres`, `chercheTrouve`, `intrus`, `suite`, `motImage` (Mathieu), `montreObjet`, `gommettes`, `cheminDoigt`, `pointilles` (Clara), et les formes finales (grand labyrinthe de haut en bas avec les amis, grand chemin au doigt).
+- Toutes les pages : couverture, « L'aventure de Filou », « Mes étoiles », imagiers, histoire et création (scène à colorier, gommettes, mot à repasser avec les lettres de `lib/lettres.ts`), mission finale, « Bravo », et l'activité bonus (mode d'emploi, marionnettes, carte à offrir) avec le folio « Bonus n ».
+- Textes propres au thème dans `theme.json` (`pages` : récit d'ouverture, « Bravo », activité bonus) ; pictos `repasse` et `main` ; la note « Pour l'adulte » continue en minuscule après les deux-points.
+- Un test dessine chaque page des deux cahiers : aucune page de test, aucun « Jeu à venir ». 356 tests verts.
+- Vérifié : PDF A4 des deux cahiers depuis l'application (32 pages chacun : 29 numérotées + 3 bonus), couleur et noir et blanc, aucun débordement de texte, mêmes pages que le prototype.
+
+Reste à faire :
+- Imprimer une page test sur la vraie imprimante (marges, gris du noir et blanc), puis choisir la source des PDF du 17/12 (application ou prototype).
+- Cahier de Clara : deux avertissements RG16 (4 catégories par semaine au lieu de 5), à regarder : catalogue TPS plus restreint ou règle à assouplir pour la TPS.
+- L'imagier d'Halloween montre une case vide pour les mots sans dessin porté (« chat »…).
+- Le logo de l'en-tête reste Filou en cape d'Halloween ; dessins de Filou et couverture toujours provisoires.
+
+Problèmes rencontrés :
+- L'imagier plantait l'application au chargement (Halloween : mot « chat » sans dessin) ; corrigé par une case vide.
+- `Page.printToPDF` d'un gros cahier ne revient pas d'un bloc par le protocole de Chrome : lecture par morceaux (`transferMode: 'ReturnAsStream'`).
