@@ -77,6 +77,7 @@ export interface Jeu {
   generation: 'auto' | 'pictos' | 'texte' | 'scene';
   support: 'fiche' | 'decoupe' | 'jeu' | 'vivre' | 'bricolage';
   variantes: string[];           // formes, de la plus simple à la plus difficile (RG14, RG19)
+  finale?: string;               // forme réservée à la mission finale (ex. 'grand labyrinthe final')
   habillages?: Habillage[];      // dessins possibles, jamais deux fois le même dans un cahier (RG14)
   // Marqueurs de documentation, ignorés par le générateur.
   dejaCode?: boolean;            // générateur déjà écrit dans le prototype

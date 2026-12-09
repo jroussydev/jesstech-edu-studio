@@ -1,0 +1,128 @@
+// composer.ts sur les 10 missions de Noël, comme si rien n'était écrit à la main (docs/06-catalogue-jeux.md §7 bis).
+import { describe, expect, it } from 'vitest';
+import catalogueJson from '../../donnees/catalogue-jeux.json';
+import cahierClaraJson from '../../donnees/cahiers/noel-2026-clara.json';
+import cahierMathieuJson from '../../donnees/cahiers/noel-2026-mathieu.json';
+import profilClaraJson from '../../donnees/profils/clara.json';
+import profilMathieuJson from '../../donnees/profils/mathieu.json';
+import missionsJson from '../../donnees/themes/noel/missions.json';
+import type { Cahier, Jeu, Mission, Profil } from '../types.ts';
+import { choisirJeux, formesPermises, type EntreeComposition } from './composer.ts';
+import { niveauDansPlage } from './niveaux.ts';
+
+const CATALOGUE = catalogueJson.jeux as Jeu[];
+const MISSIONS = missionsJson as unknown as Mission[];
+const jeu = (id: string) => CATALOGUE.find((j) => j.id === id)!;
+
+/** Cahier de Noël de l'enfant, sans mission écrite, ou en gardant seulement celles demandées. */
+function entree(profil: Profil, cahierJson: unknown, gardees: number[] = []): EntreeComposition {
+  const cahier = cahierJson as Cahier;
+  const composition = Object.fromEntries(gardees.map((n) => [n, cahier.composition[n]]));
+  return { catalogue: CATALOGUE, profil, missions: MISSIONS, cahier: { ...cahier, composition } };
+}
+
+const ENFANTS = [
+  ['Mathieu', profilMathieuJson as Profil, cahierMathieuJson],
+  ['Clara', profilClaraJson as Profil, cahierClaraJson],
+] as const;
+
+describe.each(ENFANTS)('jeux choisis pour %s', (_, profil, cahierJson) => {
+  const e = entree(profil, cahierJson);
+  const { jeux, avertissements } = choisirJeux(e);
+  const ordinaires = e.cahier.missions.filter((n) => n > 0).map((n) => MISSIONS.find((m) => m.numero === n)!);
+  const semaine = (s: number) => ordinaires.filter((m) => m.semaine === s);
+  const nombre = profil.adaptations.activitesParPage[e.cahier.format];
+
+  it('choisit le bon nombre de jeux pour chaque mission ordinaire, sans avertissement', () => {
+    expect(Object.keys(jeux).map(Number).sort((a, b) => a - b)).toEqual(ordinaires.map((m) => m.numero).sort((a, b) => a - b));
+    for (const m of ordinaires) expect(jeux[m.numero]).toHaveLength(nombre);
+    expect(avertissements).toEqual([]);
+  });
+
+  it('ne prend que des jeux de la classe, ni bricolage, ni jeu de la page créative', () => {
+    const creatifs = new Set(ordinaires.flatMap((m) => (m.creative[profil.id] ?? []).map((a) => a.type)));
+    for (const id of Object.values(jeux).flat()) {
+      expect(niveauDansPlage(profil.niveau, jeu(id).niveaux)).toBe(true);
+      expect(jeu(id).support).not.toBe('bricolage');
+      expect(creatifs.has(id)).toBe(false);
+      expect(formesPermises(jeu(id), profil.niveau).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('ne met jamais un jeu deux missions de suite, ni plus de 2 fois par semaine (RG15)', () => {
+    ordinaires.slice(1).forEach((m, i) => {
+      const avant = new Set(jeux[ordinaires[i].numero]);
+      expect(jeux[m.numero].filter((id) => avant.has(id))).toEqual([]);
+    });
+    for (const s of [1, 2]) {
+      const ids = semaine(s).flatMap((m) => jeux[m.numero]);
+      for (const id of new Set(ids)) expect(ids.filter((x) => x === id).length).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it('mélange 2 catégories par mission et couvre 5 catégories par semaine (RG16)', () => {
+    for (const m of ordinaires) expect(new Set(jeux[m.numero].map((id) => jeu(id).categorie)).size).toBeGreaterThanOrEqual(2);
+    for (const s of [1, 2]) {
+      expect(new Set(semaine(s).flatMap((m) => jeux[m.numero]).map((id) => jeu(id).categorie)).size).toBeGreaterThanOrEqual(5);
+    }
+  });
+
+  it('donne la moitié des jeux aux difficultés cochées, au plus 2 jeux d\'une catégorie (RG18)', () => {
+    const cochees = new Set(profil.adaptations.difficultes);
+    for (const m of ordinaires) {
+      const choisis = jeux[m.numero].map(jeu);
+      expect(choisis.filter((j) => j.difficultes.some((d) => cochees.has(d))).length).toBeGreaterThanOrEqual(Math.ceil(nombre / 2));
+      for (const c of new Set(choisis.map((j) => j.categorie))) {
+        expect(choisis.filter((j) => j.categorie === c).length).toBeLessThanOrEqual(2);
+      }
+    }
+  });
+
+  it('a son jeu quotidien d\'écriture (GS) ou de motricité fine (TPS), dans la page créative ou les activités (RG17)', () => {
+    const socle = profil.niveau === 'GS' ? ['EC', 'GR'] : ['MF'];
+    for (const m of ordinaires) {
+      const types = [...jeux[m.numero], ...(m.creative[profil.id] ?? []).map((a) => a.type)];
+      expect(types.some((id) => socle.includes(jeu(id).categorie))).toBe(true);
+    }
+  });
+
+  it('limite les jeux à découper ou à plusieurs, et les jeux à vivre (RG20)', () => {
+    for (const s of [1, 2]) {
+      const ids = semaine(s).flatMap((m) => jeux[m.numero]);
+      expect(ids.filter((id) => ['decoupe', 'jeu'].includes(jeu(id).support)).length).toBeLessThanOrEqual(1);
+    }
+    for (const m of ordinaires) {
+      const vivre = jeux[m.numero].filter((id) => jeu(id).support === 'vivre').length;
+      expect(vivre).toBeLessThanOrEqual(profil.niveau === 'TPS' ? 1 : 0);
+    }
+  });
+
+  it('refait le même choix avec la même graine, un autre avec une autre graine (RG3)', () => {
+    expect(choisirJeux(e).jeux).toEqual(jeux);
+    expect(choisirJeux({ ...e, cahier: { ...e.cahier, graine: e.cahier.graine + 1 } }).jeux).not.toEqual(jeux);
+  });
+});
+
+describe('missions écrites à la main', () => {
+  const e = entree(profilMathieuJson as Profil, cahierMathieuJson, [2, 7]);
+  const { jeux } = choisirJeux(e);
+  const types = (n: number) => e.cahier.composition[n].activites.map((a) => a.type);
+
+  it('sont gardées telles quelles', () => {
+    expect(jeux[2]).toEqual(types(2));
+    expect(jeux[7]).toEqual(types(7));
+  });
+
+  it('comptent pour RG15 : leurs jeux ne reviennent pas dans les missions voisines', () => {
+    for (const voisine of [1, 3]) expect(jeux[voisine].filter((id) => types(2).includes(id))).toEqual([]);
+    for (const voisine of [6, 8]) expect(jeux[voisine].filter((id) => types(7).includes(id))).toEqual([]);
+  });
+});
+
+describe('formes permises', () => {
+  it('réservent une forme marquée à sa classe et écartent la forme finale', () => {
+    expect(formesPermises(jeu('trouveLeMeme'), 'TPS')).toEqual(['1 parmi 2 (TPS)', '1 parmi 4']);
+    expect(formesPermises(jeu('trouveLeMeme'), 'GS')).toEqual(['1 parmi 4', 'détails fins (GS)']);
+    expect(formesPermises({ ...jeu('labyrinthe'), finale: 'grand labyrinthe final' }, 'GS')).not.toContain('grand labyrinthe final');
+  });
+});
