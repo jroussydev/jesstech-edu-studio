@@ -2,6 +2,7 @@
    (thème, missions, cahier, profil). Ordre des pages : 03-analyse-fonctionnelle §4. */
 import { OBJ, T, place, dessin } from './dessins.js';
 import { GEN, rng, svg, maj } from './generateurs.js';
+import { tracerMot, largeur } from './lettres.js';
 
 /* ---------- Pictogrammes de consigne ---------- */
 export const PICTOS = {
@@ -108,15 +109,20 @@ export function composer({ theme, missions, cahier, profil, image }){
     if(b) s+=dessin(b,4,140,54,52,true);
     return svg(200,200,s,'Dessin à colorier');
   }
-  /* Mot à repasser : lettres grises à repasser au crayon, sur une ou deux lignes. */
+  /* Mot à repasser : lettres en pointillés tracées au milieu du trait (lettres.js), point vert au départ
+     de chaque trait, sur une ligne (capitales) ou deux (capitales puis minuscules). */
   function motARepasser(p, variante){
-    const lignes = variante==='grandes lettres puis petites' ? [p.maj, p.min] : [p.maj];
-    const W=300, h=lignes.length===2?58:76;
-    let s='';
-    lignes.forEach((t,i)=>{ const taille=Math.min(h*(lignes.length===2?0.72:0.9), W/(t.length*0.68)), y=(i+1)*h-10;
-      s+=`<line x1="6" y1="${y}" x2="${W-6}" y2="${y}" stroke="var(--doux)" stroke-width="1" stroke-dasharray="4 4"/>`
-        +`<text x="${W/2}" y="${y}" text-anchor="middle" font-size="${taille.toFixed(1)}" font-weight="700" font-family="Andika, sans-serif" fill="var(--doux)" fill-opacity=".3">${t}</text>`; });
-    return svg(W, lignes.length*h+2, s, 'Mot à repasser');
+    const deux = variante==='grandes lettres puis petites', W=300, h=deux?72:96;
+    const lignes = deux ? [[p.maj,false],[p.min,true]] : [[p.maj,false]];
+    let s='', haut=0;
+    lignes.forEach(([t,minuscules])=>{
+      /* capitales : accents de -28 à la ligne de base 100 ; minuscules : hampes de 0 au jambage 130 */
+      const dessus = minuscules ? 0 : 28, hauteur = minuscules ? 130 : 128, L = largeur(t, minuscules);
+      const k = Math.min((h-16)/hauteur, (W-16)/L), base = haut + 8 + (dessus+100)*k;
+      s += `<line x1="6" y1="${base.toFixed(1)}" x2="${W-6}" y2="${base.toFixed(1)}" stroke="var(--doux)" stroke-opacity=".45" stroke-width="1"/>`
+        + tracerMot(t, (W-L*k)/2, base, k, minuscules, 'var(--doux)', 'var(--sapin)');
+      haut += h; });
+    return svg(W, haut+2, s, 'Mot à repasser');
   }
   function pageCreative(num, m){
     const acts = m.creative[id] ?? [], trouver = t => acts.find(a=>a.type===t);
@@ -125,7 +131,7 @@ export function composer({ theme, missions, cahier, profil, image }){
     let n=0; const cons = [];
     if(coloriage) cons.push(consigne(++n,'colorie','Colorie le dessin.'));
     if(gommettes) cons.push(consigne(++n,'colle','Colle une gommette sur chaque rond.'));
-    const zoneMot = repasse ? `<section class="zone" style="flex:1.1">${consigne(++n,'repasse','Repasse les lettres du mot.')}<div class="contenu">${motARepasser(repasse.params, repasse.variante)}</div></section>` : '';
+    const zoneMot = repasse ? `<section class="zone" style="flex:${repasse.variante==='grandes lettres puis petites' ? 1.8 : 1.1}">${consigne(++n,'repasse','Repasse les lettres du mot.')}<div class="contenu">${motARepasser(repasse.params, repasse.variante)}</div></section>` : '';
     return feuilleP(num, `${entete(`Mission ${m.numero}, semaine ${m.semaine}`, m.titre)}
       <aside class="histoire">${picto('livre')}<div><h3>L'histoire du jour</h3><p>${m.histoire[id]}</p></div></aside>
       <div class="zones">

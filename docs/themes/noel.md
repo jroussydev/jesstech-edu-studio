@@ -70,6 +70,7 @@ Les 8 jeux du prototype de Mathieu. Chaque jeu revient au plus 2 fois par semain
 Formes qui servent deux fois, faute de formes adaptées à la GS dans le catalogue : ombres (4 objets, 3 objets), intrus (objet différent, catégorie), compter (jusqu'à 10), trouve le même (détails fins), associer (4 mots).
 
 Page créative de chaque mission : scène à colorier avec gommettes, et **mot du jour à repasser en pointillés** (au lieu de « colorie les lettres ») : c'est le jeu d'écriture quotidien demandé pour la GS (RG17, `06` §8).
+Les pointillés suivent le milieu du trait de chaque lettre, avec un point vert là où l'enfant pose son crayon au début de chaque trait (ordre et sens de l'écriture scolaire). Les lettres sont dessinées trait par trait (`reference/noel/lettres.js`), jamais par le contour pointillé d'une police, qui fait apparaître des traits parasites là où les morceaux des lettres se chevauchent.
 
 ## 6. Les jeux de Clara (TPS, 2 jeux par mission)
 Les 6 jeux du prototype de Clara. Le jeu de motricité fine quotidien (RG17) est la scène à gommettes de la page créative. Les chemins au doigt et les pointillés ont une forme différente à chaque fois (RG14, `06` §8).
