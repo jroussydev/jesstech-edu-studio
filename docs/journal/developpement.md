@@ -127,3 +127,19 @@ Reste à faire :
 
 Problèmes rencontrés :
 - Sur la mission 4, le labyrinthe est la 3ᵉ activité du cahier mais porte la consigne 1 : les boutons suivent les numéros des consignes (`rangeesDePage`), pas l'ordre du cahier.
+
+## 2026-12-05 — Cahiers de Noël par les prototypes
+Fait :
+- Doc : cahier de Noël fait avant la suite de l'application, par les prototypes, PDF le 17/12 (décision du 2026-12-05) ; CLAUDE.md, `04-architecture.md` (étape 7 reportée) et `07-feuille-de-route.md` mis à jour.
+- `docs/themes/noel.md` validé : histoire et titres des 10 missions, 12 mots, 4 costumes de Filou, couleurs, jeux de chaque mission pour Mathieu (GS) et Clara (TPS), fin du cahier et bonus.
+- Données au format de l'application : `donnees/themes/noel/theme.json` (mots, costumes, décorations), `missions.json` (textes), `donnees/cahiers/noel-2026-mathieu.json` et `noel-2026-clara.json`, `donnees/profils/clara.json`. Images provisoires de Filou (4 poses) et de la couverture.
+- `src/donnees-noel.test.ts` : cohérence des données de Noël, dont les seules répétitions de forme admises (RG14 quand le catalogue manque de formes, décision du 2026-12-05). 144 tests au total.
+- Prototype `reference/noel/` : couleurs, dessins des semaines 1 et 2 (avec `planche-dessins.html` pour les vérifier), générateurs et pages ; il lit les JSON quand il est servi par `npm run dev`.
+
+Reste à faire :
+- Parcourir les cahiers de Mathieu et Clara page par page, corriger ce qui manque ou déborde, imprimer un test (16/12), produire les PDF (17/12).
+- Dessins définitifs de Filou et de la couverture, ou PDF avec les images provisoires : à décider.
+- Après les vacances : étape 7 (`composer.ts`, champ `graine` du `Cahier`).
+
+Problèmes rencontrés :
+- Avec 10 missions, certains jeux reviennent plus souvent que le catalogue n'a de formes adaptées à la GS ou à la TPS : répétitions listées dans `noel.md` et vérifiées par le test.
