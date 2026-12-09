@@ -52,6 +52,7 @@
         "petites": ["filou", "bonhommeDeNeige", "renne", "pereNoel", "sapin", "cadeau", "etoile", "libre"]
       },
       "carte": {
+        "titre": "Ma carte de Noël",
         "voeu": ["Joyeux", "Noël"],
         "dessins": [
           { "cle": "sapin", "x": 8, "y": 16, "largeur": 62, "hauteur": 72 },

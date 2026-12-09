@@ -93,12 +93,13 @@ const DESSINS: Record<PictoId, JSX.Element> = {
 
 interface PictoProps {
   id: PictoId;
+  place?: { x: number; y: number; taille: number };   // dans un dessin SVG (ciseaux des pièces à découper)
 }
 
 /** Pictogramme d'action, décoratif : la phrase de la consigne porte le sens. */
-export function Picto({ id }: PictoProps) {
+export function Picto({ id, place }: PictoProps) {
   return (
-    <svg viewBox="0 0 48 48" aria-hidden="true">
+    <svg viewBox="0 0 48 48" aria-hidden="true" x={place?.x} y={place?.y} width={place?.taille} height={place?.taille}>
       {DESSINS[id]}
     </svg>
   );

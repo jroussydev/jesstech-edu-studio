@@ -1,4 +1,4 @@
-import { libellePage, type PageCahier } from '../cahier/pages.ts';
+import { libellePage, PAGES_BONUS, type PageCahier } from '../cahier/pages.ts';
 import type { Cahier, CompositionMission, Mission, Profil, Theme } from '../types.ts';
 import { PageActivites } from './PageActivites.tsx';
 import { PageBravo } from './PageBravo.tsx';
@@ -8,6 +8,7 @@ import { PageFinale } from './PageFinale.tsx';
 import { PageImagier } from './PageImagier.tsx';
 import { PageOuverture } from './PageOuverture.tsx';
 import { PageProgression } from './PageProgression.tsx';
+import { PageBonusCarte, PageBonusMarionnettes, PageBonusModeEmploi } from './PagesBonus.tsx';
 import { PageVide } from './PageVide.tsx';
 
 interface PageDuCahierProps {
@@ -50,6 +51,15 @@ export function PageDuCahier({ page, folio, theme, profil, missions, cahier, com
     case 'bravo':
       if (textes) return <PageBravo theme={theme} bravo={textes.bravo} profil={profil} folio={folio} />;
       break;
+    case 'bonus-mode-emploi':
+    case 'bonus-marionnettes':
+    case 'bonus-carte': {
+      if (!textes) break;
+      const props = { theme, bonus: textes.bonus, profil, folio: `Bonus ${PAGES_BONUS.findIndex((p) => p.type === page.type) + 1}` };
+      if (page.type === 'bonus-mode-emploi') return <PageBonusModeEmploi {...props} />;
+      if (page.type === 'bonus-marionnettes') return <PageBonusMarionnettes {...props} />;
+      return <PageBonusCarte {...props} />;
+    }
     case 'activites': {
       const m = mission(page.mission);
       if (m && composition[page.mission]) {

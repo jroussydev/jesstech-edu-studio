@@ -70,7 +70,7 @@ export interface PagesTheme {
     recit: string;
     idees: string;
     marionnettes: { grandes: string[]; petites: string[] };   // TPS ; à partir de la PS (« libre » = case à dessiner)
-    carte: { voeu: [string, string]; dessins: DessinPlace[] };  // vœu en deux lignes, dessins du devant
+    carte: { titre: string; voeu: [string, string]; dessins: DessinPlace[] };  // vœu en deux lignes, dessins du devant
   };
 }
 
