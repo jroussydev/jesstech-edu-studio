@@ -28,7 +28,7 @@ export function composer({ theme, missions, cahier, profil, image }){
   const costume = n => image(theme.costumes.find(c=>c.missions.includes(n)).image);
   const mission = n => missions.find(m=>m.numero===n);
   const motTheme = k => theme.mots.find(m=>m.id===k);
-  const ctx = n => ({ filou: costume(n), mots: theme.mots.map(m=>m.id) });
+  const ctx = n => ({ filou: costume(n), mots: theme.mots.map(m=>m.id), niveau: profil.niveau });
 
   const entete = (tag, titre) => `<div class="entete"><div class="panneau"><span class="tag">${tag}</span><h2>${titre}</h2></div><div class="prenom">Prénom<b>${PRENOM}</b></div></div>`;
   const consigne = (n, pic, txt) => `<div class="consigne"><span class="n">${n}</span>${picto(pic)}<span>${txt}</span></div>`;

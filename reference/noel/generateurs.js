@@ -57,7 +57,7 @@ export const GEN = {
       const choix=melange([k, a.params.autre], r);
       s=cadre(70,2,100,104)+dessin(k,80,6,80,80)+`<line x1="10" y1="116" x2="230" y2="116" stroke="var(--bois-fonce)" stroke-width="2.4" stroke-linecap="round"/>`;
       choix.forEach((c,i)=>{ s+=dessin(c,14+i*116,128,96,96); });
-      return { picto:'entoure', texte:'Montre le dessin pareil au modèle.', svg:svg(240,230,s,'Montre le même') };
+      return { picto:'doigt', texte:'Montre le dessin pareil au modèle.', svg:svg(240,230,s,'Montre le même') };
     }
     const { f, diffs }=MODELES[k], vb=OBJ[k].vb;
     const choix=melange([{}, ...melange(diffs,r).slice(0,3)], r);
@@ -94,9 +94,10 @@ export const GEN = {
     s+=dessin(k, ox+C_*t+2, oy+(R_-1)*t+t/2-18, 34, 34);
     return { picto:'chemin', texte:`Trace le chemin de Filou jusqu'${jusqua(k)}.`, svg:svg(W,H,s,'Labyrinthe') };
   },
-  ombres(a, r, demi){
+  ombres(a, r, demi, ctx){
     const objets=a.params.objets, n=objets.length, bas=melange(objets,r); let s='';
-    const consigne = { picto:'relie', texte:'Relie chaque image à son ombre.' };
+    /* TPS : l'enfant montre du doigt (noel.md §6) ; à partir de la PS, il relie au crayon */
+    const consigne = ctx.niveau==='TPS' ? { picto:'doigt', texte:"Montre l'ombre de chaque image." } : { picto:'relie', texte:'Relie chaque image à son ombre.' };
     if(demi){
       objets.forEach((k,i)=>{ s+=dessin(k,4,4+i*60,52,52)+point(66,30+i*60); });
       bas.forEach((k,i)=>{ s+=point(104,30+i*60)+`<g filter="url(#silhouette)">${dessin(k,114,4+i*60,52,52)}</g>`; });
