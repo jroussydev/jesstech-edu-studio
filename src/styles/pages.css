@@ -370,6 +370,10 @@
   gap: 0 4cqw;
 }
 
+/* Consignes sur une seule ligne, chacune dans sa colonne : le dessin garde toute la hauteur (carte à offrir). */
+.consignes.en-ligne { flex-wrap: nowrap; gap: 0 2.4cqw; }
+.consignes.en-ligne .consigne { flex: 1 1 0; min-width: 0; align-items: flex-start; }
+
 /* Couverture */
 .couverture { gap: 3cqw; padding-bottom: 5.5cqw; }
 .couverture .panneau { flex: none; text-align: center; padding: 2.6cqw 6cqw; }

@@ -118,15 +118,16 @@ export function PageBonusMarionnettes({ theme, bonus, profil, folio }: PageBonus
 const W = 200;
 const H = 130;
 
-/** Devant de la carte en TPS : la main de l'enfant, le vœu écrit, trois gommettes. */
+/** Devant de la carte en TPS : un grand cadre pour la main de l'enfant (presque tout le devant),
+    le vœu et trois gommettes dans une colonne à droite. */
 function devantToutPetit(voeu: [string, string]) {
   return (
     <>
-      <rect x="8" y="7" width="106" height="116" rx="10" fill="none" stroke="var(--doux)" strokeWidth="1.6" strokeDasharray="5 4" />
-      <text x="61" y="117" textAnchor="middle" fontSize="8" fill="var(--doux)" fontFamily={POLICE}>ma main</text>
-      <text x="156" y="38" textAnchor="middle" fontSize="16" fontWeight="800" fill="var(--rouge)" fontFamily="Grandstander, Andika, sans-serif">{voeu[0]}</text>
-      <text x="156" y="58" textAnchor="middle" fontSize="16" fontWeight="800" fill="var(--sapin)" fontFamily="Grandstander, Andika, sans-serif">{voeu[1]}</text>
-      {[[132, 84], [156, 100], [180, 84]].map(([x, y], i) => <Rond key={i} x={x} y={y} rayon={10} rang={i} trait={1.6} />)}
+      <rect x="5" y="5" width="138" height="120" rx="10" fill="none" stroke="var(--doux)" strokeWidth="1.6" strokeDasharray="5 4" />
+      <text x="74" y="119" textAnchor="middle" fontSize="8" fill="var(--doux)" fontFamily={POLICE}>ma main</text>
+      <text x="171" y="26" textAnchor="middle" fontSize="13" fontWeight="800" fill="var(--rouge)" fontFamily="Grandstander, Andika, sans-serif">{voeu[0]}</text>
+      <text x="171" y="43" textAnchor="middle" fontSize="13" fontWeight="800" fill="var(--sapin)" fontFamily="Grandstander, Andika, sans-serif">{voeu[1]}</text>
+      {[64, 88, 112].map((y, i) => <Rond key={i} x={171} y={y} rayon={9} rang={i} trait={1.6} />)}
     </>
   );
 }
@@ -167,7 +168,8 @@ export function PageBonusCarte({ theme, bonus, profil, folio }: PageBonusProps) 
       <EnTetePage tag="Activité bonus" titre={carte.titre} prenom={profil.prenom} libelle="De" />
       <div className="zones">
         <section className="zone">
-          <div className="consignes">
+          {/* Deux consignes (TPS) tiennent côte à côte : la carte garde toute la hauteur. Trois seraient trop étroites. */}
+          <div className={`consignes${consignes.length <= 2 ? ' en-ligne' : ''}`}>
             {consignes.map((c, i) => <Consigne key={i} numero={i + 1} consigne={c} />)}
           </div>
           <div className="contenu">
