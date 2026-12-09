@@ -11,6 +11,7 @@ export const PICTOS = {
   chemin:`<path d="M6 40 C16 8 32 44 40 12" fill="none" stroke="var(--bois-fonce)" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/><path d="M33 13 L41 9 L43 18" fill="none" stroke="var(--rouge)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`,
   relie:`<circle cx="9" cy="14" r="5" fill="var(--bois-fonce)"/><circle cx="39" cy="34" r="5" fill="var(--bois-fonce)"/><path d="M13 17 L35 31" stroke="var(--rouge)" stroke-width="3.4" stroke-linecap="round"/>`,
   doigt:`<rect x="19" y="4" width="10" height="24" rx="5" fill="var(--papier)" stroke="var(--bois-fonce)" stroke-width="2.6"/><rect x="11" y="22" width="26" height="22" rx="8" fill="var(--papier)" stroke="var(--bois-fonce)" stroke-width="2.6"/>`,
+  main:`<path d="M15 44 Q10 38 10 30 V24 a3 3 0 0 1 6 0 V30 V12 a3 3 0 0 1 6 0 V28 V8 a3 3 0 0 1 6 0 V28 V11 a3 3 0 0 1 6 0 V30 V18 a3 3 0 0 1 6 0 V32 Q40 44 30 44 Z" fill="var(--echarpe)" fill-opacity=".25" stroke="var(--bois-fonce)" stroke-width="2.4" stroke-linejoin="round"/>`,
   colorie:`<path d="M9 39 L13 27 L33 7 L41 15 L21 35 Z" fill="var(--rouge)" stroke="var(--bois-fonce)" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 27 L21 35 M9 39 L14 37" stroke="var(--bois-fonce)" stroke-width="2.6" stroke-linecap="round"/>`,
   colle:`<circle cx="22" cy="24" r="15" fill="var(--echarpe)" stroke="var(--bois-fonce)" stroke-width="2.6"/><path d="M33 13 Q42 10 40 22 Z" fill="var(--papier)" stroke="var(--bois-fonce)" stroke-width="2.4" stroke-linejoin="round"/>`,
   repasse:`<path d="M8 40 L18 10 L28 40 M12 29 H24" fill="none" stroke="var(--bois-fonce)" stroke-width="3" stroke-dasharray="3 3" stroke-linecap="round"/><path d="M30 38 L33 30 L43 20 L47 24 L37 34 Z" fill="var(--rouge)" stroke="var(--bois-fonce)" stroke-width="2.2" stroke-linejoin="round"/>`,
@@ -157,7 +158,7 @@ export function composer({ theme, missions, cahier, profil, image }){
       <div class="zones"><section class="zone">${consigne(1,'colorie','Colorie la fête de Noël de la forêt.')}<div class="contenu">${svg(200,240,s,'La fête à colorier')}</div></section></div>`, '--repere:var(--or)');
   }
 
-  /* ---------- Activité bonus : marionnettes et masque ---------- */
+  /* ---------- Activité bonus : marionnettes et carte de Noël ---------- */
   function decoupe(cx, cy, r){ /* trait de découpe en pointillés + ciseaux */
     return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${T}" stroke-width="1.4" stroke-dasharray="4 3"/>`
       + place(PICTOS.ciseaux, cx+r*0.62, cy-r*0.98, 12, 12, '0 0 48 48');
@@ -176,24 +177,45 @@ export function composer({ theme, missions, cahier, profil, image }){
     liste.forEach((k,i)=>{ s+=marionnette(k, pasX*(i%cols)+pasX/2, Math.floor(i/cols)*pasY+r+6, r); });
     return svg(200, lignes*pasY+4, s, 'Marionnettes à découper');
   }
-  function masque(){
-    let s = `<path d="M34 62 L24 6 L76 40 Z M166 62 L176 6 L124 40 Z" fill="var(--papier)" stroke="${T}" stroke-width="3.4" stroke-linejoin="round"/>
-    <path d="M38 52 L32 20 L62 40 M162 52 L168 20 L138 40" fill="none" stroke="${T}" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M30 52 Q100 10 170 52 Q186 92 142 120 Q118 138 100 150 Q82 138 58 120 Q14 92 30 52 Z" fill="var(--papier)" stroke="${T}" stroke-width="3.4" stroke-linejoin="round"/>
-    <path d="M62 98 Q100 78 138 98 Q122 130 100 146 Q78 130 62 98 Z" fill="none" stroke="${T}" stroke-width="1.8"/>
-    <ellipse cx="100" cy="138" rx="9" ry="6.5" fill="${T}"/>
-    <ellipse cx="72" cy="74" rx="15" ry="10" fill="none" stroke="${T}" stroke-width="1.6" stroke-dasharray="4 3"/>
-    <ellipse cx="128" cy="74" rx="15" ry="10" fill="none" stroke="${T}" stroke-width="1.6" stroke-dasharray="4 3"/>
-    <text x="100" y="58" text-anchor="middle" font-size="6.5" fill="var(--doux)" font-family="Andika, sans-serif">yeux : découpés par l'adulte</text>`;
-    [[50,104],[150,104],[86,40],[114,40],[100,28]].forEach(([x,y],i)=>{ const c=['var(--gommette-a)','var(--gommette-b)','var(--gommette-c)'][i%3];
-      s+=`<circle cx="${x}" cy="${y}" r="6" fill="${c}" fill-opacity=".14" stroke="${c}" stroke-width="1.4" stroke-dasharray="3 2.5"/>`; });
-    [[26,74],[174,74]].forEach(([x,y])=>{ s+=`<circle cx="${x}" cy="${y}" r="3.2" fill="none" stroke="${T}" stroke-width="1.4"/><path d="M${x-2} ${y} h4 M${x} ${y-2} v4" stroke="${T}" stroke-width="1"/>`; });
-    return svg(200,154,s,'Masque de Filou');
+  /* Carte de Noël à offrir : à découper sur le contour et à plier en deux. Le devant est en bas ;
+     le dos, en haut, est imprimé à l'envers pour se lire une fois la carte pliée. L'intérieur reste blanc. */
+  function carte(tout_petit){
+    const W=200, H=130, coul=['var(--gommette-a)','var(--gommette-b)','var(--gommette-c)'];
+    const rond=(x,y,r,i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${coul[i%3]}" fill-opacity=".14" stroke="${coul[i%3]}" stroke-width="1.6" stroke-dasharray="3.5 3"/>`;
+    /* dos : Filou et la signature de l'enfant */
+    const dos = `<image href="${costume(6)}" x="70" y="10" width="60" height="62" preserveAspectRatio="xMidYMid meet" style="filter:var(--image-filtre)"/>
+      <text x="100" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="${T}" font-family="Andika, sans-serif">Une carte de ${PRENOM}</text>
+      <text x="40" y="114" font-size="9" fill="var(--doux)" font-family="Andika, sans-serif">Pour :</text>
+      <line x1="68" y1="115" x2="162" y2="115" stroke="var(--doux)" stroke-width="1"/>`;
+    /* devant : Mathieu colorie et repasse « JOYEUX NOËL » ; Clara pose sa main et colle des gommettes */
+    let devant;
+    if(tout_petit){
+      devant = `<rect x="8" y="7" width="106" height="116" rx="10" fill="none" stroke="var(--doux)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text x="61" y="117" text-anchor="middle" font-size="8" fill="var(--doux)" font-family="Andika, sans-serif">ma main</text>
+        <text x="156" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="var(--rouge)" font-family="Grandstander, Andika, sans-serif">Joyeux</text>
+        <text x="156" y="58" text-anchor="middle" font-size="16" font-weight="800" fill="var(--sapin)" font-family="Grandstander, Andika, sans-serif">Noël</text>`
+        + [[132,84],[156,100],[180,84]].map(([x,y],i)=>rond(x,y,10,i)).join('');
+    } else {
+      const k=Math.min(26/128, 92/largeur('JOYEUX', false));
+      devant = dessin('sapin',8,16,62,72,true)+dessin('cadeau',52,74,40,38,true)+dessin('etoile',28,4,22,22,true)
+        + `<line x1="98" y1="${(12+128*k).toFixed(1)}" x2="194" y2="${(12+128*k).toFixed(1)}" stroke="var(--doux)" stroke-opacity=".45" stroke-width=".8"/>`
+        + tracerMot('JOYEUX', 146-largeur('JOYEUX', false)*k/2, 12+128*k, k, false, 'var(--doux)', 'var(--sapin)', .55)
+        + `<line x1="98" y1="${(66+128*k).toFixed(1)}" x2="194" y2="${(66+128*k).toFixed(1)}" stroke="var(--doux)" stroke-opacity=".45" stroke-width=".8"/>`
+        + tracerMot('NOËL', 146-largeur('NOËL', false)*k/2, 66+128*k, k, false, 'var(--doux)', 'var(--sapin)', .55)
+        + [[18,104],[96,112],[186,112]].map(([x,y],i)=>rond(x,y,6,i)).join('');
+    }
+    const s = `<g transform="rotate(180 ${W/2} ${H/2})">${dos}</g>
+      <g transform="translate(0 ${H})">${devant}</g>
+      <rect x="1.5" y="1.5" width="${W-3}" height="${2*H-3}" rx="6" fill="none" stroke="${T}" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="1.5" y1="${H}" x2="${W-1.5}" y2="${H}" stroke="var(--doux)" stroke-width="1" stroke-dasharray="1.5 3"/>
+      <text x="${W-6}" y="${H-3}" text-anchor="end" font-size="6" fill="var(--doux)" font-family="Andika, sans-serif">pli</text>`
+      + place(PICTOS.ciseaux, 6, 4, 11, 11, '0 0 48 48');
+    return svg(W, 2*H, s, 'Carte de Noël à découper et plier');
   }
   function pageBonusIntro(num){
     const tout_petit = profil.niveau === 'TPS';
     return feuilleP(num, `<div class="panneau"><span class="tag">Activité bonus, à faire ensemble</span><h2>La fête de Noël en marionnettes</h2></div>
-      <div class="recit"><p>Fabrique les amis de Filou, puis raconte ses aventures ! Et pour la fête, déguise-toi avec le masque de Filou.</p></div>
+      <div class="recit"><p>Fabrique les amis de Filou, puis raconte ses aventures ! Et pour Noël, fais une carte à offrir à quelqu'un que tu aimes.</p></div>
       <div class="etapes">
         <div class="etape"><span class="n">1</span>${picto('colorie')}<span>Je colorie mes marionnettes.</span></div>
         <div class="etape"><span class="n">2</span>${picto('ciseaux')}<span>Je découpe sur les pointillés, avec un adulte.</span></div>
@@ -201,7 +223,7 @@ export function composer({ theme, missions, cahier, profil, image }){
         <div class="etape"><span class="n">4</span>${picto('bouche')}<span>Je raconte l'histoire avec mes amis !</span></div>
       </div>
       <aside class="histoire">${picto('livre')}<div><h3>Idées de jeux</h3><p>Rejoue l'histoire de la mission du jour. Joue aux devinettes : « Il a des bois sur la tête, qui est-ce ? ». Fais parler chaque ami : « Bonjour, je suis le bonhomme de neige ! »</p></div></aside>
-      <p class="parent"><b>Matériel :</b> papier épais (160 à 200 g) pour les patrons, crayons, ciseaux à bouts ronds, colle, pailles ou bâtonnets, élastique pour le masque.${tout_petit ? `<br><b>Pour ${PRENOM} :</b> l'enfant colorie ses grandes marionnettes et décore le masque avec des gommettes ; l'adulte découpe et colle. Gardez les petites pièces hors de sa portée.` : ''}</p>`, '--repere:var(--or)');
+      <p class="parent"><b>Matériel :</b> papier épais (160 à 200 g) pour les patrons et la carte, crayons, ciseaux à bouts ronds, colle, pailles ou bâtonnets, gommettes.${tout_petit ? `<br><b>Pour ${PRENOM} :</b> l'enfant colorie ses grandes marionnettes et pose sa main sur la carte ; l'adulte découpe, colle et plie. Gardez les petites pièces hors de sa portée.` : ''}</p>`, '--repere:var(--or)');
   }
   function pageMarionnettes(num){
     const grand = profil.niveau === 'TPS';
@@ -209,10 +231,14 @@ export function composer({ theme, missions, cahier, profil, image }){
     return feuilleP(num, `<div class="entete"><div class="panneau"><span class="tag">Activité bonus</span><h2>${grand?'Les grandes marionnettes':'Les marionnettes'}</h2></div><div class="prenom">Pour<b>${PRENOM}</b></div></div>
       <div class="zones"><section class="zone">${consigne(1,'colorie', grand ? 'Colorie tes amis.' : 'Colorie, puis découpe sur les pointillés.')}<div class="contenu">${planchePantins(liste, 2, grand?44:31)}</div></section></div>`, '--repere:var(--or)');
   }
-  function pageMasque(num){
-    return feuilleP(num, `<div class="panneau"><span class="tag">Activité bonus</span><h2>Le masque de Filou</h2></div>
-      <div class="zones"><section class="zone"><div class="consignes">${consigne(1,'colorie','Colorie le masque.')}${consigne(2,'colle','Colle une gommette sur chaque rond.')}</div><div class="contenu">${masque()}</div></section></div>
-      ${pourAdulte("imprimez cette page une fois par enfant. Découpez le contour et les yeux, percez les deux petits ronds et passez un élastique. Collez le masque sur du carton fin s'il est trop souple.")}`, '--repere:var(--or)');
+  function pageCarte(num){
+    const tout_petit = profil.niveau === 'TPS';
+    const cons = tout_petit
+      ? consigne(1,'main','Pose ta main dans le cadre.')+consigne(2,'colle','Colle une gommette sur chaque rond.')
+      : consigne(1,'colorie','Colorie le dessin.')+consigne(2,'repasse','Repasse « Joyeux Noël ».')+consigne(3,'colle','Colle une gommette sur chaque rond.');
+    return feuilleP(num, `<div class="entete"><div class="panneau"><span class="tag">Activité bonus</span><h2>Ma carte de Noël</h2></div><div class="prenom">De<b>${PRENOM}</b></div></div>
+      <div class="zones"><section class="zone"><div class="consignes">${cons}</div><div class="contenu">${carte(tout_petit)}</div></section></div>
+      ${pourAdulte(`imprimez cette page sur du papier épais. Découpez la carte sur les pointillés et pliez-la sur la ligne « pli » : le dessin se retrouve devant. À l'intérieur, ${PRENOM} dessine et vous écrivez son message sous sa dictée.${tout_petit ? " Pour la main : peinture lavable au doigt, ou contour de la main au crayon." : ''}`)}`, '--repere:var(--or)');
   }
 
   /* ---------- Assemblage ---------- */
@@ -228,6 +254,6 @@ export function composer({ theme, missions, cahier, profil, image }){
   add(pageFinale(n++),'Mission finale'); add(pageBravo(n++),'Bravo');
   /* activité bonus, imprimée à part */
   add(pageBonusIntro('Bonus 1'),'Bonus : mode d’emploi',false); add(pageMarionnettes('Bonus 2'),`Bonus : marionnettes de ${PRENOM}`,false);
-  add(pageMasque('Bonus 3'),'Bonus : masque de Filou',false);
+  add(pageCarte('Bonus 3'),'Bonus : carte de Noël à offrir',false);
   return pages;
 }

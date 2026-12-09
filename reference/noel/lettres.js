@@ -14,6 +14,7 @@ const MAJ = {
   F: [50, ['M0 0 V100', 'M0 0 H50', 'M0 50 H42']],
   H: [62, ['M0 0 V100', 'M62 0 V100', 'M0 50 H62']],
   I: [0, ['M0 0 V100']],
+  J: [44, ['M44 0 V70 C44 104 0 104 0 76']],
   L: [50, ['M0 0 V100 H50']],
   M: [76, ['M0 100 V0 L38 62 L76 0 V100']],
   N: [62, ['M0 100 V0 L62 100 V0']],
@@ -23,6 +24,8 @@ const MAJ = {
   S: [56, ['M54 14 C46 0 4 -4 4 24 C4 50 56 46 56 74 C56 104 8 102 0 86']],
   T: [56, ['M0 0 H56', 'M28 0 V100']],
   U: [62, ['M0 0 V62 C0 104 62 104 62 62 V0']],
+  X: [62, ['M0 0 L62 100', 'M62 0 L0 100']],
+  Y: [64, ['M0 0 L32 50', 'M64 0 L32 50 V100']],
 };
 MAJ['É'] = [52, [...MAJ.E[1], 'M34 -26 L22 -10']];
 MAJ['Ë'] = [52, [...MAJ.E[1], 'M16 -22 V-14', 'M36 -22 V-14']];
@@ -62,10 +65,12 @@ function glyphe(c, minuscules){
 /**
  * Un mot à repasser : traits en pointillés et point vert au départ de chaque trait.
  * x, base : coin gauche et ligne de base (unités du SVG) ; s : échelle (1 unité de lettre = s unités du SVG).
- * Épaisseurs et pointillés sont donnés en unités du SVG, divisés par s pour rester les mêmes à toute taille.
+ * Épaisseurs et pointillés sont donnés en unités du SVG, divisés par s pour rester les mêmes à toute taille ;
+ * finesse les multiplie, pour un SVG affiché plus grand (petites lettres sur la carte de Noël).
  */
-export function tracerMot(texte, x, base, s, minuscules, couleur, depart){
-  const ecart = minuscules ? ECART.min : ECART.maj, ep = 2.6 / s;
+export function tracerMot(texte, x, base, s, minuscules, couleur, depart, finesse = 1){
+  const t = s / finesse;  /* épaisseurs en unités de lettre : divisées par t, multipliées par finesse */
+  const ecart = minuscules ? ECART.min : ECART.maj, ep = 2.6 / t;
   let cx = 0, traits = '', points = '';
   [...texte].forEach((c, i) => {
     if(i) cx += ecart;
@@ -73,12 +78,12 @@ export function tracerMot(texte, x, base, s, minuscules, couleur, depart){
     chemins.forEach(d => {
       const [, px, py] = d.match(/^M(-?[\d.]+) (-?[\d.]+)/);
       traits += `<path d="${d}" transform="translate(${cx} 0)"/>`;
-      points += `<circle cx="${cx + Number(px)}" cy="${py}" r="${(2.6 / s).toFixed(2)}"/>`;
+      points += `<circle cx="${cx + Number(px)}" cy="${py}" r="${(2.6 / t).toFixed(2)}"/>`;
     });
     cx += w;
   });
   return `<g transform="translate(${x} ${base - 100 * s}) scale(${s.toFixed(4)})">`
-    + `<g fill="none" stroke="${couleur}" stroke-width="${ep.toFixed(2)}" stroke-dasharray="${(4.5 / s).toFixed(2)} ${(4 / s).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${traits}</g>`
+    + `<g fill="none" stroke="${couleur}" stroke-width="${ep.toFixed(2)}" stroke-dasharray="${(4.5 / t).toFixed(2)} ${(4 / t).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${traits}</g>`
     + `<g fill="${depart}">${points}</g></g>`;
 }
 

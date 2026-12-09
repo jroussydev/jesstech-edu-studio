@@ -45,7 +45,7 @@ Dessins définitifs de Jessica (09/12/2026), ligne « Noël enchanté » de la p
 | Missions 6 à 10 (semaine 2), marionnette | avec un cadeau et un sucre d'orge (`filou-noel-cadeau.png`) |
 | Mission finale, Bravo | en pull de Noël avec la couronne (`filou-noel-pull-couronne.png`) |
 
-Le masque du bonus reste Filou en renne, dessiné en SVG. Les dessins font environ 430 à 650 px de large : nets en vignette, un peu justes pour la couverture A4 (une version en meilleure résolution est à prévoir pour les prochains cahiers).
+Les dessins font environ 430 à 650 px de large : nets en vignette, un peu justes pour la couverture A4 (une version en meilleure résolution est à prévoir pour les prochains cahiers).
 
 ## 4. Couleurs
 Mêmes variables que le prototype, nouvelles valeurs : rouge de Noël à la place de l'orange, vert sapin pour la mousse, or gardé, bleu nuit, neige blanche. Semaine 1 en vert sapin, semaine 2 en rouge. Le mode noir et blanc reste celui du prototype.
@@ -93,13 +93,13 @@ Formes qui reviennent, seules adaptées à la TPS dans le catalogue : montre le 
 ## 7. Fin du cahier et bonus
 - **Mission finale** : Mathieu, grand labyrinthe jusqu'au grand sapin ; Clara, grand chemin au doigt (« avec obstacles ») avec un arrêt à chaque ami. Les amis : bonhomme de neige, renne, Père Noël, et le sapin avec ses cadeaux.
 - **Bravo** : la fête de Noël de la forêt à colorier.
-- **Bonus à faire ensemble** : marionnettes des amis de Noël (8 pour Mathieu, 4 grandes pour Clara) et masque de Filou en renne.
+- **Bonus à faire ensemble** : marionnettes des amis de Noël (8 pour Mathieu, 4 grandes pour Clara) et **carte de Noël à offrir**, à découper et plier en deux (dos imprimé à l'envers, intérieur blanc pour un dessin et le message dicté à l'adulte). Mathieu colorie un sapin et un cadeau, repasse « JOYEUX NOËL » en pointillés et colle des gommettes ; Clara pose l'empreinte de sa main (peinture lavable ou contour au crayon) et colle des gommettes. Au dos : Filou, « Une carte de [prénom] » et une ligne « Pour : ».
 
 ## 8. Ce qui change dans le prototype
 - Lecture des données JSON (`donnees/themes/noel/`, `donnees/cahiers/noel-2026-*.json`) quand il est servi par `npm run dev`.
 - 12 dessins et le chalet, avec leur version à colorier.
 - Formes nouvelles : « trouve le même » sur d'autres dessins que le fantôme, motifs de suite AAB, ABB, ABC, compter « jusqu'à 5 » / « jusqu'à 10 » / « alignés », chemins et pointillés de plusieurs formes, mot à repasser.
-- Page « Mes étoiles », masque de renne.
+- Page « Mes étoiles », carte de Noël à offrir.
 
 ## 9. Validation
 Validés par Jessica le 05/12/2026 : l'histoire et les titres, les 12 mots, les 4 costumes de Filou, le mot du jour à repasser (Mathieu) et les jeux de chaque mission (§5 et §6).

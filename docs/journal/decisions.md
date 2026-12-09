@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-09 — Carte de Noël à offrir à la place du masque
+Décision : la 3ᵉ page du bonus de Noël est une carte à offrir, adaptée à chaque enfant, à la place du masque de Filou (`docs/themes/noel.md` §7). La carte se découpe et se plie en deux, imprimée d'un seul côté : devant en bas, dos en haut imprimé à l'envers, intérieur blanc. Mathieu (GS) colorie, repasse « JOYEUX NOËL » avec les lettres trait par trait du mot du jour et colle des gommettes ; Clara (TPS) pose l'empreinte de sa main et colle des gommettes. L'adulte découpe, plie et écrit le message sous la dictée.
+Pourquoi : le masque (yeux à découper, élastique) n'était pas adapté, surtout pour Clara, et ne ressemblait plus aux nouveaux dessins de Filou. La carte fait un vrai moment à partager (`07-feuille-de-route.md` §5 bis) et un cadeau pour la famille.
+Écarté : une couronne de Noël, des décorations pour le sapin, un bonnet de Père Noël en bandeau.
+
 ## 2026-12-09 — Dessins définitifs de Filou pour Noël
 Décision : les 4 poses de Filou dessinées par Jessica remplacent les costumes prévus et la couverture provisoire. Bonnet de Père Noël sur la couverture, écharpe pour la semaine 1 (et l'ouverture), cadeau pour la semaine 2, pull avec couronne pour la mission finale et Bravo (`docs/themes/noel.md` §3, `theme.json`). La couverture montre Filou en entier sur un fond de neige (`object-fit: contain`). Les images provisoires sont retirées du dépôt.
 Pourquoi : les dessins sont prêts avant le 17/12 ; une pose par semaine garde un repère simple pour l'enfant. Bravo prend le costume de la mission 0 : le type `Theme` n'a pas à changer.
