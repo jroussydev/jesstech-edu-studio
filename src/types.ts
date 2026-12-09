@@ -133,7 +133,8 @@ export interface Cahier {
   missions: number[];                  // ordre, finale incluse
   format: Format;
   impression: ModeImpression;
-  composition: Record<number, CompositionMission>;  // par numéro de mission
+  graine: number;                      // tirages du cahier entier : jeux, formes, paramètres, habillages (RG3, RG14)
+  composition: Record<number, CompositionMission>;  // missions écrites à la main, gardées par composer.ts
 }
 
 export type Page =

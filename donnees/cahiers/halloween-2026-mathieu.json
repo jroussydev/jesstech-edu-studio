@@ -5,6 +5,7 @@
   "missions": [4],
   "format": "A4",
   "impression": "couleur",
+  "graine": 20261031,
   "composition": {
     "4": {
       "disposition": [["explique", 2], [0], [1]],

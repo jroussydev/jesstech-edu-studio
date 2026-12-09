@@ -112,6 +112,11 @@ describe.each(CAHIERS.map((cahier) => [cahier.profil, cahier] as const))('cahier
     expect(Object.keys(cahier.composition).map(Number).sort((a, b) => a - b)).toEqual([...NUMEROS].sort((a, b) => a - b));
   });
 
+  it('a sa propre graine, un entier (RG3)', () => {
+    expect(Number.isInteger(cahier.graine)).toBe(true);
+    expect(CAHIERS.filter((c) => c.graine === cahier.graine)).toHaveLength(1);
+  });
+
   it('n\'utilise que des jeux du catalogue, avec une de leurs variantes et des dessins du thème', () => {
     for (const numero of NUMEROS) {
       for (const activite of activitesDe(cahier, numero)) {

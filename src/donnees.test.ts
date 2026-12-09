@@ -16,6 +16,10 @@ describe('cahier de Mathieu', () => {
     expect(CAHIER.theme).toBe(THEME.id);
   });
 
+  it('a une graine entière (RG3)', () => {
+    expect(Number.isInteger(CAHIER.graine)).toBe(true);
+  });
+
   it('compose uniquement des missions du cahier qui existent dans le thème', () => {
     for (const { numero } of compositions) {
       expect(CAHIER.missions).toContain(numero);
