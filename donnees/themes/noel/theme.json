@@ -25,6 +25,31 @@
     { "missions": [0], "image": "filou-noel-pull-couronne.png", "libelle": "Filou en pull de Noël avec une couronne" }
   ],
   "decorations": ["flocon", "etoile", "boule", "sucreDOrge"],
+  "comptines": [
+    {
+      "mot": "bonhommeDeNeige",
+      "vers": [
+        { "texte": "Bonhomme de neige, tout rond, tout blanc,", "geste": "Fais un grand rond avec tes bras.", "dessin": "bonhommeDeNeige" },
+        { "texte": "un bonnet sur la tête, une écharpe au cou,", "geste": "Touche ta tête, puis ton cou.", "dessin": "bonnet" },
+        { "texte": "le soleil arrive, il fond doucement…", "geste": "Descends tout doucement jusqu'au sol.", "dessin": "flocon" },
+        { "texte": "plus de bonhomme : il reste un bisou !", "geste": "Envoie un bisou.", "dessin": "filou" }
+      ]
+    },
+    {
+      "mot": "renne",
+      "vers": [
+        { "texte": "Petit renne, tap, tap, tap,", "geste": "Tape des pieds.", "dessin": "renne" },
+        { "texte": "saute, saute, hop, hop, hop !", "geste": "Saute sur place.", "dessin": "filou" }
+      ]
+    },
+    {
+      "mot": "flocon",
+      "vers": [
+        { "texte": "Petit flocon tout blanc,", "geste": "Agite tes doigts en l'air.", "dessin": "flocon" },
+        { "texte": "tombe, tombe doucement.", "geste": "Descends tes mains jusqu'au sol.", "dessin": "flocon" }
+      ]
+    }
+  ],
   "pages": {
     "couvertureDetouree": true,
     "ouverture": "Noël approche ! Filou, le petit renard, prépare la grande fête de Noël de la forêt. Chaque jour, il part en mission pour trouver un ami ou un trésor. Aide-le : à la fin, il retrouvera tous ses amis au grand sapin !",

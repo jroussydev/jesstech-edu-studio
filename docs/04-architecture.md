@@ -129,6 +129,7 @@ export interface Theme {
   costumes: Costume[];
   decorations: string[];               // clés d'illustration semées dans les jeux (impasses du labyrinthe)
   pages?: PagesTheme;                  // récit d'ouverture, page « Bravo », activité bonus (étape 9) ; voir types.ts
+  comptines?: Comptine[];              // comptines à dire avec les gestes (jeu « à vivre », RG20) ; voir types.ts
 }
 
 /** Variante d'affichage d'un jeu (ex. labyrinthe en chemin de terre) : même structure, autre dessin. */

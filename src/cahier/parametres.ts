@@ -7,12 +7,14 @@ import type { ActiviteConfig, Mission, Theme } from '../types.ts';
 interface Tirages {
   tirer: (permis?: string[]) => string;      // un dessin de la mission (ou du thème), parmi les permis s'il y en a
   autreQue: (cle: string) => string;         // un autre dessin du thème
+  decoration: string;                        // petit objet léger du thème (flocon…), à découper pour le jeu de souffle
 }
 type Regle = (t: Tirages, activite: ActiviteConfig) => Record<string, unknown>;
 
 const REGLES: Record<string, Regle> = {
   compter: ({ tirer }) => ({ objet: tirer() }),
   labyrinthe: ({ tirer }) => ({ arrivee: tirer() }),
+  souffle: ({ tirer, decoration }) => ({ objet: decoration, arrivee: tirer() }),
   // TPS : deux dessins quelconques ; sinon un dessin qui a des détails à comparer (fantôme, bonhomme de neige…).
   trouveLeMeme: ({ tirer, autreQue }, activite) => {
     if (activite.variante === '1 parmi 2 (TPS)') {
@@ -46,6 +48,6 @@ export function avecParametres(activites: ActiviteConfig[], mission: Mission, th
 
   return activites.map((activite) => {
     const regle = REGLES[activite.type];
-    return regle ? { ...activite, params: regle({ tirer, autreQue }, activite) } : activite;
+    return regle ? { ...activite, params: regle({ tirer, autreQue, decoration: theme.decorations[0] }, activite) } : activite;
   });
 }

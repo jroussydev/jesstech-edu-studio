@@ -55,6 +55,13 @@ export interface Theme {
   costumes: Costume[];
   decorations: string[];               // clés d'illustration semées dans les jeux (impasses du labyrinthe)
   pages?: PagesTheme;                  // textes et dessins propres au thème ; sans eux, la page reste une page de test
+  comptines?: Comptine[];              // jeu « à vivre » de la comptine (RG20)
+}
+
+/** Comptine du thème, à dire avec les gestes : un dessin, le vers et son geste par ligne. */
+export interface Comptine {
+  mot: string;                         // dessin qui la relie à une mission (« renne » pour « Le petit renne perdu »)
+  vers: { texte: string; geste: string; dessin: string }[];
 }
 
 /** Dessin du thème placé dans une scène (cadre de 200 de large). */

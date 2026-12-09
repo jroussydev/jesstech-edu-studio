@@ -5,6 +5,7 @@ import type { Rng } from '../lib/rng.ts';
 import type { ActiviteConfig, ConsigneActivite, Mission, Profil, Theme } from '../types.ts';
 import { cheminDoigt } from './cheminDoigt.tsx';
 import { chercheTrouve } from './chercheTrouve.tsx';
+import { comptine } from './comptine.tsx';
 import { compter } from './compter.tsx';
 import { gommettes } from './gommettes.tsx';
 import { intrus } from './intrus.tsx';
@@ -13,6 +14,7 @@ import { montreObjet } from './montreObjet.tsx';
 import { motImage } from './motImage.tsx';
 import { ombres } from './ombres.tsx';
 import { pointilles } from './pointilles.tsx';
+import { souffle } from './souffle.tsx';
 import { suite } from './suite.tsx';
 import { trouveLeMeme } from './trouveLeMeme.tsx';
 
@@ -45,6 +47,8 @@ export const REGISTRE: Record<string, Generateur> = {
   [gommettes.type]: gommettes,
   [cheminDoigt.type]: cheminDoigt,
   [pointilles.type]: pointilles,
+  [comptine.type]: comptine,
+  [souffle.type]: souffle,
 };
 
 /** Générateur d'un type d'activité ; signale un type absent du registre. */

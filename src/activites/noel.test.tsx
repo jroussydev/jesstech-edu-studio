@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { cahierPour, donneesDuTheme, PROFILS } from '../donnees.ts';
 import { creerRng } from '../lib/rng.ts';
 import { tirerChercheTrouve } from './chercheTrouve.tsx';
+import { choisirComptine } from './comptine.tsx';
 import { REGISTRE } from './registre.ts';
 import { tirerSuite } from './suite.tsx';
 
@@ -39,6 +40,35 @@ describe('formes finales', () => {
     }));
     expect(html).toContain('aria-label="Grand labyrinthe"');
     expect(html.match(/<svg x=/g)).toHaveLength(3);   // 2 amis + l'arrivée
+  });
+});
+
+describe('jeux à vivre (RG20)', () => {
+  const contexte = (numero: number) => ({
+    rng: creerRng(3), demi: false, profil: PROFILS[0], theme, mission: missions.find((m) => m.numero === numero)!, filou: 'filou.png',
+  });
+
+  it('la comptine prend 2 vers en TPS, 4 sinon, de préférence celle d\'un mot de la mission', () => {
+    const mission2 = missions.find((m) => m.numero === 2)!;   // « Le bonhomme de neige »
+    expect(choisirComptine(theme, mission2, '4 vers', creerRng(1)).mot).toBe('bonhommeDeNeige');
+    expect(choisirComptine(theme, missions.find((m) => m.numero === 7)!, '2 vers (TPS)', creerRng(1)).mot).toBe('renne');
+    for (const variante of ['2 vers (TPS)', '4 vers', 'avec rimes à compléter']) {
+      expect(choisirComptine(theme, mission2, variante, creerRng(2)).vers).toHaveLength(variante.startsWith('2') ? 2 : 4);
+    }
+  });
+
+  it('« avec rimes à compléter » cache le dernier mot des vers pairs', () => {
+    const html = renderToStaticMarkup(REGISTRE.comptine.rendre({ type: 'comptine', variante: 'avec rimes à compléter' }, contexte(2)));
+    expect(html).toContain('une écharpe au …');
+    expect(html).toContain('il reste un …');
+    expect(html).toContain('tout rond, tout blanc,');
+  });
+
+  it('le jeu de souffle nomme l\'objet et l\'arrivée dans sa consigne', () => {
+    const config = (variante: string) => ({ type: 'souffle', variante, params: { objet: 'flocon', arrivee: 'sapin' } });
+    expect(REGISTRE.souffle.consigne(config('parcours tracé')).texte).toBe('Souffle dans la paille pour pousser le flocon jusqu\'au sapin.');
+    expect(REGISTRE.souffle.consigne(config('course à deux')).texte).toBe('Fais la course avec ton adulte : souffle sur ton flocon jusqu\'au sapin.');
+    expect(REGISTRE.souffle.consigne(config('souffle libre')).texte).toBe('Souffle sur le flocon avec ta paille.');
   });
 });
 
