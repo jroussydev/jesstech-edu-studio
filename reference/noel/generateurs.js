@@ -208,4 +208,14 @@ export const GEN = {
     s+=dessin(k,244,24,54,54);
     return { picto:'doigt', texte:texteConsigne, svg:svg(300,122,s,'Chemin') };
   },
+  pointilles(a, r, demi, ctx){
+    /* une ligne par objet, de Filou jusqu'à l'objet ; 4 bosses de 44 entre x=60 et x=236 */
+    const forme={ 'traits horizontaux':'H236', vagues:'q22 -16 44 0 t44 0 t44 0 t44 0', ponts:'a22 20 0 0 1 44 0 a22 20 0 0 1 44 0 a22 20 0 0 1 44 0 a22 20 0 0 1 44 0' }[a.variante] ?? 'H236';
+    let s='';
+    a.params.cibles.forEach((k,i)=>{ const y=4+i*52, ly=y+30;
+      s+=`<image href="${ctx.filou}" x="4" y="${y}" width="40" height="46" preserveAspectRatio="xMidYMid meet" style="filter:var(--image-filtre)"/>`;
+      s+=`<path d="M60 ${ly} ${forme}" fill="none" stroke="var(--bois-fonce)" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/><circle cx="60" cy="${ly}" r="4.5" fill="var(--sapin)"/>`;
+      s+=dessin(k,248,y+6,44,44); });
+    return { picto:'chemin', texte:'Suis les pointillés avec ton crayon.', svg:svg(300, a.params.cibles.length*52+4, s, 'Pointillés à suivre') };
+  },
 };
