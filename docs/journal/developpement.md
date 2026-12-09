@@ -211,10 +211,22 @@ Fait :
 
 Reste à faire :
 - Imprimer une page test sur la vraie imprimante (marges, gris du noir et blanc), puis choisir la source des PDF du 17/12 (application ou prototype).
-- Cahier de Clara : deux avertissements RG16 (4 catégories par semaine au lieu de 5), à regarder : catalogue TPS plus restreint ou règle à assouplir pour la TPS.
+- Cahier de Clara : deux avertissements RG16 (4 catégories par semaine au lieu de 5), à regarder : catalogue TPS plus restreint ou règle à assouplir pour la TPS (réglé plus bas : jeu « à vivre »).
 - L'imagier d'Halloween montre une case vide pour les mots sans dessin porté (« chat »…).
 - Le logo de l'en-tête reste Filou en cape d'Halloween ; dessins de Filou et couverture toujours provisoires.
 
 Problèmes rencontrés :
 - L'imagier plantait l'application au chargement (Halloween : mot « chat » sans dessin) ; corrigé par une case vide.
 - `Page.printToPDF` d'un gros cahier ne revient pas d'un bloc par le protocole de Chrome : lecture par morceaux (`transferMode: 'ReturnAsStream'`).
+
+## 2026-12-09 (suite) — Impression test et un jeu « à vivre » par semaine
+Fait :
+- Impression test : en noir et blanc, l'étiquette des pages dorées (finale, Bravo, bonus) passe sur fond noir.
+- RG20 change (décision du jour) : un jeu « à vivre » par semaine, pour toutes les classes, le mercredi. `composer.ts` l'applique et avertit s'il manque.
+- Deux jeux à vivre portés : `comptine` (comptines du thème dans `theme.json`, vers longs sur deux lignes, forme « rimes à compléter ») et `souffle` (souffle libre, parcours tracé, course à deux avec l'adulte).
+- Cahiers de Noël : mission 3 et mission 8 reçoivent le jeu à vivre (Clara : souffle puis comptine du renne ; Mathieu : comptine du bonhomme de neige puis course de souffle), notes « Pour l'adulte » adaptées. Clara a maintenant 5 catégories par semaine : plus aucun avertissement de composition.
+- Vérifié à l'écran, couleur et noir et blanc. 363 tests verts.
+
+Reste à faire :
+- Pastilles numérotées des pages dorées encore pâles en noir et blanc (à décider).
+- Tirer les PDF définitifs du 17/12 depuis l'application.
