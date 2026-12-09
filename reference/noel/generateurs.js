@@ -11,6 +11,9 @@ const boite = (x,y,w,h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" r
 const point = (x,y) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--bois-fonce)"/>`;
 const GOMMETTES = ['var(--gommette-a)','var(--gommette-b)','var(--gommette-c)'];
 const rond = (x,y,rg,i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rg}" fill="${GOMMETTES[i%3]}" fill-opacity=".16" stroke="${GOMMETTES[i%3]}" stroke-width="2" stroke-dasharray="4 3"/>`;
+/* Chemin à suivre au doigt : une large route claire, des pointillés au milieu, un point de départ. */
+const route = (d, large) => { const depart=d.match(/^M(\S+) (\S+)/);
+  return `<path d="${d}" fill="none" stroke="var(--chemin)" stroke-width="${large}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="var(--bois-fonce)" stroke-width="2.6" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${depart[1]}" cy="${depart[2]}" r="6" fill="var(--sapin)" stroke="${T}" stroke-width="2"/>`; };
 const texte = (x,y,t,taille,ancre='middle') => `<text x="${x}" y="${y}" text-anchor="${ancre}" font-size="${taille}" font-weight="700" fill="${T}" font-family="Andika, sans-serif">${t}</text>`;
 
 export const maj = k => OBJ[k].min.toUpperCase();
@@ -186,5 +189,23 @@ export const GEN = {
     const n=a.params.n ?? 3; let s='';
     for(let i=0;i<n;i++){ const x=8+i*92; s+=dessin(k,x,6,76,76,true)+rond(x+38,46,13,i); }
     return { picto:'colle', texte:`Colle une gommette sur chaque ${OBJ[k].min}.`, svg:svg(n*92+4,88,s,'Gommettes') };
+  },
+  cheminDoigt(a, r, demi, ctx){
+    const k=a.params.arrivee, texteConsigne=`Suis le chemin avec ton doigt jusqu'${jusqua(k)}.`;
+    if(a.variante==='avec obstacles'){ /* grand chemin en lacets, un arrêt à chaque ami, le sapin à l'arrivée */
+      const d='M40 40 H160 Q190 40 190 70 Q190 100 160 100 H50 Q20 100 20 130 Q20 160 50 160 H160 Q190 160 190 190 Q190 220 160 220 H80';
+      let s=route(d,28)+`<image href="${ctx.filou}" x="0" y="2" width="40" height="44" preserveAspectRatio="xMidYMid meet" style="filter:var(--image-filtre)"/>`;
+      const arrets=[[110,40],[105,100],[110,160]];
+      (a.params.amis ?? []).slice(0,3).forEach((ami,i)=>{ const [x,y]=arrets[i];
+        s+=`<circle cx="${x}" cy="${y}" r="7" fill="var(--or)" stroke="${T}" stroke-width="1.6"/>`+dessin(ami, x-15, y+16, 30, 30); });
+      s+=dessin(k,8,190,56,60);
+      return { picto:'doigt', texte:texteConsigne, svg:svg(210,252,s,'Grand chemin') };
+    }
+    const d={ vague:'M62 78 C110 10 150 118 196 58 S238 36 246 52',
+      zigzag:'M62 84 L102 34 L142 86 L182 34 L222 84 L246 56',
+      'créneaux':'M62 90 V34 H118 V90 H174 V34 H230 V60 H246' }[a.variante] ?? 'M62 60 H246';
+    let s=route(d,30)+`<image href="${ctx.filou}" x="0" y="${a.variante==='vague'?38:50}" width="56" height="62" preserveAspectRatio="xMidYMid meet" style="filter:var(--image-filtre)"/>`;
+    s+=dessin(k,244,24,54,54);
+    return { picto:'doigt', texte:texteConsigne, svg:svg(300,122,s,'Chemin') };
   },
 };
