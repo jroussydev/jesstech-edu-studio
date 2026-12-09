@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-09 — Piste « thèmes et amis de Filou »
+Décision : piste notée dans la feuille de route (`07` §5 quater), à concevoir après les vacances de Noël : 8 thèmes (montagne, mer, forêt, carnaval, sports d'hiver, automne, printemps, piscine) en plus d'Halloween, Noël et Pâques, chacun avec un nom simple et une période seulement indicative ; cinq amis de Filou (Pompon, Biscotte, Noisette, Barnabé, Miette) qui guident les consignes selon le type d'activité. Rien n'est codé avant.
+Pourquoi : les poses de Filou et les scènes des 8 thèmes sont prêtes (`reference/themes/`) ; des amis liés aux types d'activité donnent envie de suivre les consignes et une trame aux histoires.
+Écarté : nommer les thèmes par des vacances (un thème « mer » ou « forêt » sert à plusieurs périodes) ; commencer avant les PDF de Noël.
+
 ## 2026-12-09 — Missions écrites gardées pour le profil enregistré seulement
 Décision : dans l'aperçu, les missions écrites à la main dans le cahier JSON sont gardées tant que la classe et les difficultés du formulaire sont celles du profil enregistré. Si l'une change, tout le cahier est composé par `composer.ts` (`cahierPourProfil`). Le nombre de jeux par page reste celui du profil enregistré.
 Pourquoi : une composition écrite pour Mathieu en GS ne convient plus à une autre classe ou à d'autres difficultés ; sans cette règle, changer le formulaire ne changerait rien à l'écran (le cahier d'Halloween n'a que la mission 4, écrite).

@@ -1,6 +1,6 @@
 # 07 — Feuille de route et idées · JessTech Edu Studio
 
-> Version 0.4 — 09/12/2026 — statut : à valider
+> Version 0.5 — 09/12/2026 — statut : à valider
 > Principe : tout ce qui est fait à la main pour le cahier de Toussaint doit pouvoir être **généré automatiquement** par l'application.
 
 ## 1. Parcours cible (V2)
@@ -77,6 +77,40 @@ Pour Noël 2026, un livret de 16 pages en A6 a été fait à la main, hors de l'
 - **Contenu** : livret court (16 pages), un jeu par page, textes plus courts ; RG13 encore plus sollicitée, taille de police minimale à fixer pour rester lisible.
 - **Polices par thème** : les titres et le texte pourraient changer avec le thème au lieu d'Andika et Grandstander partout. Une écriture cursive (Playwrite) reste réservée aux titres ; lisibilité à vérifier pour la GS et le CP. Polices empaquetées par `@fontsource` (décision du 2026-10-17), si elles y sont.
 
+## 5 quater. Piste : thèmes et amis de Filou (après les vacances de Noël)
+Images prêtes dans `reference/themes/` (4 poses de Filou et une scène avec ses amis par thème ; détail dans son `LISEZMOI.md`).
+
+**Thèmes.** 8 thèmes s'ajoutent à Halloween, Noël et Pâques. Chaque thème porte un nom simple ; la période n'est qu'une indication, pour aider à choisir, jamais une contrainte.
+
+| Thème | Période indicative |
+|---|---|
+| Halloween | Toussaint |
+| Automne | Toussaint, automne |
+| Forêt | toute l'année |
+| Noël | vacances de Noël |
+| Sports d'hiver | vacances d'hiver |
+| Montagne | vacances d'hiver, été |
+| Carnaval | vacances d'hiver |
+| Pâques | vacances de printemps |
+| Printemps | vacances de printemps |
+| Mer | été |
+| Piscine | été, toute l'année |
+
+Conséquences à étudier : la liste « Vacances » du panneau devient une liste de thèmes (nom et période en indication) ; chaque thème a ses mots, ses dessins, ses couleurs (`[data-vacances]`), ses costumes de Filou (les 4 poses) et sa scène (couverture, ouverture ou « Bravo ») ; les poses (600 à 800 px de large) suffisent pour l'intérieur, la couverture demande la scène (1152 × 864 px).
+
+**Les amis de Filou.** Cinq amis guident les consignes selon le type d'activité, Filou restant le héros qui guide l'enfant :
+
+| Ami | Caractère | Activités qu'il guide |
+|---|---|---|
+| Pompon, le hérisson | doux, patient, un peu timide | graphisme, tracer, repasser les pointillés |
+| Biscotte, la lapine | rapide, toujours en train de sauter | compter, les nombres, les suites |
+| Noisette, l'écureuil | curieuse, collectionne tout | observer, trier, cherche et trouve |
+| Barnabé, le blaireau | costaud, adore construire | labyrinthes, logique, puzzles |
+| Miette, la souris | toute petite mais très maligne | les détails, les lettres, la lecture |
+
+Exemples : « Aide Noisette à retrouver ses 5 glands cachés ! », « Barnabé s'est perdu dans son terrier, montre-lui le chemin ! ».
+À étudier : l'ami est déduit de la catégorie du jeu dans le catalogue (GR → Pompon, NB → Biscotte…) ; la consigne garde la règle « un pictogramme + une phrase + une seule action » ; une consigne avec un ami reste courte et compréhensible sans connaître l'ami ; un petit portrait de l'ami à côté de la consigne demande des dessins séparés (les scènes ne suffisent pas).
+
 ## 6. Points d'attention pour la version publique
 - **Données d'enfants (RGPD)** : ne stocker que le strict nécessaire (prénom, niveau, cases cochées), consentement du parent, hébergement en Europe, suppression facile du compte et des cahiers.
 - **Illustrations** : c'est le vrai goulot d'étranglement. Chaque thème a besoin d'un « pack » (12 mots + 4 poses de Filou) dans un style cohérent. Vérifier les droits d'usage commercial des images générées par IA avant de vendre.
@@ -87,6 +121,7 @@ Pour Noël 2026, un livret de 16 pages en A6 a été fait à la main, hors de l'
 |---|---|---|
 | **V1 (Toussaint 2026)** | Cahier Halloween de Mathieu et Clara, aperçu, impression (A4, A5 feuille par jour ou livret plié), une activité bonus | Fichiers JSON |
 | **Noël 2026** (PDF le 17/12, vacances le 19/12) | Cahiers de Noël de Mathieu et Clara (Père Noël et hiver, sans élément religieux), faits à partir des prototypes HTML comme à la Toussaint ; données écrites au format de l'application (`donnees/themes/noel/`, `donnees/cahiers/noel-2026-*.json`) pour servir telles quelles quand elle saura changer de thème. L'application React reprend ensuite à l'étape 7 (`04-architecture.md` §7) | Fichiers JSON |
+| **Après Noël 2026** | Piste « thèmes et amis de Filou » (§5 quater) : 8 nouveaux thèmes et les cinq amis qui guident les consignes, à concevoir après les vacances | Fichiers JSON |
 | **V1.1** | Décoration des pages, histoire en post-it, différences, frappe les syllabes, smiley du jour | Fichiers JSON |
 | **V2** | Formulaire enfant + besoins + jeux, génération automatique, cahiers enregistrés, aperçu modifiable ; piste du format A6 en livret de poche et des polices par thème (§5 ter) | Node.js + PostgreSQL |
 | **V3** | Comptes parents, nouveaux thèmes (Noël, Pâques), textes générés, partage, offre commerciale | idem + paiement |
