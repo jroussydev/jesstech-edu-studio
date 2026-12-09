@@ -339,6 +339,13 @@ Les étapes 3 et suivantes suivent l'ordre de construction de la maquette (`05-m
    Les textes et dessins propres à un thème (récit d'ouverture, page « Bravo », activité bonus) vont dans `theme.json` (champs facultatifs) : un thème qui ne les a pas encore garde une page de test.
 
    Le rendu de chaque page est choisi par `pages/PageDuCahier.tsx` ; les lettres à repasser sont dans `lib/lettres.ts` (logique pure, testée) et dessinées par `composants/MotARepasser.tsx`. `lib/labyrinthe.ts` accepte une entrée et une sortie sur n'importe quel côté (grand labyrinthe final, de haut en bas).
+10. **Variété et difficulté des activités** (commencée le 2026-12-09, après l'impression test) : les formes du catalogue donnaient parfois le même dessin, repris tel quel du prototype. Chaque forme a maintenant son dessin, tiré avec la graine de l'activité, et la difficulté suit la classe.
+   1. Plan et décision du jour.
+   2. Labyrinthes : taille selon la classe (plus grand et plus long en GS) ; formes « grille ronde », « en forme d'objet » et « avec objets à ramasser » vraiment dessinées.
+   3. Gommettes des pages « histoire et création » : positions tirées avec la graine de la mission, autour du dessin sans le chevaucher.
+   4. Chemins au doigt et pointillés : tracés générés avec la graine (amplitude, nombre de bosses, sens) et formes manquantes.
+   5. « Cherche et trouve » : la scène en désordre et les objets tournés différents de la grille.
+   6. Cahiers écrits à la main : plus de forme répétée sans raison ; un test le vérifie.
 
 Commits prévus (étape 3, un par sous-étape) :
 - `feat: coquille de l'interface en trois zones`

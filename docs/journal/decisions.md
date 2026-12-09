@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-09 — Étape 10 : variété et difficulté avant d'imprimer
+Décision : les PDF de Noël attendent l'étape 10 (`04-architecture.md` §7). Chaque forme d'un jeu doit donner un dessin différent, tiré avec la graine de l'activité (tracés, positions des gommettes, taille et forme des labyrinthes), et la difficulté suit la classe (labyrinthes plus grands en GS). Les cahiers écrits à la main ne répètent plus une forme sans raison.
+Pourquoi : à l'impression test, Jessica a vu trop de répétitions (gommettes toujours aux mêmes endroits, tracés au doigt identiques) et des labyrinthes trop faciles pour la GS. Le code reprenait le prototype à l'identique : plusieurs formes du catalogue n'étaient pas dessinées.
+Écarté : imprimer tout de suite et corriger après les vacances.
+
 ## 2026-12-09 — Un jeu « à vivre » par semaine, pour toutes les classes
 Décision : RG20 change (`06-catalogue-jeux.md` §7). Chaque semaine contient un jeu « à vivre » (comptine avec les gestes, souffle…), pour toutes les classes et plus seulement en TPS, au milieu de la semaine. Les cahiers de Noël de Mathieu et Clara en reçoivent un par semaine, à la place d'une fiche dont la catégorie reste couverte ailleurs dans la semaine. Les comptines sont rangées dans le thème (`theme.json`).
 Pourquoi : les parents prennent rarement le temps de jouer avec leur enfant ; une fois par semaine, un jeu sans fiche à faire ensemble les y invite. Pour Clara, cela apporte aussi la 5e catégorie de la semaine (RG16).
