@@ -325,6 +325,13 @@
 
 .parent b { color: var(--trait); }
 
+/* Note réduite (carte à offrir) : le dessin gagne la hauteur. */
+.parent.petite {
+  font-size: calc(1.55cqw * var(--kp, 1) * var(--kb, 1));
+  line-height: 1.25;
+  padding-top: 0.6cqw;
+}
+
 /* Page de test (PageVide) */
 .page-vide {
   height: 100%;

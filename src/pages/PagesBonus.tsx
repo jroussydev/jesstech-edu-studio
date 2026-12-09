@@ -195,7 +195,7 @@ export function PageBonusCarte({ theme, bonus, profil, folio }: PageBonusProps) 
           </div>
         </section>
       </div>
-      <NoteParent texte={`Imprimez cette page sur du papier épais. Découpez la carte sur les pointillés et pliez-la sur la ligne « pli » : le dessin se retrouve devant. À l'intérieur, ${profil.prenom} dessine et vous écrivez son message sous sa dictée.${toutPetit ? ' Pour la main : peinture lavable au doigt, ou contour de la main au crayon.' : ''}`} />
+      <NoteParent texte={`Imprimez cette page sur du papier épais. Découpez la carte sur les pointillés et pliez-la sur la ligne « pli » : le dessin se retrouve devant. À l'intérieur, ${profil.prenom} dessine et vous écrivez son message sous sa dictée.${toutPetit ? ' Pour la main : peinture lavable au doigt, ou contour de la main au crayon.' : ''}`} petite />
       <div className="folio">{folio}</div>
     </div>
   );
