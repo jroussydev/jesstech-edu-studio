@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-09 — Piste du format A6 en livret de poche
+Décision : le format A6 en livret de poche est noté comme piste pour la V2 (`07-feuille-de-route.md` §5 ter), avec des polices choisies par thème. Rien n'est codé avant l'étape 7 ; le cahier des charges (01) et l'analyse fonctionnelle (03) seront mis à jour quand la piste sera validée.
+Pourquoi : un livret de Noël de 16 pages en A6 a été fait à la main pour Noël 2026, hors de l'application (Playwrite FR Trad pour les titres, Playpen Sans pour le texte), en plus des cahiers du prototype. Le format de poche mérite d'être proposé, mais l'objectif reste les PDF du 17/12.
+Écarté : ajouter l'A6 à l'application ou aux prototypes avant le 17/12.
+
 ## 2026-12-05 — RG14 quand le catalogue manque de formes, page créative quotidienne
 Décision : quand un jeu revient plus souvent que le catalogue n'a de formes adaptées à la classe de l'enfant, une forme peut servir à nouveau ; chaque répétition est listée dans `docs/themes/noel.md` (§5 et §6) et vérifiée par `src/donnees-noel.test.ts`, qui refuse toute autre répétition. La page créative de chaque mission (coloriage, gommettes, et mot à repasser en GS) est une habitude quotidienne (RG17) : elle garde la même forme tous les jours, hors du compte de RG14 ; seul le mot à repasser change de forme d'une semaine à l'autre.
 Pourquoi : avec 10 missions, certains jeux (ombres, intrus, compter, associer) reviennent 4 fois pour 2 ou 3 formes en GS, et en TPS seule une forme de « trouve le même » ou des « ombres » convient. Écrire les répétitions noir sur blanc les rend visibles au lieu de les laisser passer.

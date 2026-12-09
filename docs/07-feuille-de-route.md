@@ -1,6 +1,6 @@
 # 07 — Feuille de route et idées · JessTech Edu Studio
 
-> Version 0.3 — 05/12/2026 — statut : à valider
+> Version 0.4 — 09/12/2026 — statut : à valider
 > Principe : tout ce qui est fait à la main pour le cahier de Toussaint doit pouvoir être **généré automatiquement** par l'application.
 
 ## 1. Parcours cible (V2)
@@ -69,6 +69,14 @@ Chaque cahier est livré avec **un bricolage à faire avec l'enfant**, sur le mo
 - Une activité qui se rejoue : marionnettes, masque, jeu de société à découper.
 - Piste commerciale (V3) : cahier + bricolage à imprimer à petit prix, et plus tard un kit papier envoyé par la poste en option.
 
+## 5 ter. Piste : format A6, le livret de poche
+Pour Noël 2026, un livret de 16 pages en A6 a été fait à la main, hors de l'application, en plus des cahiers du prototype. Polices : **Playwrite FR Trad** pour les titres, **Playpen Sans** pour le texte. Un petit livret qui tient dans la poche ou le sac, pour un trajet ou une salle d'attente.
+À étudier avant de le proposer dans l'application :
+- **Format** : A6 (105 × 148 mm) ajouté à `FORMATS` (`types.ts`), rendu à taille réelle et réduit par `transform: scale()` comme A4 et A5.
+- **Impression** : 4 pages A6 par face d'une feuille A4, donc 8 pages par feuille recto verso ; nouvelle imposition dans `cahier/assemblage.ts` (extension de RG22, livret complété au multiple de 8 ou de 16) et repères de coupe.
+- **Contenu** : livret court (16 pages), un jeu par page, textes plus courts ; RG13 encore plus sollicitée, taille de police minimale à fixer pour rester lisible.
+- **Polices par thème** : les titres et le texte pourraient changer avec le thème au lieu d'Andika et Grandstander partout. Une écriture cursive (Playwrite) reste réservée aux titres ; lisibilité à vérifier pour la GS et le CP. Polices empaquetées par `@fontsource` (décision du 2026-10-17), si elles y sont.
+
 ## 6. Points d'attention pour la version publique
 - **Données d'enfants (RGPD)** : ne stocker que le strict nécessaire (prénom, niveau, cases cochées), consentement du parent, hébergement en Europe, suppression facile du compte et des cahiers.
 - **Illustrations** : c'est le vrai goulot d'étranglement. Chaque thème a besoin d'un « pack » (12 mots + 4 poses de Filou) dans un style cohérent. Vérifier les droits d'usage commercial des images générées par IA avant de vendre.
@@ -80,5 +88,5 @@ Chaque cahier est livré avec **un bricolage à faire avec l'enfant**, sur le mo
 | **V1 (Toussaint 2026)** | Cahier Halloween de Mathieu et Clara, aperçu, impression (A4, A5 feuille par jour ou livret plié), une activité bonus | Fichiers JSON |
 | **Noël 2026** (PDF le 17/12, vacances le 19/12) | Cahiers de Noël de Mathieu et Clara (Père Noël et hiver, sans élément religieux), faits à partir des prototypes HTML comme à la Toussaint ; données écrites au format de l'application (`donnees/themes/noel/`, `donnees/cahiers/noel-2026-*.json`) pour servir telles quelles quand elle saura changer de thème. L'application React reprend ensuite à l'étape 7 (`04-architecture.md` §7) | Fichiers JSON |
 | **V1.1** | Décoration des pages, histoire en post-it, différences, frappe les syllabes, smiley du jour | Fichiers JSON |
-| **V2** | Formulaire enfant + besoins + jeux, génération automatique, cahiers enregistrés, aperçu modifiable | Node.js + PostgreSQL |
+| **V2** | Formulaire enfant + besoins + jeux, génération automatique, cahiers enregistrés, aperçu modifiable ; piste du format A6 en livret de poche et des polices par thème (§5 ter) | Node.js + PostgreSQL |
 | **V3** | Comptes parents, nouveaux thèmes (Noël, Pâques), textes générés, partage, offre commerciale | idem + paiement |
