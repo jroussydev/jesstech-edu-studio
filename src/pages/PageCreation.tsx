@@ -7,6 +7,8 @@ import { MotARepasser } from '../composants/MotARepasser.tsx';
 import { Dessin } from '../illustrations/Dessin.tsx';
 import { TRAIT } from '../illustrations/trait.ts';
 import { Rond } from '../activites/formes.tsx';
+import { DISPOSITIONS, tirerScene, type Boite } from '../cahier/scene.ts';
+import { creerRng } from '../lib/rng.ts';
 import type { ActiviteConfig, ConsigneActivite, Mission, Profil } from '../types.ts';
 
 interface PageCreationProps {
@@ -16,24 +18,24 @@ interface PageCreationProps {
 }
 
 const DEUX_LIGNES = 'grandes lettres puis petites';
+const DECALAGE_GRAINE = 7919;    // la scène a sa propre graine, tirée de celle de la mission
 
-// Ronds à gommettes autour du dessin : peu et grands pour la TPS, plus nombreux et petits ensuite.
-const RONDS_TPS = [[24, 28], [80, 20], [24, 104], [178, 104], [118, 34]];
-const RONDS = [[20, 20], [58, 36], [98, 14], [28, 72], [122, 46], [178, 86], [14, 118], [188, 128]];
-
-/** Scène à colorier : le premier objet en grand, le second en bas à gauche, une étoile dans le ciel, des ronds à gommettes. */
-function scene(objets: string[], toutPetit: boolean) {
+/** Scène à colorier, tirée avec la graine de la mission (cahier/scene.ts) : le premier objet en grand, le second
+    dans un coin du bas, une étoile dans le ciel, et les ronds à gommettes sur le dessin, autour ou en guirlande. */
+function scene(objets: string[], toutPetit: boolean, mission: Mission) {
   const [a, b] = objets;
-  const rayon = toutPetit ? 13 : 7;
+  const s = tirerScene(creerRng(mission.graine + DECALAGE_GRAINE), mission.numero, toutPetit, Boolean(b));
+  const ronds = s.ronds.map((p, i) => <Rond key={i} x={p.x} y={p.y} rayon={s.rayon} rang={i} trait={1.8} />);
+  const dessin = (cle: string, boite: Boite) => <Dessin cle={cle} x={boite.x} y={boite.y} largeur={boite.largeur} hauteur={boite.hauteur} aColorier />;
   return (
     <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Dessin à colorier">
       <path d="M0 196 Q50 176 100 190 T200 186" fill="none" stroke={TRAIT} strokeWidth="2.4" strokeLinecap="round" />
-      {!objets.includes('etoile') && <Dessin cle="etoile" x={146} y={6} largeur={44} hauteur={44} aColorier />}
-      {(toutPetit ? RONDS_TPS : RONDS).map(([x, y], i) => <Rond key={i} x={x} y={y} rayon={rayon} rang={i} trait={1.8} />)}
-      {toutPetit
-        ? <Dessin cle={a} x={40} y={52} largeur={124} hauteur={134} aColorier />
-        : <Dessin cle={a} x={44} y={58} largeur={112} hauteur={122} aColorier />}
-      {b && <Dessin cle={b} x={4} y={140} largeur={54} hauteur={52} aColorier />}
+      {s.etoile && !objets.includes('etoile') && dessin('etoile', s.etoile)}
+      {s.guirlande && <path d={s.guirlande} fill="none" stroke={TRAIT} strokeWidth="1.6" strokeLinecap="round" />}
+      {s.disposition !== 'sur' && ronds}
+      {dessin(a, s.principal)}
+      {b && s.second && dessin(b, s.second)}
+      {s.disposition === 'sur' && ronds}
     </svg>
   );
 }
@@ -50,7 +52,10 @@ export function PageCreation({ mission, profil, folio }: PageCreationProps) {
   // RG6 : consignes numérotées dans l'ordre de lecture.
   const consignes: ConsigneActivite[] = [];
   if (coloriage) consignes.push({ picto: 'colorie', texte: 'Colorie le dessin.' });
-  if (gommettes) consignes.push({ picto: 'colle', texte: 'Colle une gommette sur chaque rond.' });
+  if (gommettes) {
+    const texte = { sur: 'Décore le dessin : une gommette sur chaque rond.', autour: 'Colle une gommette sur chaque rond.', guirlande: 'Colle une gommette sur chaque rond de la guirlande.' };
+    consignes.push({ picto: 'colle', texte: texte[DISPOSITIONS[mission.numero % DISPOSITIONS.length]] });
+  }
   const objets = coloriage ? parametreListeFacultatif(coloriage, 'scene') : [];
   const deuxLignes = repasse?.variante === DEUX_LIGNES;
 
@@ -63,7 +68,7 @@ export function PageCreation({ mission, profil, folio }: PageCreationProps) {
           <div className="consignes">
             {consignes.map((c, i) => <Consigne key={i} numero={i + 1} consigne={c} />)}
           </div>
-          <div className="contenu">{scene(objets.length ? objets : mission.mots, toutPetit)}</div>
+          <div className="contenu">{scene(objets.length ? objets : mission.mots, toutPetit, mission)}</div>
         </section>
         {repasse && (
           <section className="zone" style={{ flex: deuxLignes ? 1.8 : 1.1 }}>
