@@ -37,9 +37,34 @@
   --eau: #9CCBEA;
   --eau-bord: #3D7DB0;
   --mur-clair: #CDBBA7;
+  /* Couleurs des dessins de Noël, définies pour tous les thèmes (reference/noel/couleurs.css) */
+  --rouge: #C8382E;
+  --sapin: #2F7D4F;
+  --nuit: #2D4A7A;
+  --neige: #FFFFFF;
+  --glace: #D6E8F5;
+  --carotte: #E57A2E;
   /* Ombres translucides : identiques en couleur et en noir et blanc */
   --veinure: rgba(0, 0, 0, 0.05);      /* veines du panneau de bois */
   --ombre-texte: rgba(0, 0, 0, 0.18);  /* relief du titre sur le panneau */
+}
+
+/* Thème Noël (docs/themes/noel.md §4) : les variables d'Halloween pointent vers les couleurs de Noël.
+   Placé avant le noir et blanc, qui a la même spécificité et doit l'emporter. */
+:root[data-vacances="noel"] {
+  --trait: #2B2A28;
+  --citrouille: var(--rouge);
+  --mousse: var(--sapin);
+  --violet: var(--nuit);
+  --fantome: var(--neige);
+  --histoire: #EAF3EC;
+  --chemin: #E3EEF6;
+  --doux: #5F6B66;
+  --gommette-a: var(--rouge);
+  --gommette-b: var(--sapin);
+  --gommette-c: var(--nuit);
+  --semaine-1: var(--sapin);
+  --semaine-2: var(--rouge);
 }
 
 :root[data-impression="nb"] {
@@ -73,4 +98,11 @@
   --eau: #D9D9D9;
   --eau-bord: #555;
   --mur-clair: #BDBDBD;
+  --rouge: #8A8A8A;
+  --sapin: #5E5E5E;
+  --nuit: #4A4A4A;
+  --neige: #FFFFFF;
+  --glace: #EBEBEB;
+  --carotte: #A8A8A8;
+  --fantome: #FFFFFF;
 }

@@ -316,9 +316,9 @@ Les étapes 3 et suivantes suivent l'ordre de construction de la maquette (`05-m
 8. **Noël dans l'application** (Mathieu d'abord ; Clara quand l'application saura choisir un profil) :
    1. Plan de l'étape (ce paragraphe).
    2. `donnees.ts` charge tous les thèmes : `donneesDuTheme(id)` rend le thème, ses missions, le cahier de l'enfant et ses images (`import.meta.glob` sur `donnees/themes/*/images/`). `donnees.ts` reste le seul fichier qui lit `donnees/`.
-   3. Couleurs du thème : `tokens.css` redéfinit ses variables sous `[data-theme="noel"]` (valeurs de `reference/noel/couleurs.css`) ; le mode noir et blanc garde la priorité (règle « aucune couleur en dur »).
+   3. Couleurs du thème : `tokens.css` redéfinit ses variables sous `[data-vacances="noel"]` (valeurs de `reference/noel/couleurs.css` ; `data-theme` sert déjà au mode clair ou sombre de l'interface) ; le mode noir et blanc garde la priorité (règle « aucune couleur en dur »).
    4. Dessins de Noël portés de `reference/noel/dessins.js` dans `src/illustrations/` et inscrits dans `ILLUSTRATIONS` ; un test vérifie que chaque mot de chaque thème a son dessin.
-   5. Liste « Vacances » du panneau : Noël disponible ; le thème choisi est un état de `App` qui pilote les données, la composition, la page activités et `data-theme` ; les graines ↻ repartent de zéro au changement de thème.
+   5. Liste « Vacances » du panneau : Noël disponible ; le thème choisi est un état de `App` qui pilote les données, la composition, la page activités et `data-vacances` ; les graines ↻ repartent de zéro au changement de thème.
    6. Vérification à l'écran (cahier de Noël de Mathieu, couleur et noir et blanc) et journal.
 
    Les pages autres que « activités » restent des pages factices (titres génériques) jusqu'à leur portage ; les jeux de Noël pas encore portés s'affichent en « Jeu à venir ».
