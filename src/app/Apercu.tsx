@@ -1,10 +1,9 @@
 import { libelleFace, tailleFace } from '../cahier/assemblage.ts';
-import { MISSIONS, THEME } from '../donnees.ts';
 import { useEchelle } from '../hooks/useEchelle.ts';
 import { Face } from '../pages/Face.tsx';
 import { PageActivites } from '../pages/PageActivites.tsx';
 import { PageVide } from '../pages/PageVide.tsx';
-import type { CompositionMission, Face as FaceImprimee, Format, Profil } from '../types.ts';
+import type { CompositionMission, Face as FaceImprimee, Format, Mission, Profil, Theme } from '../types.ts';
 import type { PageFactice } from './pagesFactices.ts';
 import { Reduction } from './Reduction.tsx';
 
@@ -22,20 +21,22 @@ interface ApercuProps {
   onIndexChange: (index: number) => void;
   composition: Record<number, CompositionMission>;
   profil: Profil;
+  theme: Theme;
+  missions: Mission[];                  // missions du thème
 }
 
-export function Apercu({ format, pages, faces, index, onIndexChange, composition, profil }: ApercuProps) {
+export function Apercu({ format, pages, faces, index, onIndexChange, composition, profil, theme, missions }: ApercuProps) {
   const { largeur, hauteur } = tailleFace(format);
   const { ref, echelle } = useEchelle(largeur, PLAFOND_ECHELLE);
   const compteur = libelleFace(faces, index, format);
 
-  // En attendant composer.ts : les pages activités composées sont rendues en vrai, les autres restent des pages de test.
+  // Les pages activités composées sont rendues en vrai, les autres restent des pages de test jusqu'à leur portage.
   const rendrePage = (numero: number) => {
     const page = pages[numero - 1];
-    const mission = MISSIONS.find((m) => m.numero === page.missionActivites);
+    const mission = missions.find((m) => m.numero === page.missionActivites);
     const compositionMission = mission && composition[mission.numero];
     if (mission && compositionMission) {
-      return <PageActivites mission={mission} composition={compositionMission} profil={profil} theme={THEME} folio={numero} />;
+      return <PageActivites mission={mission} composition={compositionMission} profil={profil} theme={theme} folio={numero} />;
     }
     return <PageVide titre={page.titre} detail={`page ${numero} · ${page.detail}`} />;
   };

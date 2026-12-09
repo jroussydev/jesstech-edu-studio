@@ -1,17 +1,18 @@
 import catalogue from '../../donnees/catalogue-jeux.json';
 import { basculerDifficulte, changerPrenom, PRENOM_MAX } from '../cahier/profil.ts';
 import type { ActivitesDePage } from '../cahier/regeneration.ts';
+import type { ThemeId } from '../donnees.ts';
 import { NIVEAUX, type Difficulte, type Niveau, type Profil } from '../types.ts';
 
 // Les 13 difficultés du catalogue, dans son ordre (celui des cases et du profil).
 const DIFFICULTES = Object.entries(catalogue.difficultes) as [Difficulte, string][];
 const ORDRE_DIFFICULTES = DIFFICULTES.map(([id]) => id);
 
-// Valeurs factices pour ce qui n'est pas encore branché (le cahier).
-const VACANCES = [
-  { id: 'toussaint', libelle: 'Toussaint (Halloween)', disponible: true },
-  { id: 'noel', libelle: 'Noël', disponible: false },
-  { id: 'paques', libelle: 'Pâques', disponible: false },
+// Vacances proposées : chacune ouvre le thème de son cahier ; Pâques n'a pas encore de données.
+const VACANCES: { id: string; libelle: string; theme?: ThemeId }[] = [
+  { id: 'toussaint', libelle: 'Toussaint (Halloween)', theme: 'halloween' },
+  { id: 'noel', libelle: 'Noël', theme: 'noel' },
+  { id: 'paques', libelle: 'Pâques' },
 ];
 
 const TITRE = 'font-titre text-sm font-extrabold uppercase tracking-wide text-accent';
@@ -23,9 +24,11 @@ interface PanneauxProps {
   onProfilChange: (profil: Profil) => void;
   pagesAffichees: ActivitesDePage[];    // activités des pages de la feuille affichée (1 en A4, jusqu'à 2 en A5)
   onRegenerer: (mission: number, rang: number) => void;
+  theme: ThemeId;
+  onThemeChange: (theme: ThemeId) => void;
 }
 
-export function Panneaux({ profil, onProfilChange, pagesAffichees, onRegenerer }: PanneauxProps) {
+export function Panneaux({ profil, onProfilChange, pagesAffichees, onRegenerer, theme, onThemeChange }: PanneauxProps) {
   return (
     <aside className="interface-seulement flex flex-col gap-6 border-ligne bg-barre p-4 lg:border-l">
       <section className="flex flex-col gap-2">
@@ -86,9 +89,18 @@ export function Panneaux({ profil, onProfilChange, pagesAffichees, onRegenerer }
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor="vacances">Vacances</label>
-          <select id="vacances" name="vacances" defaultValue="toussaint" className={CHAMP}>
+          <select
+            id="vacances"
+            name="vacances"
+            value={VACANCES.find((v) => v.theme === theme)?.id}
+            onChange={(e) => {
+              const choisi = VACANCES.find((v) => v.id === e.target.value)?.theme;
+              if (choisi) onThemeChange(choisi);
+            }}
+            className={CHAMP}
+          >
             {VACANCES.map((v) => (
-              <option key={v.id} value={v.id} disabled={!v.disponible}>{v.libelle}</option>
+              <option key={v.id} value={v.id} disabled={!v.theme}>{v.libelle}</option>
             ))}
           </select>
         </div>
