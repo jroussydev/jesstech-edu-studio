@@ -4,7 +4,7 @@ import { Face } from '../pages/Face.tsx';
 import { PageActivites } from '../pages/PageActivites.tsx';
 import { PageVide } from '../pages/PageVide.tsx';
 import type { CompositionMission, Face as FaceImprimee, Format, Mission, Profil, Theme } from '../types.ts';
-import type { PageFactice } from './pagesFactices.ts';
+import { libellePage, type PageCahier } from '../cahier/pages.ts';
 import { Reduction } from './Reduction.tsx';
 
 // La feuille n'est jamais affichée à plus de 81 % de sa taille réelle (comme le prototype).
@@ -15,7 +15,7 @@ const BOUTON_PAGE =
 
 interface ApercuProps {
   format: Format;
-  pages: PageFactice[];
+  pages: PageCahier[];
   faces: FaceImprimee[];
   index: number;                        // face affichée, déjà ramenée dans les bornes
   onIndexChange: (index: number) => void;
@@ -30,15 +30,17 @@ export function Apercu({ format, pages, faces, index, onIndexChange, composition
   const { ref, echelle } = useEchelle(largeur, PLAFOND_ECHELLE);
   const compteur = libelleFace(faces, index, format);
 
-  // Les pages activités composées sont rendues en vrai, les autres restent des pages de test jusqu'à leur portage.
+  // Chaque page est rendue selon son type ; une page pas encore portée reste une page de test.
   const rendrePage = (numero: number) => {
     const page = pages[numero - 1];
-    const mission = missions.find((m) => m.numero === page.missionActivites);
-    const compositionMission = mission && composition[mission.numero];
-    if (mission && compositionMission) {
-      return <PageActivites mission={mission} composition={compositionMission} profil={profil} theme={theme} folio={numero} />;
+    if (page.type === 'activites') {
+      const mission = missions.find((m) => m.numero === page.mission);
+      const compositionMission = composition[page.mission];
+      if (mission && compositionMission) {
+        return <PageActivites mission={mission} composition={compositionMission} profil={profil} theme={theme} folio={numero} />;
+      }
     }
-    return <PageVide titre={page.titre} detail={`page ${numero} · ${page.detail}`} />;
+    return <PageVide titre={libellePage(page)} detail={`page ${numero}`} />;
   };
 
   return (

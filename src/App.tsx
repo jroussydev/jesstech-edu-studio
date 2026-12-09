@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Apercu } from './app/Apercu.tsx';
 import { BarreImpression } from './app/BarreImpression.tsx';
 import { EnTete } from './app/EnTete.tsx';
-import { DESSINS, pagesFactices, QUATRIEME } from './app/pagesFactices.ts';
+import { missionActivites, PAGE_DESSINS, PAGE_QUATRIEME, PAGES_BONUS, pagesDuCahier } from './cahier/pages.ts';
 import { Panneaux } from './app/Panneaux.tsx';
 import { TaillePapier } from './app/TaillePapier.tsx';
 import { calculerFaces, completerLivret } from './cahier/assemblage.ts';
@@ -59,16 +59,17 @@ export function App() {
     }
   };
 
-  // Le livret plié est complété au multiple de 4 pages (RG22).
+  // Le livret plié est complété au multiple de 4 pages (RG22) ; l'activité bonus, imprimée à part,
+  // suit le cahier dans les autres assemblages.
   const livret = format === 'A5' && assemblage === 'livret';
-  const pagesDuTheme = pagesFactices(theme);
-  const pages = livret ? completerLivret(pagesDuTheme, DESSINS, QUATRIEME) : pagesDuTheme;
+  const pagesCahier = pagesDuCahier(cahier, missions);
+  const pages = livret ? completerLivret(pagesCahier, PAGE_DESSINS, PAGE_QUATRIEME) : [...pagesCahier, ...PAGES_BONUS];
   const faces = calculerFaces(pages.length, format, assemblage);
   // La face affichée est connue de l'aperçu et du panneau « Cette page ».
   // L'index demandé est ramené dans les bornes quand le nombre de faces change (A4 ↔ A5).
   const [indexDemande, setIndexDemande] = useState(0);
   const index = Math.min(indexDemande, faces.length - 1);
-  const pagesAffichees = activitesDesPages(faces[index].pages, (n) => pages[n - 1].missionActivites, composition);
+  const pagesAffichees = activitesDesPages(faces[index].pages, (n) => missionActivites(pages[n - 1]), composition);
 
   // La graine actuelle est relue dans l'état le plus récent : deux clics rapides donnent bien deux graines.
   const regenererActivite = (numeroMission: number, rang: number) => {
