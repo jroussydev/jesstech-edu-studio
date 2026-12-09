@@ -31,7 +31,7 @@ export const souffle: Generateur = {
     return { picto: 'paille', texte: `Souffle dans la paille pour pousser ${leX(cle)} ${arrivee}.` };
   },
 
-  rendre: (config) => {
+  rendre: (config, ctx) => {
     const objet = parametreTexte(config, 'objet');
 
     // Souffle libre : le grand objet à découper, puis à faire voler sur la table.
@@ -47,21 +47,26 @@ export const souffle: Generateur = {
     const arrivee = parametreTexte(config, 'arrivee');
 
     // Course à deux : deux pistes droites, une pour l'enfant, une pour l'adulte, la même arrivée.
+    // À côté d'un autre bloc, les pistes raccourcissent et s'écartent pour garder le dessin lisible.
     if (config.variante === COURSE) {
+      const largeur = ctx.demi ? 220 : 300;
+      const ecart = ctx.demi ? 80 : 56;
+      const hauteur = 46 + ecart + 30;
+      const ligneArrivee = largeur - 58;
       return (
-        <svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Course de souffle à deux">
+        <svg viewBox={`0 0 ${largeur} ${hauteur}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Course de souffle à deux">
           {['moi', 'mon adulte'].map((qui, i) => {
-            const y = 30 + i * 56;
+            const y = 40 + i * ecart;
             return (
               <g key={qui}>
-                <Route d={`M60 ${y} H236`} largeur={26} />
-                {objetADecouper(objet, 30, y - 15, 30)}
-                <text x={70} y={y - 17} fontSize="10" fill="var(--doux)" fontFamily={POLICE}>{qui}</text>
+                <Route d={`M54 ${y} H${ligneArrivee - 4}`} largeur={26} />
+                {objetADecouper(objet, 6, y - 17, 34)}
+                <text x={60} y={y - 19} fontSize="12" fill="var(--doux)" fontFamily={POLICE}>{qui}</text>
               </g>
             );
           })}
-          <line x1="240" y1="8" x2="240" y2="120" stroke={TRAIT} strokeWidth="2" strokeDasharray="6 4" />
-          <Dessin cle={arrivee} x={248} y={38} largeur={50} hauteur={50} />
+          <line x1={ligneArrivee} y1="10" x2={ligneArrivee} y2={hauteur - 8} stroke={TRAIT} strokeWidth="2" strokeDasharray="6 4" />
+          <Dessin cle={arrivee} x={ligneArrivee + 6} y={40 + ecart / 2 - 25} largeur={50} hauteur={50} />
         </svg>
       );
     }

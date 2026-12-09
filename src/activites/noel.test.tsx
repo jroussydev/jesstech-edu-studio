@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { cahierPour, donneesDuTheme, PROFILS } from '../donnees.ts';
 import { creerRng } from '../lib/rng.ts';
 import { tirerChercheTrouve } from './chercheTrouve.tsx';
-import { choisirComptine } from './comptine.tsx';
+import { choisirComptine, couper } from './comptine.tsx';
 import { REGISTRE } from './registre.ts';
 import { tirerSuite } from './suite.tsx';
 
@@ -59,9 +59,16 @@ describe('jeux à vivre (RG20)', () => {
 
   it('« avec rimes à compléter » cache le dernier mot des vers pairs', () => {
     const html = renderToStaticMarkup(REGISTRE.comptine.rendre({ type: 'comptine', variante: 'avec rimes à compléter' }, contexte(2)));
-    expect(html).toContain('une écharpe au …');
-    expect(html).toContain('il reste un …');
-    expect(html).toContain('tout rond, tout blanc,');
+    const texte = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    expect(texte).toContain('une écharpe au …');
+    expect(texte).toContain('il reste un …');
+    expect(texte).toContain('tout rond, tout blanc,');
+  });
+
+  it('coupe un vers long entre deux mots', () => {
+    expect(couper('un bonnet sur la tête, une écharpe au cou,', 20)).toEqual(['un bonnet sur la', 'tête, une écharpe au', 'cou,']);
+    expect(couper('Petit renne,', 20)).toEqual(['Petit renne,']);
+    expect(couper('saute, saute, hop, hop, hop !', 26)).toEqual(['saute, saute, hop, hop,', 'hop !']);
   });
 
   it('le jeu de souffle nomme l\'objet et l\'arrivée dans sa consigne', () => {

@@ -33,8 +33,6 @@ const REPETITIONS: Record<string, Record<string, number>> = {
   mathieu: {
     'ombres/4 objets': 2,
     'ombres/3 objets': 2,
-    'intrus/objet différent': 2,
-    'intrus/catégorie différente (GS)': 2,
     "compter/jusqu'à 10": 2,
     'trouveLeMeme/détails fins (GS)': 2,
     'motImage/4 mots': 2,
@@ -42,7 +40,7 @@ const REPETITIONS: Record<string, Record<string, number>> = {
   clara: {
     'trouveLeMeme/1 parmi 2 (TPS)': 4,
     'ombres/2 objets': 3,
-    'montreObjet/parmi 4': 3,
+    'montreObjet/parmi 4': 2,
   },
 };
 
@@ -162,13 +160,20 @@ describe.each(CAHIERS.map((cahier) => [cahier.profil, cahier] as const))('cahier
   });
 });
 
-describe('cahier de Noël de Mathieu', () => {
+describe.each(CAHIERS.map((cahier) => [cahier.profil, cahier] as const))('équilibre du cahier de %s', (_, cahier) => {
   it('couvre 5 catégories chaque semaine (RG16)', () => {
     for (const semaine of SEMAINES) {
       const categories = new Set(
-        semaine.flatMap((n) => activitesDe(CAHIERS[0], n).map((a) => jeu(a.type)?.categorie)),
+        semaine.flatMap((n) => activitesDe(cahier, n).map((a) => jeu(a.type)?.categorie)),
       );
       expect(categories.size).toBeGreaterThanOrEqual(5);
+    }
+  });
+
+  it('a un jeu à vivre par semaine, le mercredi (RG20)', () => {
+    for (const semaine of SEMAINES) {
+      const avecVivre = semaine.filter((n) => activitesDe(cahier, n).some((a) => jeu(a.type)?.support === 'vivre'));
+      expect(avecVivre).toEqual([semaine[2]]);
     }
   });
 });

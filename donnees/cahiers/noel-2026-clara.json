@@ -25,7 +25,7 @@
       "disposition": [["explique", 0], [1]],
       "activites": [
         { "type": "ombres", "variante": "2 objets", "params": { "objets": ["flocon", "sapin"] } },
-        { "type": "gommettes", "variante": "quantité imposée", "params": { "objet": "flocon", "n": 3 } }
+        { "type": "souffle", "variante": "parcours tracé", "params": { "objet": "flocon", "arrivee": "sapin" } }
       ]
     },
     "4": {
@@ -59,7 +59,7 @@
     "8": {
       "disposition": [["explique", 0], [1]],
       "activites": [
-        { "type": "montreObjet", "variante": "parmi 4", "params": { "cible": "traineau", "autres": ["renne", "cadeau", "sapin"] } },
+        { "type": "comptine", "variante": "2 vers (TPS)", "params": { "mot": "renne" } },
         { "type": "gommettes", "variante": "ligne de ronds à suivre", "params": { "objet": "cadeau" } }
       ]
     },

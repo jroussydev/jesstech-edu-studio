@@ -102,8 +102,8 @@
       ]
     },
     "parent": {
-      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « flocon ». S'il neige, regardez les flocons ensemble par la fenêtre.",
-      "clara": "Lisez la phrase, montrez l'image et dites « flocon ». Laissez-la répéter et montrer du doigt. S'il neige, regardez les flocons ensemble."
+      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « flocon ». La comptine se dit à deux : faites les gestes avec lui, puis échangez les rôles.",
+      "clara": "Lisez la phrase, montrez l'image et dites « flocon ». Laissez-la répéter et montrer du doigt. Pour le souffle : découpez le flocon, donnez-lui une paille et soufflez avec elle."
     },
     "graine": 2603
   },
@@ -282,8 +282,8 @@
       ]
     },
     "parent": {
-      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « traîneau ». Pendant les jeux, nommez chaque image avec lui.",
-      "clara": "Lisez la phrase, montrez l'image et dites « traîneau ». Laissez-la répéter et montrer du doigt. 5 minutes par jeu suffisent."
+      "mathieu": "Lisez l'encadré, puis posez la question. Faites répéter « traîneau ». Pour la course : découpez deux flocons, prenez chacun une paille et jouez avec lui !",
+      "clara": "Lisez la phrase, montrez l'image et dites « traîneau ». Laissez-la répéter et montrer du doigt. Dites la comptine ensemble, en faisant les gestes avec elle."
     },
     "graine": 2608
   },

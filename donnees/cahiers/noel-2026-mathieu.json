@@ -26,7 +26,7 @@
     "3": {
       "disposition": [["explique", 0], [1, 2]],
       "activites": [
-        { "type": "intrus", "variante": "objet différent", "params": { "objet": "flocon", "intrus": "etoile" } },
+        { "type": "comptine", "variante": "4 vers", "params": { "mot": "bonhommeDeNeige" } },
         { "type": "compter", "largeur": "demi", "variante": "jusqu'à 10", "params": { "objet": "flocon" } },
         { "type": "labyrinthe", "largeur": "demi", "variante": "avec objets à ramasser", "params": { "arrivee": "bonhommeDeNeige", "objet": "flocon" } }
       ]
@@ -66,7 +66,7 @@
     "8": {
       "disposition": [["explique", 0], [1, 2]],
       "activites": [
-        { "type": "intrus", "variante": "catégorie différente (GS)", "params": { "objets": ["boule", "etoile", "sucreDOrge"], "intrus": "traineau" } },
+        { "type": "souffle", "variante": "course à deux", "params": { "objet": "flocon", "arrivee": "traineau" } },
         { "type": "compter", "largeur": "demi", "variante": "jusqu'à 10", "params": { "objet": "renne" } },
         { "type": "labyrinthe", "largeur": "demi", "variante": "grille ronde", "params": { "arrivee": "traineau" } }
       ]
