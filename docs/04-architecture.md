@@ -313,7 +313,7 @@ Les étapes 3 et suivantes suivent l'ordre de construction de la maquette (`05-m
    7. ✅ Branchement dans `App` (missions écrites gardées pour le profil enregistré, décision du 2026-12-09), zone « Jeu à venir », journal.
 
    `composer.ts` choisit les jeux de chaque mission dans le catalogue selon la classe et les difficultés de l'enfant (RG15 à RG20) et tire les variantes sans répétition (RG14, RG19). `attribuerHabillages` passe du choix dans l'ordre du catalogue à un seul tirage avec la graine du cahier (champ `graine` ajouté au type `Cahier` à cette étape, utilisé aussi par `composer.ts`), stable quand on régénère (décision du 2026-10-23). Il produit la composition sous la forme écrite à la main jusque-là (`CompositionMission`) : les pages et les générateurs n'ont rien à changer.
-8. **Noël dans l'application** (Mathieu d'abord ; Clara quand l'application saura choisir un profil) :
+8. ✅ **Noël dans l'application** (faite le 2026-12-09 pour Mathieu ; Clara quand l'application saura choisir un profil) :
    1. Plan de l'étape (ce paragraphe).
    2. `donnees.ts` charge tous les thèmes : `donneesDuTheme(id)` rend le thème, ses missions, le cahier de l'enfant et ses images (`import.meta.glob` sur `donnees/themes/*/images/`). `donnees.ts` reste le seul fichier qui lit `donnees/`.
    3. Couleurs du thème : `tokens.css` redéfinit ses variables sous `[data-vacances="noel"]` (valeurs de `reference/noel/couleurs.css` ; `data-theme` sert déjà au mode clair ou sombre de l'interface) ; le mode noir et blanc garde la priorité (règle « aucune couleur en dur »).
@@ -321,7 +321,7 @@ Les étapes 3 et suivantes suivent l'ordre de construction de la maquette (`05-m
    5. Liste « Vacances » du panneau : Noël disponible ; le thème choisi est un état de `App` qui pilote les données, la composition, la page activités et `data-vacances` ; les graines ↻ repartent de zéro au changement de thème.
    6. Vérification à l'écran (cahier de Noël de Mathieu, couleur et noir et blanc) et journal.
 
-   Les pages autres que « activités » restent des pages factices (titres génériques) jusqu'à leur portage ; les jeux de Noël pas encore portés s'affichent en « Jeu à venir ».
+   Les pages autres que « activités » restent des pages factices (titres génériques) jusqu'à leur portage ; les jeux de Noël pas encore portés s'affichent en « Jeu à venir ». En plus du plan : « trouve le même » dessine le modèle choisi par `params.objet` (fantôme, bonhomme de neige, cadeau, renne), avec la mise en page en carré du prototype à côté d'un autre bloc et la forme TPS « montre le même » (picto `doigt`).
 
 Commits prévus (étape 3, un par sous-étape) :
 - `feat: coquille de l'interface en trois zones`

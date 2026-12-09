@@ -181,3 +181,21 @@ Reste à faire :
 
 Problèmes rencontrés :
 - Les données d'Halloween n'ont que la mission 4, écrite à la main : sans la règle du profil enregistré, l'aperçu ne montrait aucun changement.
+
+## 2026-12-09 (suite) — Étape 8 : Noël dans l'application (Mathieu)
+Fait :
+- `donnees.ts` charge Halloween et Noël (`THEMES`, `donneesDuTheme`) ; `imageTheme(theme, fichier)` sert les images de tous les thèmes.
+- Couleurs de Noël sous `[data-vacances="noel"]` dans `tokens.css` (`data-theme` sert déjà au mode clair ou sombre) ; le noir et blanc l'emporte toujours.
+- Les 13 dessins de Noël portés dans `src/illustrations/noel.tsx`, testés (aucune couleur en dur, fonds blancs à colorier).
+- Liste « Vacances » branchée : Noël choisi = thème, missions, cahier, page « Mes étoiles », couleurs ; les graines ↻ repartent de zéro.
+- « Trouve le même » dessine le modèle du thème (bonhomme de neige, cadeau, renne), en carré à côté d'un autre bloc, et la forme TPS « montre le même » ; `parametres.ts` lui tire un dessin qui a des détails à comparer.
+- L'avertissement RG16 ne vaut que pour une semaine complète.
+- Vérifié à l'écran : missions 1 et 4 de Noël, couleur et noir et blanc, sans erreur dans la console. 224 tests verts.
+
+Reste à faire :
+- Clara dans l'application : choix du profil (étape 9, profils enregistrés).
+- Porter les jeux de Noël encore « à venir » (ombres, suite, chercheTrouve, motImage, intrus…), puis les autres pages (couverture, histoire et création, imagier, finale).
+- Le logo de l'en-tête reste Filou en cape d'Halloween.
+
+Problèmes rencontrés :
+- `Runtime.enable` du protocole de Chrome rejoue les messages de console du chargement précédent : un faux avertissement RG16 a semblé persister.
