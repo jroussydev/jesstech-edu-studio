@@ -2,6 +2,7 @@ import { libellePage, type PageCahier } from '../cahier/pages.ts';
 import type { Cahier, CompositionMission, Mission, Profil, Theme } from '../types.ts';
 import { PageActivites } from './PageActivites.tsx';
 import { PageCouverture } from './PageCouverture.tsx';
+import { PageCreation } from './PageCreation.tsx';
 import { PageImagier } from './PageImagier.tsx';
 import { PageOuverture } from './PageOuverture.tsx';
 import { PageProgression } from './PageProgression.tsx';
@@ -34,6 +35,11 @@ export function PageDuCahier({ page, folio, theme, profil, missions, cahier, com
     }
     case 'imagier':
       return <PageImagier theme={theme} profil={profil} semaine={page.semaine} partie={page.partie} folio={folio} />;
+    case 'creation': {
+      const m = mission(page.mission);
+      if (m?.creative[profil.id]?.length) return <PageCreation mission={m} profil={profil} folio={folio} />;
+      break;
+    }
     case 'activites': {
       const m = mission(page.mission);
       if (m && composition[page.mission]) {

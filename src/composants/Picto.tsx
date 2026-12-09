@@ -48,6 +48,15 @@ const DESSINS: Record<PictoId, JSX.Element> = {
       <path d="M33 13 Q42 10 40 22 Z" fill="var(--papier)" stroke="var(--bois-fonce)" strokeWidth="2.4" strokeLinejoin="round" />
     </>
   ),
+  repasse: (
+    <>
+      <path d="M8 40 L18 10 L28 40 M12 29 H24" fill="none" stroke="var(--bois-fonce)" strokeWidth="3" strokeDasharray="3 3" strokeLinecap="round" />
+      <path d="M30 38 L33 30 L43 20 L47 24 L37 34 Z" fill="var(--citrouille)" stroke="var(--bois-fonce)" strokeWidth="2.2" strokeLinejoin="round" />
+    </>
+  ),
+  main: (
+    <path d="M15 44 Q10 38 10 30 V24 a3 3 0 0 1 6 0 V30 V12 a3 3 0 0 1 6 0 V28 V8 a3 3 0 0 1 6 0 V28 V11 a3 3 0 0 1 6 0 V30 V18 a3 3 0 0 1 6 0 V32 Q40 44 30 44 Z" fill="var(--echarpe)" fillOpacity=".25" stroke="var(--bois-fonce)" strokeWidth="2.4" strokeLinejoin="round" />
+  ),
   livre: (
     <>
       <path d="M24 12 Q14 6 4 9 V40 Q14 37 24 43 Q34 37 44 40 V9 Q34 6 24 12 Z" fill="var(--papier)" stroke="var(--bois-fonce)" strokeWidth="2.6" strokeLinejoin="round" />
