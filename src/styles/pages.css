@@ -115,8 +115,10 @@
 }
 
 /* Noir et blanc : le doré des pages finale, Bravo et bonus devient un gris trop clair pour un texte blanc ;
-   l'étiquette passe sur fond noir (vérifié à l'impression, page Bonus 3). */
-:root[data-impression="nb"] .tag { background: var(--trait); }
+   l'étiquette et les pastilles numérotées passent sur fond noir (vérifié à l'impression, page Bonus 3). */
+:root[data-impression="nb"] .tag,
+:root[data-impression="nb"] .consigne .n,
+:root[data-impression="nb"] .etape .n { background: var(--trait); }
 
 /* En-tête : panneau + prénom */
 .entete {
