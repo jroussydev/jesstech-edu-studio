@@ -1,7 +1,7 @@
 // Composition automatique du cahier (docs/06-catalogue-jeux.md §7 bis) : logique pure, sans React.
 import { melange } from '../lib/melange.ts';
 import { creerRng } from '../lib/rng.ts';
-import type { Cahier, Categorie, Jeu, Mission, Niveau, Profil } from '../types.ts';
+import type { ActiviteConfig, Cahier, Categorie, Jeu, Mission, Niveau, Profil } from '../types.ts';
 import { niveauDansPlage } from './niveaux.ts';
 
 /** Ce que composer.ts lit pour composer un cahier. */
@@ -152,9 +152,50 @@ export function choisirJeux({ catalogue, profil, missions, cahier }: EntreeCompo
     compter(mission.semaine, jeux[mission.numero]);
   });
 
-  for (const semaine of [...new Set(ordinaires.map((m) => m.semaine))]) {
+  for (const semaine of [...new Set(ordinaires.map((m) => m.semaine))].sort()) {
     const vues = categoriesSemaine(semaine).size;
     if (vues < CATEGORIES_PAR_SEMAINE) avertissements.push(`Semaine ${semaine} : ${vues} catégories au lieu de ${CATEGORIES_PAR_SEMAINE} (RG16).`);
   }
   return { jeux, avertissements };
+}
+
+/** Jeu de la mission finale (§7 bis, point 4) : un jeu qui a une forme finale et convient à la classe,
+    de préférence un qui travaille une difficulté cochée, sinon le premier du catalogue. */
+export function jeuFinal(catalogue: Jeu[], profil: Profil): Jeu | undefined {
+  const cochees = new Set(profil.adaptations.difficultes);
+  const finals = catalogue.filter((jeu) => jeu.finale && niveauDansPlage(profil.niveau, jeu.niveaux));
+  return finals.find((jeu) => jeu.difficultes.some((d) => cochees.has(d))) ?? finals[0];
+}
+
+/** Forme de chaque jeu choisi (RG14, RG19) : dans l'ordre des missions, la première forme permise qui n'a pas
+    encore servi dans le cahier ; un nouveau tour quand toutes ont servi. Les missions écrites sont gardées,
+    et leurs formes comptent comme servies. La mission finale prend la forme finale de son jeu. */
+export function choisirFormes(entree: EntreeComposition, { jeux }: ChoixDesJeux): Record<number, ActiviteConfig[]> {
+  const { catalogue, profil, cahier } = entree;
+  const jeuDe = new Map(catalogue.map((jeu) => [jeu.id, jeu]));
+  const servies = new Map<string, Set<string>>();
+  const serviesDe = (type: string) => servies.get(type) ?? servies.set(type, new Set()).get(type)!;
+  for (const ecrite of Object.values(cahier.composition)) {
+    for (const activite of ecrite.activites) serviesDe(activite.type).add(activite.variante);
+  }
+
+  const activites: Record<number, ActiviteConfig[]> = {};
+  for (const numero of cahier.missions) {
+    const ecrite = cahier.composition[numero];
+    if (ecrite) { activites[numero] = ecrite.activites; continue; }
+    if (numero === 0) {
+      const jeu = jeuFinal(catalogue, profil);
+      if (jeu?.finale) activites[0] = [{ type: jeu.id, variante: jeu.finale }];
+      continue;
+    }
+    activites[numero] = (jeux[numero] ?? []).map((type) => {
+      const permises = formesPermises(jeuDe.get(type)!, profil.niveau);
+      const prises = serviesDe(type);
+      if (permises.every((forme) => prises.has(forme))) permises.forEach((forme) => prises.delete(forme));
+      const forme = permises.find((f) => !prises.has(f))!;
+      prises.add(forme);
+      return { type, variante: forme };
+    });
+  }
+  return activites;
 }

@@ -7,7 +7,7 @@ import profilClaraJson from '../../donnees/profils/clara.json';
 import profilMathieuJson from '../../donnees/profils/mathieu.json';
 import missionsJson from '../../donnees/themes/noel/missions.json';
 import type { Cahier, Jeu, Mission, Profil } from '../types.ts';
-import { choisirJeux, formesPermises, type EntreeComposition } from './composer.ts';
+import { choisirFormes, choisirJeux, formesPermises, type EntreeComposition } from './composer.ts';
 import { niveauDansPlage } from './niveaux.ts';
 
 const CATALOGUE = catalogueJson.jeux as Jeu[];
@@ -116,6 +116,53 @@ describe('missions écrites à la main', () => {
   it('comptent pour RG15 : leurs jeux ne reviennent pas dans les missions voisines', () => {
     for (const voisine of [1, 3]) expect(jeux[voisine].filter((id) => types(2).includes(id))).toEqual([]);
     for (const voisine of [6, 8]) expect(jeux[voisine].filter((id) => types(7).includes(id))).toEqual([]);
+  });
+});
+
+describe.each(ENFANTS)('formes choisies pour %s', (_, profil, cahierJson) => {
+  const e = entree(profil, cahierJson);
+  const activites = choisirFormes(e, choisirJeux(e));
+  const ordinaires = e.cahier.missions.filter((n) => n > 0);
+  const toutes = ordinaires.flatMap((n) => activites[n]);
+
+  it('donne à chaque jeu une forme permise pour la classe, jamais la forme finale', () => {
+    for (const a of toutes) expect(formesPermises(jeu(a.type), profil.niveau)).toContain(a.variante);
+  });
+
+  it('ne répète une forme que lorsque toutes celles du jeu ont servi (RG14)', () => {
+    for (const type of new Set(toutes.map((a) => a.type))) {
+      const formes = toutes.filter((a) => a.type === type).map((a) => a.variante);
+      const permises = formesPermises(jeu(type), profil.niveau).length;
+      expect(new Set(formes).size).toBe(Math.min(formes.length, permises));
+    }
+  });
+
+  it('prend les formes dans l\'ordre du catalogue, de la plus simple à la plus difficile (RG19)', () => {
+    for (const type of new Set(toutes.map((a) => a.type))) {
+      const formes = toutes.filter((a) => a.type === type).map((a) => a.variante);
+      const permises = formesPermises(jeu(type), profil.niveau);
+      expect(formes).toEqual(formes.map((_, i) => permises[i % permises.length]));
+    }
+  });
+
+  it('compose la mission finale avec la forme finale d\'un jeu de la classe', () => {
+    expect(activites[0]).toEqual(profil.niveau === 'TPS'
+      ? [{ type: 'cheminDoigt', variante: 'avec obstacles' }]
+      : [{ type: 'labyrinthe', variante: 'grand labyrinthe final' }]);
+  });
+});
+
+describe('formes et missions écrites à la main', () => {
+  const e = entree(profilMathieuJson as Profil, cahierMathieuJson, [2, 7]);
+  const activites = choisirFormes(e, choisirJeux(e));
+
+  it('gardent les activités écrites et ne reprennent pas leurs formes ailleurs', () => {
+    expect(activites[2]).toEqual(e.cahier.composition[2].activites);
+    const ecrites = [2, 7].flatMap((n) => e.cahier.composition[n].activites.map((a) => `${a.type}/${a.variante}`));
+    const autres = e.cahier.missions.filter((n) => n > 0 && n !== 2 && n !== 7).flatMap((n) => activites[n]);
+    for (const a of autres) {
+      if (formesPermises(jeu(a.type), 'GS').length > 2) expect(ecrites).not.toContain(`${a.type}/${a.variante}`);
+    }
   });
 });
 

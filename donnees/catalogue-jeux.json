@@ -218,6 +218,7 @@
         "double chemin",
         "colimaçon"
       ],
+      "finale": "avec obstacles",
       "dejaCode": true,
       "nouveau": false
     },
@@ -323,6 +324,7 @@
         "avec objets à ramasser",
         "grand labyrinthe final"
       ],
+      "finale": "grand labyrinthe final",
       "habillages": [
         { "id": "traitsSimples", "nom": "traits simples", "themes": ["tous"], "encre": "faible", "niveaux": "PS-GS" },
         { "id": "cheminDeTerre", "nom": "chemin de terre", "themes": ["tous", "nature"], "encre": "moyenne", "niveaux": "PS-GS" },
