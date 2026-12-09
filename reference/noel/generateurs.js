@@ -14,6 +14,7 @@ const texte = (x,y,t,taille,ancre='middle') => `<text x="${x}" y="${y}" text-anc
 export const maj = k => OBJ[k].min.toUpperCase();
 const jusqua = k => OBJ[k].art==='le' ? 'au '+OBJ[k].min : OBJ[k].art==='la' ? 'à la '+OBJ[k].min : "à l'"+OBJ[k].min;
 const tousLes = k => (OBJ[k].fem ? 'toutes les ' : 'tous les ') + OBJ[k].pl;
+const leX = k => OBJ[k].art==="l'" ? "l'"+OBJ[k].min : OBJ[k].art+' '+OBJ[k].min;
 
 /* Labyrinthe en grille (algorithme du prototype, inchangé) : renvoie le tracé des murs. */
 function murs(C_, R_, r, entree, sortie, k, ox, oy){
@@ -151,5 +152,19 @@ export const GEN = {
     objets.forEach((k,i)=>{ s+=dessin(k,6,6+i*60,50,50)+point(70,31+i*60); });
     mots.forEach((k,i)=>{ s+=point(118,31+i*60)+ecrire(130,37+i*60,k,16,'start'); });
     return { picto:'relie', texte:'Relie chaque image à son mot.', svg:svg(260,n*60+2,s,'Associer') };
+  },
+
+  /* ---------- Jeux de la TPS (prototype de Clara) ---------- */
+  montreObjet(a, r, demi){
+    const { cible, autres }=a.params, n=a.variante==='parmi 2' ? 2 : 4;
+    const items=melange([cible, ...autres.slice(0,n-1)], r); let s='', W, H;
+    if(n===2){ /* deux grands dessins côte à côte */
+      items.forEach((k,i)=>{ s+=dessin(k,6+i*100,6,90,90); }); W=206; H=102;
+    } else if(demi){ /* 4 dessins en carré */
+      items.forEach((k,i)=>{ s+=dessin(k,6+(i%2)*84,6+Math.floor(i/2)*84,72,72); }); W=174; H=174;
+    } else {
+      items.forEach((k,i)=>{ s+=dessin(k,8+i*84,6,72,72); }); W=344; H=84;
+    }
+    return { picto:'doigt', texte:`Montre ${leX(cible)}.`, svg:svg(W,H,s,'Montre') };
   },
 };
