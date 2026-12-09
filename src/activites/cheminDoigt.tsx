@@ -1,17 +1,14 @@
 import { Dessin } from '../illustrations/Dessin.tsx';
+import { CHEMINS, premierPoint, spirale } from '../lib/traces.ts';
 import { TRAIT } from '../illustrations/trait.ts';
 import { ImageFilou, Route } from './formes.tsx';
 import { parametreListeFacultatif, parametreTexte } from './parametres.ts';
 import { jusqua } from './phrases.ts';
 import type { Generateur } from './registre.ts';
 
-// Tracés du prototype : de Filou (à gauche) jusqu'à l'arrivée (à droite).
-const TRACES: Record<string, string> = {
-  vague: 'M62 78 C110 10 150 118 196 58 S238 36 246 52',
-  zigzag: 'M62 84 L102 34 L142 86 L182 34 L222 84 L246 56',
-  créneaux: 'M62 90 V34 H118 V90 H174 V34 H230 V60 H246',
-};
-const TOUT_DROIT = 'M62 60 H246';
+// Chemin tiré avec la graine (lib/traces.ts) : de Filou (à gauche) jusqu'à l'arrivée (à droite).
+const LIGNE = { x0: 62, x1: 246, y: 60, amplitude: 28 };
+const SPIRALES = ['spirale', 'colimaçon'];
 
 // Forme finale : grand chemin en lacets, un arrêt à chaque ami, l'arrivée en bas.
 const LACETS = 'M40 40 H160 Q190 40 190 70 Q190 100 160 100 H50 Q20 100 20 130 Q20 160 50 160 H160 Q190 160 190 190 Q190 220 160 220 H80';
@@ -44,11 +41,55 @@ export const cheminDoigt: Generateur = {
       );
     }
 
+    // Spirale : de l'extérieur jusqu'à l'arrivée au centre ; colimaçon : du centre (Filou) vers l'arrivée dehors.
+    if (SPIRALES.includes(config.variante)) {
+      const versLeCentre = config.variante === 'spirale';
+      const [cx, cy, rMax, rMin] = [150, 104, 92, 34];
+      const d = spirale(ctx.rng, cx, cy, rMax, rMin, versLeCentre);
+      const dehors = { x: cx - rMax, y: cy };
+      return (
+        <svg viewBox="0 0 300 208" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Chemin en spirale">
+          <Route d={d} largeur={24} />
+          {versLeCentre ? (
+            <>
+              <ImageFilou href={ctx.filou} x={dehors.x - 54} y={dehors.y - 30} largeur={50} hauteur={56} />
+              <Dessin cle={arrivee} x={cx - 24} y={cy - 24} largeur={48} hauteur={48} />
+            </>
+          ) : (
+            <>
+              <ImageFilou href={ctx.filou} x={cx - 24} y={cy - 28} largeur={48} hauteur={54} />
+              <Dessin cle={arrivee} x={dehors.x - 54} y={dehors.y - 26} largeur={50} hauteur={50} />
+            </>
+          )}
+        </svg>
+      );
+    }
+
+    // Double chemin : deux chemins côte à côte, à suivre avec deux doigts en même temps.
+    if (config.variante === 'double chemin') {
+      const formes = ['vague', 'zigzag', 'créneaux'];
+      const nom = formes[Math.floor(ctx.rng() * formes.length)];
+      const haut = CHEMINS[nom](ctx.rng, { ...LIGNE, y: 40, amplitude: 16 });
+      const bas = CHEMINS[nom](ctx.rng, { ...LIGNE, y: 112, amplitude: 16 });
+      return (
+        <svg viewBox="0 0 300 152" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Deux chemins">
+          <Route d={haut} largeur={22} />
+          <Route d={bas} largeur={22} />
+          <ImageFilou href={ctx.filou} x={0} y={45} largeur={56} hauteur={62} />
+          <Dessin cle={arrivee} x={248} y={49} largeur={50} hauteur={50} />
+        </svg>
+      );
+    }
+
+    const forme = CHEMINS[config.variante];
+    if (!forme) throw new Error(`Chemin au doigt : forme « ${config.variante} » inconnue.`);
+    const d = forme(ctx.rng, LIGNE);
+    const debut = premierPoint(d);
     return (
       <svg viewBox="0 0 300 122" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Chemin">
-        <Route d={TRACES[config.variante] ?? TOUT_DROIT} largeur={30} />
-        <ImageFilou href={ctx.filou} x={0} y={config.variante === 'vague' ? 38 : 50} largeur={56} hauteur={62} />
-        <Dessin cle={arrivee} x={244} y={24} largeur={54} hauteur={54} />
+        <Route d={d} largeur={30} />
+        <ImageFilou href={ctx.filou} x={0} y={debut.y - 32} largeur={56} hauteur={62} />
+        <Dessin cle={arrivee} x={244} y={LIGNE.y - 30} largeur={54} hauteur={54} />
       </svg>
     );
   },

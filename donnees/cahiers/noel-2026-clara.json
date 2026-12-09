@@ -18,7 +18,7 @@
       "disposition": [["explique", 0], [1]],
       "activites": [
         { "type": "montreObjet", "variante": "parmi 2", "params": { "cible": "bonhommeDeNeige", "autres": ["sapin"] } },
-        { "type": "pointilles", "variante": "traits horizontaux", "params": { "cibles": ["bonhommeDeNeige", "bonhommeDeNeige", "bonhommeDeNeige"] } }
+        { "type": "pointilles", "variante": "traits horizontaux", "params": { "cibles": ["bonhommeDeNeige", "bonnet", "flocon"] } }
       ]
     },
     "3": {
@@ -46,7 +46,7 @@
       "disposition": [["explique", 0], [1]],
       "activites": [
         { "type": "trouveLeMeme", "variante": "1 parmi 2 (TPS)", "params": { "objet": "cadeau", "autre": "sapin" } },
-        { "type": "pointilles", "variante": "vagues", "params": { "cibles": ["cadeau", "cadeau", "cadeau"] } }
+        { "type": "pointilles", "variante": "vagues", "params": { "cibles": ["cadeau", "pereNoel", "etoile"] } }
       ]
     },
     "7": {
@@ -67,7 +67,7 @@
       "disposition": [["explique", 0], [1]],
       "activites": [
         { "type": "trouveLeMeme", "variante": "1 parmi 2 (TPS)", "params": { "objet": "chaussette", "autre": "sucreDOrge" } },
-        { "type": "pointilles", "variante": "ponts", "params": { "cibles": ["chaussette", "chaussette", "chaussette"] } }
+        { "type": "pointilles", "variante": "ponts", "params": { "cibles": ["chaussette", "sucreDOrge", "boule"] } }
       ]
     },
     "10": {
