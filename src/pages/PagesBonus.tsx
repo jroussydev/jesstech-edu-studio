@@ -117,6 +117,7 @@ export function PageBonusMarionnettes({ theme, bonus, profil, folio }: PageBonus
 
 const W = 200;
 const H = 130;
+const MARGE = 14;   // de chaque côté de la carte, pour les repères de découpe et de pli
 
 /** Devant de la carte en TPS : un grand cadre pour la main de l'enfant (presque tout le devant),
     le vœu et trois gommettes dans une colonne à droite. */
@@ -173,7 +174,8 @@ export function PageBonusCarte({ theme, bonus, profil, folio }: PageBonusProps) 
             {consignes.map((c, i) => <Consigne key={i} numero={i + 1} consigne={c} />)}
           </div>
           <div className="contenu">
-            <svg viewBox={`0 0 ${W} ${2 * H}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte à découper et plier">
+            {/* Marge autour de la carte : les ciseaux et le mot « pli » restent hors du trait de découpe. */}
+            <svg viewBox={`${-MARGE} -2 ${W + 2 * MARGE} ${2 * H + 4}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte à découper et plier">
               <g transform={`rotate(180 ${W / 2} ${H / 2})`}>
                 <image href={filouBonus(theme)} x="70" y="10" width="60" height="62" preserveAspectRatio="xMidYMid meet" style={{ filter: 'var(--image-filtre)' }} />
                 <text x="100" y="90" textAnchor="middle" fontSize="11" fontWeight="700" fill={TRAIT} fontFamily={POLICE}>Une carte de {profil.prenom}</text>
@@ -183,8 +185,12 @@ export function PageBonusCarte({ theme, bonus, profil, folio }: PageBonusProps) 
               <g transform={`translate(0 ${H})`}>{toutPetit ? devantToutPetit(carte.voeu) : devantGrand(carte)}</g>
               <rect x="1.5" y="1.5" width={W - 3} height={2 * H - 3} rx="6" fill="none" stroke={TRAIT} strokeWidth="1.4" strokeDasharray="4 3" />
               <line x1="1.5" y1={H} x2={W - 1.5} y2={H} stroke="var(--doux)" strokeWidth="1" strokeDasharray="1.5 3" />
-              <text x={W - 6} y={H - 3} textAnchor="end" fontSize="6" fill="var(--doux)" fontFamily={POLICE}>pli</text>
-              <Picto id="ciseaux" place={{ x: 6, y: 4, taille: 11 }} />
+              {/* Repères hors de la carte : petit trait et « pli » de chaque côté de la ligne de pli, ciseaux au coin. */}
+              <line x1={-MARGE + 2} y1={H} x2={-2} y2={H} stroke="var(--doux)" strokeWidth="1" />
+              <line x1={W + 2} y1={H} x2={W + MARGE - 2} y2={H} stroke="var(--doux)" strokeWidth="1" />
+              <text x={-MARGE / 2} y={H - 3} textAnchor="middle" fontSize="6" fill="var(--doux)" fontFamily={POLICE}>pli</text>
+              <text x={W + MARGE / 2} y={H - 3} textAnchor="middle" fontSize="6" fill="var(--doux)" fontFamily={POLICE}>pli</text>
+              <Picto id="ciseaux" place={{ x: -MARGE + 1, y: 4, taille: 11 }} />
             </svg>
           </div>
         </section>
