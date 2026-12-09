@@ -1,8 +1,12 @@
 // Composition automatique du cahier (docs/06-catalogue-jeux.md §7 bis) : logique pure, sans React.
 import { melange } from '../lib/melange.ts';
-import { creerRng } from '../lib/rng.ts';
-import type { ActiviteConfig, Cahier, Categorie, Jeu, Mission, Niveau, Profil } from '../types.ts';
+import { creerRng, type Rng } from '../lib/rng.ts';
+import type {
+  ActiviteConfig, Cahier, Categorie, CompositionMission, Disposition, Jeu, Mission, Niveau, Profil, Theme,
+} from '../types.ts';
+import { attribuerHabillages } from './habillages.ts';
 import { niveauDansPlage } from './niveaux.ts';
+import { avecParametres } from './parametres.ts';
 
 /** Ce que composer.ts lit pour composer un cahier. */
 export interface EntreeComposition {
@@ -157,6 +161,53 @@ export function choisirJeux({ catalogue, profil, missions, cahier }: EntreeCompo
     if (vues < CATEGORIES_PAR_SEMAINE) avertissements.push(`Semaine ${semaine} : ${vues} catégories au lieu de ${CATEGORIES_PAR_SEMAINE} (RG16).`);
   }
   return { jeux, avertissements };
+}
+
+/** Disposition de la page activités (RG2, §7 bis point 6) : « Filou t'explique » et une activité tirée au sort
+    sur la première rangée, les autres deux par deux ensuite (marquées « demi » quand elles sont côte à côte).
+    Une activité seule (mission finale) occupe toute la page. */
+export function disposer(activites: ActiviteConfig[], rng: Rng, avecExplique = true): CompositionMission {
+  if (!avecExplique || activites.length < 2) {
+    return { disposition: activites.map((_, i) => [i]), activites };
+  }
+  const premiere = Math.floor(rng() * activites.length);
+  const autres = activites.map((_, i) => i).filter((i) => i !== premiere);
+  const rangees: Disposition = [['explique', premiere]];
+  for (let k = 0; k < autres.length; k += 2) rangees.push(autres.slice(k, k + 2));
+  const demi = new Set(rangees.slice(1).filter((r) => r.length === 2).flat());
+  return {
+    disposition: rangees,
+    activites: activites.map((a, i) => (demi.has(i) ? { ...a, largeur: 'demi' } : a)),
+  };
+}
+
+/** Cahier composé : chaque mission du cahier (écrites gardées) et les règles qu'il a fallu assouplir. */
+export interface CahierCompose {
+  composition: Record<number, CompositionMission>;
+  avertissements: string[];
+}
+
+/** Composition complète du cahier (§7 bis) : jeux, formes, paramètres, disposition, puis habillages tirés une fois
+    pour tout le cahier. Les missions écrites à la main sont gardées telles quelles (seuls leurs habillages manquants
+    sont complétés). Chaque mission a son propre tirage, dérivé de la graine du cahier et de son numéro (RG3). */
+export function composerCahier(entree: EntreeComposition, theme: Theme): CahierCompose {
+  const { catalogue, profil, missions, cahier } = entree;
+  const choix = choisirJeux(entree);
+  const formes = choisirFormes(entree, choix);
+
+  const composition: Record<number, CompositionMission> = {};
+  for (const numero of cahier.missions) {
+    const ecrite = cahier.composition[numero];
+    if (ecrite) { composition[numero] = ecrite; continue; }
+    const mission = missions.find((m) => m.numero === numero);
+    if (!mission || !formes[numero]?.length) continue;
+    const rng = creerRng(cahier.graine + numero * 7919);
+    composition[numero] = disposer(avecParametres(formes[numero], mission, theme, rng), rng, numero > 0);
+  }
+  return {
+    composition: attribuerHabillages(composition, catalogue, profil.niveau, cahier.graine, cahier.missions),
+    avertissements: choix.avertissements,
+  };
 }
 
 /** Jeu de la mission finale (§7 bis, point 4) : un jeu qui a une forme finale et convient à la classe,

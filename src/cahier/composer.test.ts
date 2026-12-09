@@ -6,12 +6,14 @@ import cahierMathieuJson from '../../donnees/cahiers/noel-2026-mathieu.json';
 import profilClaraJson from '../../donnees/profils/clara.json';
 import profilMathieuJson from '../../donnees/profils/mathieu.json';
 import missionsJson from '../../donnees/themes/noel/missions.json';
-import type { Cahier, Jeu, Mission, Profil } from '../types.ts';
-import { choisirFormes, choisirJeux, formesPermises, type EntreeComposition } from './composer.ts';
+import themeJson from '../../donnees/themes/noel/theme.json';
+import type { Cahier, Jeu, Mission, Profil, Theme } from '../types.ts';
+import { choisirFormes, choisirJeux, composerCahier, formesPermises, type EntreeComposition } from './composer.ts';
 import { niveauDansPlage } from './niveaux.ts';
 
 const CATALOGUE = catalogueJson.jeux as Jeu[];
 const MISSIONS = missionsJson as unknown as Mission[];
+const THEME = themeJson as Theme;
 const jeu = (id: string) => CATALOGUE.find((j) => j.id === id)!;
 
 /** Cahier de Noël de l'enfant, sans mission écrite, ou en gardant seulement celles demandées. */
@@ -162,6 +164,65 @@ describe('formes et missions écrites à la main', () => {
     const autres = e.cahier.missions.filter((n) => n > 0 && n !== 2 && n !== 7).flatMap((n) => activites[n]);
     for (const a of autres) {
       if (formesPermises(jeu(a.type), 'GS').length > 2) expect(ecrites).not.toContain(`${a.type}/${a.variante}`);
+    }
+  });
+});
+
+describe.each(ENFANTS)('cahier composé pour %s', (_, profil, cahierJson) => {
+  const e = entree(profil, cahierJson);
+  const { composition, avertissements } = composerCahier(e, THEME);
+
+  it('compose chaque mission du cahier, finale comprise, sans avertissement', () => {
+    expect(Object.keys(composition).map(Number).sort((a, b) => a - b)).toEqual([...e.cahier.missions].sort((a, b) => a - b));
+    expect(avertissements).toEqual([]);
+  });
+
+  it('place l\'encadré avec une activité, puis les autres deux par deux ; la finale en pleine page (RG2)', () => {
+    for (const numero of e.cahier.missions) {
+      const { disposition, activites } = composition[numero];
+      const blocs = disposition.flat();
+      expect(blocs.filter((b) => b === 'explique')).toHaveLength(numero === 0 ? 0 : 1);
+      expect(blocs.filter((b) => b !== 'explique').sort()).toEqual(activites.map((_, i) => i));
+      expect(disposition.every((r) => r.length === 1 || r.length === 2)).toBe(true);
+      if (numero > 0) expect(disposition[0][0]).toBe('explique');
+      for (const rangee of disposition.slice(1)) {
+        for (const i of rangee) expect(activites[i as number].largeur).toBe(rangee.length === 2 ? 'demi' : undefined);
+      }
+    }
+  });
+
+  it('donne leurs paramètres aux jeux portés, avec des dessins du thème', () => {
+    const dessins = THEME.mots.map((m) => m.image);
+    for (const a of Object.values(composition).flatMap((m) => m.activites)) {
+      if (a.type === 'compter') expect(dessins).toContain(a.params?.objet);
+      if (a.type === 'labyrinthe') expect(dessins).toContain(a.params?.arrivee);
+    }
+  });
+
+  it('ne répète pas un habillage d\'un jeu avant que tous aient servi (RG14)', () => {
+    const activites = e.cahier.missions.flatMap((n) => composition[n].activites);
+    for (const type of new Set(activites.filter((a) => a.habillage).map((a) => a.type))) {
+      const pris = activites.filter((a) => a.type === type).map((a) => a.habillage);
+      const possibles = jeu(type).habillages!.filter((h) => niveauDansPlage(profil.niveau, h.niveaux)).length;
+      expect(new Set(pris).size).toBe(Math.min(pris.length, possibles));
+    }
+  });
+
+  it('refait exactement le même cahier avec la même graine (RG3)', () => {
+    expect(composerCahier(e, THEME).composition).toEqual(composition);
+  });
+});
+
+describe('cahier composé avec les missions écrites', () => {
+  const cahier = cahierMathieuJson as Cahier;
+  const e = { ...entree(profilMathieuJson as Profil, cahierMathieuJson), cahier };
+
+  it('garde toutes les missions écrites du cahier de Noël telles quelles', () => {
+    const { composition } = composerCahier(e, THEME);
+    for (const numero of cahier.missions) {
+      expect(composition[numero].disposition).toEqual(cahier.composition[numero].disposition);
+      expect(composition[numero].activites.map(({ habillage: _h, ...a }) => a))
+        .toEqual(cahier.composition[numero].activites.map(({ habillage: _h, ...a }) => a));
     }
   });
 });
