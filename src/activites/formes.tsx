@@ -1,3 +1,4 @@
+import { Dessin } from '../illustrations/Dessin.tsx';
 import { TRAIT } from '../illustrations/trait.ts';
 
 // Formes communes aux activités, reprises du prototype (boite).
@@ -58,6 +59,25 @@ export function Separateur({ x1, y1, x2, y2, epaisseur = 2.4 }: { x1: number; y1
 /** Filou dans le costume de la mission, placé dans un dessin d'activité. */
 export function ImageFilou({ href, x, y, largeur, hauteur }: { href: string; x: number; y: number; largeur: number; hauteur: number }) {
   return <image href={href} x={x} y={y} width={largeur} height={hauteur} preserveAspectRatio="xMidYMid meet" style={{ filter: 'var(--image-filtre)' }} />;
+}
+
+/** Guirlande et amis de Filou en bas d'un grand jeu final (le dernier dessin est l'arrivée). */
+export function Amis({ x, y, largeur, dessins }: { x: number; y: number; largeur: number; dessins: string[] }) {
+  const n = dessins.length;
+  const fanions = ['var(--rouge)', 'var(--or)', 'var(--sapin)'];
+  return (
+    <>
+      <path d={`M${x} ${y} Q${x + largeur / 2} ${y + 12} ${x + largeur} ${y}`} fill="none" stroke="var(--bois-fonce)" strokeWidth="1.6" />
+      {Array.from({ length: 7 }, (_, i) => {
+        const fx = x + 8 + (i * (largeur - 16)) / 6;
+        const fy = y + 4 + Math.sin((i / 6) * Math.PI) * 6;
+        return <path key={i} d={`M${fx - 4} ${fy} L${fx + 4} ${fy} L${fx} ${fy + 8} Z`} fill={fanions[i % 3]} />;
+      })}
+      {dessins.map((cle, i) => (
+        <Dessin key={i} cle={cle} x={x + 4 + (i * (largeur - 8)) / n} y={y + 18} largeur={largeur / (n + 0.4)} hauteur={largeur / (n + 0.4)} />
+      ))}
+    </>
+  );
 }
 
 /** Nombre à entourer, dans sa case (« compter »). */

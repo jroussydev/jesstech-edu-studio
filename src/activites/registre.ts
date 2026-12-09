@@ -3,12 +3,16 @@
 import type { JSX } from 'react';
 import type { Rng } from '../lib/rng.ts';
 import type { ActiviteConfig, ConsigneActivite, Mission, Profil, Theme } from '../types.ts';
+import { cheminDoigt } from './cheminDoigt.tsx';
 import { chercheTrouve } from './chercheTrouve.tsx';
 import { compter } from './compter.tsx';
+import { gommettes } from './gommettes.tsx';
 import { intrus } from './intrus.tsx';
 import { labyrinthe } from './labyrinthe/index.tsx';
+import { montreObjet } from './montreObjet.tsx';
 import { motImage } from './motImage.tsx';
 import { ombres } from './ombres.tsx';
+import { pointilles } from './pointilles.tsx';
 import { suite } from './suite.tsx';
 import { trouveLeMeme } from './trouveLeMeme.tsx';
 
@@ -37,6 +41,10 @@ export const REGISTRE: Record<string, Generateur> = {
   [intrus.type]: intrus,
   [suite.type]: suite,
   [motImage.type]: motImage,
+  [montreObjet.type]: montreObjet,
+  [gommettes.type]: gommettes,
+  [cheminDoigt.type]: cheminDoigt,
+  [pointilles.type]: pointilles,
 };
 
 /** Générateur d'un type d'activité ; signale un type absent du registre. */

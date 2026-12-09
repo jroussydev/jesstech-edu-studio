@@ -1,0 +1,75 @@
+import { Dessin } from '../illustrations/Dessin.tsx';
+import { illustrationPour } from '../illustrations/index.tsx';
+import { ImageFilou, Rond } from './formes.tsx';
+import { parametreTexte } from './parametres.ts';
+import { jusqua, leX } from './phrases.ts';
+import type { Generateur } from './registre.ts';
+
+const REMPLIR = 'remplir une forme';
+const LIGNE = 'ligne de ronds à suivre';
+
+const nombre = (params: Record<string, unknown> | undefined) => (typeof params?.n === 'number' ? params.n : 3);
+
+export const gommettes: Generateur = {
+  type: 'gommettes',
+
+  consigne: (config) => {
+    const objet = parametreTexte(config, 'objet');
+    if (config.variante === REMPLIR) return { picto: 'colle', texte: `Colle des gommettes pour remplir ${leX(objet)}.` };
+    if (config.variante === LIGNE) return { picto: 'colle', texte: `Colle les gommettes sur les ronds ${jusqua(objet)}.` };
+    return { picto: 'colle', texte: `Colle une gommette sur chaque ${illustrationPour(objet).singulier}.` };
+  },
+
+  rendre: (config, ctx) => {
+    const objet = parametreTexte(config, 'objet');
+
+    // L'objet en grand, à colorier : un rond au centre et six autour, assez grands pour la TPS.
+    if (config.variante === REMPLIR) {
+      const taille = 180;
+      const x0 = 82;
+      const cx = x0 + taille / 2;
+      const cy = ((58 + 2) * taille) / 100;
+      const rayon = 15;
+      const d = 2.25 * rayon;
+      return (
+        <svg viewBox={`0 0 344 ${taille + 4}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Gommettes">
+          <Dessin cle={objet} x={x0} y={0} largeur={taille} hauteur={taille} aColorier />
+          <Rond x={cx} y={cy} rayon={rayon} rang={0} />
+          {Array.from({ length: 6 }, (_, i) => {
+            const angle = (i * Math.PI) / 3;
+            return <Rond key={i} x={cx + Math.cos(angle) * d} y={cy + Math.sin(angle) * d} rayon={rayon} rang={i + 1} />;
+          })}
+        </svg>
+      );
+    }
+
+    // De Filou jusqu'à l'objet, une gommette par rond.
+    if (config.variante === LIGNE) {
+      return (
+        <svg viewBox="0 0 350 120" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Gommettes">
+          <ImageFilou href={ctx.filou} x={0} y={30} largeur={56} hauteur={62} />
+          {Array.from({ length: 6 }, (_, i) => (
+            <Rond key={i} x={80 + i * 38} y={62 - Math.sin((i / 5) * Math.PI * 2) * 22} rayon={14} rang={i} />
+          ))}
+          <Dessin cle={objet} x={292} y={32} largeur={56} hauteur={56} />
+        </svg>
+      );
+    }
+
+    // Quantité imposée : un rond sur chaque objet à colorier.
+    const n = nombre(config.params);
+    return (
+      <svg viewBox={`0 0 ${n * 92 + 4} 88`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Gommettes">
+        {Array.from({ length: n }, (_, i) => {
+          const x = 8 + i * 92;
+          return (
+            <g key={i}>
+              <Dessin cle={objet} x={x} y={6} largeur={76} hauteur={76} aColorier />
+              <Rond x={x + 38} y={46} rayon={13} rang={i} />
+            </g>
+          );
+        })}
+      </svg>
+    );
+  },
+};

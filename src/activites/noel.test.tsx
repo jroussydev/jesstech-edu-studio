@@ -16,7 +16,7 @@ describe.each(PROFILS.map((p) => [p.prenom, p] as const))('activités de Noël d
 
   it.each(activites.map((a) => [`mission ${a.numero}, ${a.config.type} (${a.config.variante})`, a] as const))('%s', (_, { numero, rang, config }) => {
     const generateur = REGISTRE[config.type];
-    if (!generateur) return;   // jeu encore à porter : zone « Jeu à venir »
+    expect(generateur, `${config.type} doit être porté`).toBeDefined();
     const mission = missions.find((m) => m.numero === numero)!;
     const consigne = generateur.consigne(config, profil);
     expect(consigne.texte.length).toBeGreaterThan(5);
@@ -27,6 +27,18 @@ describe.each(PROFILS.map((p) => [p.prenom, p] as const))('activités de Noël d
       expect(html).toMatch(/^<svg viewBox="0 0 [\d.]+ [\d.]+"/);
       expect(html).not.toMatch(/NaN|undefined/);
     }
+  });
+});
+
+describe('formes finales', () => {
+  it('le grand labyrinthe s\'ouvre en haut et en bas, avec les amis et l\'arrivée', () => {
+    const mission = missions.find((m) => m.numero === 0)!;
+    const config = { type: 'labyrinthe', variante: 'grand labyrinthe final', params: { arrivee: 'sapin', amis: ['renne', 'cadeau'] } };
+    const html = renderToStaticMarkup(REGISTRE.labyrinthe.rendre(config, {
+      rng: creerRng(1), demi: false, profil: PROFILS[0], theme, mission, filou: 'filou.png',
+    }));
+    expect(html).toContain('aria-label="Grand labyrinthe"');
+    expect(html.match(/<svg x=/g)).toHaveLength(3);   // 2 amis + l'arrivée
   });
 });
 

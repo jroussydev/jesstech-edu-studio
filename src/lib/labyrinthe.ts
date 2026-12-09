@@ -11,12 +11,13 @@ export interface Labyrinthe {
   cellules: Cellule[];
 }
 
-type Direction = keyof Cellule;
+export type Direction = keyof Cellule;
 const OPPOSE: Record<Direction, Direction> = { n: 's', s: 'n', e: 'w', w: 'e' };
 
 /** Labyrinthe parfait (un seul chemin entre deux cases), creusé en profondeur comme dans le prototype.
-    Entrée ouverte à gauche de la première case, sortie à droite de la dernière. */
-export function genererLabyrinthe(colonnes: number, lignes: number, rng: Rng): Labyrinthe {
+    Entrée ouverte sur un côté de la première case (à gauche par défaut), sortie sur un côté de la dernière
+    (à droite par défaut ; en haut et en bas pour le grand labyrinthe final). */
+export function genererLabyrinthe(colonnes: number, lignes: number, rng: Rng, entree: Direction = 'w', sortie: Direction = 'e'): Labyrinthe {
   const cellules: Cellule[] = Array.from({ length: colonnes * lignes }, () => ({ n: true, e: true, s: true, w: true }));
   const visitee = cellules.map(() => false);
   const pile = [0];
@@ -44,8 +45,8 @@ export function genererLabyrinthe(colonnes: number, lignes: number, rng: Rng): L
     pile.push(j);
   }
 
-  cellules[0].w = false;
-  cellules[cellules.length - 1].e = false;
+  cellules[0][entree] = false;
+  cellules[cellules.length - 1][sortie] = false;
   return { colonnes, lignes, cellules };
 }
 

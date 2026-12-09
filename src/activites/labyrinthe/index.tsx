@@ -2,7 +2,8 @@ import { Dessin } from '../../illustrations/Dessin.tsx';
 import { centre, genererLabyrinthe, impasses, type Grille, type Labyrinthe } from '../../lib/labyrinthe.ts';
 import { melange } from '../../lib/melange.ts';
 import type { Rng } from '../../lib/rng.ts';
-import { parametreTexte } from '../parametres.ts';
+import { Amis, ImageFilou } from '../formes.tsx';
+import { parametreListeFacultatif, parametreTexte } from '../parametres.ts';
 import { jusqua } from '../phrases.ts';
 import type { Generateur } from '../registre.ts';
 import { HABILLAGE_PAR_DEFAUT, HABILLAGES } from './habillages.ts';
@@ -26,7 +27,9 @@ export function tirerLabyrinthe(rng: Rng, demi: boolean, decorationsDuTheme: str
   return { labyrinthe, decorations: cases.map((c, i) => ({ case: c, cle: cles[i % cles.length] })) };
 }
 
-const ETIQUETTE = { fontSize: 8, fontWeight: 700, fill: 'var(--trait)', fontFamily: 'Andika, sans-serif', textAnchor: 'middle' } as const;
+const FINALE = 'grand labyrinthe final';
+
+const ETIQUETTE ={ fontSize: 8, fontWeight: 700, fill: 'var(--trait)', fontFamily: 'Andika, sans-serif', textAnchor: 'middle' } as const;
 
 export const labyrinthe: Generateur = {
   type: 'labyrinthe',
@@ -40,6 +43,21 @@ export const labyrinthe: Generateur = {
     const arrivee = parametreTexte(config, 'arrivee');
     const Habillage = HABILLAGES[config.habillage ?? HABILLAGE_PAR_DEFAUT];
     if (!Habillage) throw new Error(`Labyrinthe : habillage « ${config.habillage} » inconnu.`);
+
+    // Mission finale : grand labyrinthe de haut en bas, Filou en haut, les amis et l'arrivée en bas.
+    if (config.variante === FINALE) {
+      const laby = genererLabyrinthe(8, 9, ctx.rng, 'n', 's');
+      const grille: Grille = { cote: 22, ox: 10, oy: 44 };
+      const largeur = grille.ox * 2 + laby.colonnes * grille.cote;
+      const basGrille = grille.oy + laby.lignes * grille.cote;
+      return (
+        <svg viewBox={`0 0 ${largeur} ${basGrille + 62}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grand labyrinthe">
+          <Habillage labyrinthe={laby} grille={grille} />
+          <ImageFilou href={ctx.filou} x={grille.ox - 4} y={2} largeur={40} hauteur={40} />
+          <Amis x={grille.ox} y={basGrille + 6} largeur={laby.colonnes * grille.cote} dessins={[...parametreListeFacultatif(config, 'amis'), arrivee]} />
+        </svg>
+      );
+    }
 
     const { labyrinthe: laby, decorations } = tirerLabyrinthe(ctx.rng, ctx.demi, ctx.theme.decorations);
     const { cote, ox, oy } = GRILLE;
