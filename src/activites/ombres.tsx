@@ -5,13 +5,11 @@ import { parametreListe } from './parametres.ts';
 import type { Generateur } from './registre.ts';
 
 /** Ombre d'un dessin : sa forme remplie de la couleur du trait. */
-function Ombre({ cle, x, y, taille }: { cle: string; x: number; y: number; taille: number }) {
-  return (
-    <g filter="url(#silhouette)">
-      <Dessin cle={cle} x={x} y={y} largeur={taille} hauteur={taille} />
-    </g>
-  );
-}
+const ombre = (cle: string, x: number, y: number, taille: number) => (
+  <g filter="url(#silhouette)">
+    <Dessin cle={cle} x={x} y={y} largeur={taille} hauteur={taille} />
+  </g>
+);
 
 // Filtre défini dans chaque dessin d'ombres (même définition partout, l'id peut se répéter sans risque).
 const FILTRE = (
@@ -50,7 +48,7 @@ export const ombres: Generateur = {
           {ombresMelangees.map((cle, i) => (
             <g key={`o${i}`}>
               <Point x={104} y={30 + i * 60} />
-              <Ombre cle={cle} x={114} y={4 + i * 60} taille={52} />
+              {ombre(cle, 114, 4 + i * 60, 52)}
             </g>
           ))}
         </svg>
@@ -68,7 +66,7 @@ export const ombres: Generateur = {
         {ombresMelangees.map((cle, i) => (
           <g key={`o${i}`}>
             <Point x={36 + i * 72} y={86} />
-            <Ombre cle={cle} x={8 + i * 72} y={94} taille={56} />
+            {ombre(cle, 8 + i * 72, 94, 56)}
           </g>
         ))}
       </svg>
