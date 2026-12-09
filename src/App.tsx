@@ -114,6 +114,7 @@ export function App() {
           profil={profil}
           theme={theme}
           missions={missions}
+          cahier={cahier}
         />
       </div>
       <Panneaux

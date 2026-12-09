@@ -22,6 +22,14 @@ export function tousLes(cle: string): string {
   return `${feminin(i) ? 'toutes' : 'tous'} les ${i.pluriel}`;
 }
 
+/** « mon étoile », « ma citrouille » (personne 'mon') ; « son étoile », « sa citrouille » (personne 'son'). */
+export function possessif(cle: string, personne: 'mon' | 'son'): string {
+  const i = illustrationPour(cle);
+  const feminin = i.article === 'la';   // devant une voyelle, « mon » et « son » même au féminin
+  const mot = personne === 'mon' ? (feminin ? 'ma' : 'mon') : (feminin ? 'sa' : 'son');
+  return `${mot} ${i.singulier}`;
+}
+
 /** Mot en capitales (« SAPIN », « BONHOMME DE NEIGE »). */
 export function enCapitales(cle: string): string {
   return illustrationPour(cle).singulier.toUpperCase();

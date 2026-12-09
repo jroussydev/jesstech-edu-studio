@@ -54,6 +54,24 @@ export interface Theme {
   mots: Mot[];
   costumes: Costume[];
   decorations: string[];               // clés d'illustration semées dans les jeux (impasses du labyrinthe)
+  pages?: PagesTheme;                  // textes et dessins propres au thème ; sans eux, la page reste une page de test
+}
+
+/** Dessin du thème placé dans une scène (cadre de 200 de large). */
+export interface DessinPlace { cle: string; x: number; y: number; largeur: number; hauteur: number }
+
+/** Textes et dessins des pages qui changent avec le thème (décision du 2026-12-09). */
+export interface PagesTheme {
+  couvertureDetouree?: boolean;        // Filou détouré, posé en entier sur un fond uni
+  ouverture: string;                   // récit « L'aventure de Filou »
+  bravo: { texte: string; consigne: string; dessins: DessinPlace[] };
+  bonus: {
+    titre: string;
+    recit: string;
+    idees: string;
+    marionnettes: { grandes: string[]; petites: string[] };   // TPS ; à partir de la PS (« libre » = case à dessiner)
+    carte: { voeu: [string, string]; dessins: DessinPlace[] };  // vœu en deux lignes, dessins du devant
+  };
 }
 
 /** Variante d'affichage d'un jeu (ex. labyrinthe en chemin de terre) : même structure, autre dessin. */

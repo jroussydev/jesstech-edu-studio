@@ -24,5 +24,41 @@
     { "missions": [6, 7, 8, 9, 10], "image": "filou-noel-cadeau.png", "libelle": "Filou avec un cadeau et un sucre d'orge" },
     { "missions": [0], "image": "filou-noel-pull-couronne.png", "libelle": "Filou en pull de Noël avec une couronne" }
   ],
-  "decorations": ["flocon", "etoile", "boule", "sucreDOrge"]
+  "decorations": ["flocon", "etoile", "boule", "sucreDOrge"],
+  "pages": {
+    "couvertureDetouree": true,
+    "ouverture": "Noël approche ! Filou, le petit renard, prépare la grande fête de Noël de la forêt. Chaque jour, il part en mission pour trouver un ami ou un trésor. Aide-le : à la fin, il retrouvera tous ses amis au grand sapin !",
+    "bravo": {
+      "texte": "Grâce à toi, Filou a retrouvé tous ses amis au grand sapin. Joyeux Noël ! N'oublie pas de colorier ton étoile dorée.",
+      "consigne": "Colorie la fête de Noël de la forêt.",
+      "dessins": [
+        { "cle": "sapin", "x": 62, "y": 74, "largeur": 78, "hauteur": 150 },
+        { "cle": "etoile", "x": 86, "y": 52, "largeur": 30, "hauteur": 30 },
+        { "cle": "bonhommeDeNeige", "x": 4, "y": 140, "largeur": 56, "hauteur": 80 },
+        { "cle": "renne", "x": 146, "y": 132, "largeur": 52, "hauteur": 64 },
+        { "cle": "pereNoel", "x": 18, "y": 64, "largeur": 44, "hauteur": 44 },
+        { "cle": "cadeau", "x": 140, "y": 198, "largeur": 36, "hauteur": 32 },
+        { "cle": "cadeau", "x": 64, "y": 204, "largeur": 30, "hauteur": 26 },
+        { "cle": "flocon", "x": 150, "y": 64, "largeur": 24, "hauteur": 24 },
+        { "cle": "flocon", "x": 170, "y": 96, "largeur": 16, "hauteur": 16 }
+      ]
+    },
+    "bonus": {
+      "titre": "La fête de Noël en marionnettes",
+      "recit": "Fabrique les amis de Filou, puis raconte ses aventures ! Et pour Noël, fais une carte à offrir à quelqu'un que tu aimes.",
+      "idees": "Rejoue l'histoire de la mission du jour. Joue aux devinettes : « Il a des bois sur la tête, qui est-ce ? ». Fais parler chaque ami : « Bonjour, je suis le bonhomme de neige ! »",
+      "marionnettes": {
+        "grandes": ["filou", "bonhommeDeNeige", "renne", "pereNoel"],
+        "petites": ["filou", "bonhommeDeNeige", "renne", "pereNoel", "sapin", "cadeau", "etoile", "libre"]
+      },
+      "carte": {
+        "voeu": ["Joyeux", "Noël"],
+        "dessins": [
+          { "cle": "sapin", "x": 8, "y": 16, "largeur": 62, "hauteur": 72 },
+          { "cle": "cadeau", "x": 52, "y": 74, "largeur": 40, "hauteur": 38 },
+          { "cle": "etoile", "x": 28, "y": 4, "largeur": 22, "hauteur": 22 }
+        ]
+      }
+    }
+  }
 }

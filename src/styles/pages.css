@@ -351,3 +351,285 @@
   font-size: 3.5cqw;
   color: var(--doux);
 }
+
+/* ---------- Autres pages du cahier (reference/noel/pages.css) ---------- */
+
+.parent br { display: block; content: ''; margin-top: 0.6cqw; }
+
+/* Plusieurs consignes côte à côte, au-dessus d'un même dessin */
+.consignes {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4cqw;
+}
+
+/* Couverture */
+.couverture { gap: 3cqw; padding-bottom: 5.5cqw; }
+.couverture .panneau { flex: none; text-align: center; padding: 2.6cqw 6cqw; }
+.couverture .panneau h2 { font-size: calc(8.4cqw * var(--kp, 1) * var(--kb, 1)); }
+
+.sous-titre {
+  margin: 0.6cqw 0 0;
+  font-size: calc(3cqw * var(--kp, 1) * var(--kb, 1));
+  font-weight: 700;
+}
+
+.illustration {
+  flex: 1;
+  min-height: 0;
+  border: 0.5cqw solid var(--bois-fonce);
+  border-radius: 3cqw;
+  overflow: hidden;
+}
+
+.illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 50%;
+  display: block;
+  filter: var(--image-filtre);
+}
+
+/* Filou détouré (couverture de Noël) : posé en entier sur un fond de neige */
+.illustration.detouree { background: var(--glace); }
+.illustration.detouree img { object-fit: contain; padding: 4cqw; }
+
+.appartient {
+  flex: none;
+  text-align: center;
+  font-size: calc(3.2cqw * var(--kp, 1) * var(--kb, 1));
+}
+
+.appartient b {
+  display: block;
+  margin-top: 0.6cqw;
+  font-family: Grandstander, Andika, sans-serif;
+  font-size: calc(8cqw * var(--kp, 1) * var(--kb, 1));
+  color: var(--bois-fonce);
+}
+
+/* Ouverture et mode d'emploi de l'activité bonus */
+.recit {
+  flex: none;
+  overflow: hidden;
+  background: var(--encadre);
+  border: 0.4cqw solid var(--bois-fonce);
+  border-radius: 3cqw;
+  padding: 3cqw 4cqw;
+  font-size: calc(3.4cqw * var(--kp, 1) * var(--kb, 1));
+  line-height: 1.5;
+}
+
+.recit p { margin: 0; }
+
+.etapes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 2cqw;
+}
+
+.etape {
+  flex: none;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 7cqw 12cqw 1fr;
+  gap: 3cqw;
+  align-items: center;
+  font-size: calc(3.6cqw * var(--kp, 1) * var(--kb, 1));
+  font-weight: 700;
+}
+
+.etape .n {
+  width: 7cqw;
+  height: 7cqw;
+  border-radius: 50%;
+  background: var(--repere);
+  color: var(--papier);
+  display: grid;
+  place-items: center;
+  font-family: Grandstander, Andika, sans-serif;
+  font-size: calc(4cqw * var(--kp, 1) * var(--kb, 1));
+}
+
+.etape svg { width: 12cqw; height: 12cqw; }
+
+.ouv-bas {
+  flex: none;
+  display: grid;
+  grid-template-columns: 26cqw 1fr;
+  gap: 3cqw;
+  align-items: end;
+}
+
+.ouv-bas img { width: 100%; filter: var(--image-filtre); }
+
+/* Imagier */
+.cartes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqw;
+}
+
+.carte-imagier {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3cqw;
+  align-items: center;
+  border: 0.5cqw solid var(--repere);
+  border-radius: 3cqw;
+  padding: 2cqw 3cqw;
+}
+
+.carte-imagier svg { width: 100%; height: 100%; max-height: 100%; }
+
+.carte-imagier .maj {
+  display: block;
+  font-weight: 700;
+  font-size: calc(6cqw * var(--kp, 1) * var(--kb, 1));
+  letter-spacing: 0.3cqw;
+  color: var(--bois-fonce);
+}
+
+.carte-imagier .min {
+  display: block;
+  font-size: calc(5cqw * var(--kp, 1) * var(--kb, 1));
+  color: var(--bois-fonce);
+}
+
+/* Progression (« Mes étoiles ») */
+.semaine {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+}
+
+.semaine h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  font-family: Grandstander, Andika, sans-serif;
+  font-weight: 600;
+  font-size: calc(3.4cqw * var(--kp, 1) * var(--kb, 1));
+  color: var(--bois-fonce);
+}
+
+.semaine h3::before {
+  content: "";
+  width: 2.4cqw;
+  height: 2.4cqw;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.rangee {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2cqw;
+}
+
+.case {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6cqw;
+  border: 0.3cqw dashed var(--bois-clair);
+  border-radius: 2cqw;
+  padding: 1.4cqw 0.8cqw;
+  text-align: center;
+}
+
+.case svg { width: 100%; flex: 1; min-height: 0; }
+
+.case .num {
+  font-family: Grandstander, Andika, sans-serif;
+  font-weight: 800;
+  font-size: calc(3.4cqw * var(--kp, 1) * var(--kb, 1));
+  color: var(--c);
+}
+
+.case .t {
+  font-size: calc(1.9cqw * var(--kp, 1) * var(--kb, 1));
+  line-height: 1.2;
+  color: var(--doux);
+}
+
+.case.large { flex: 1; flex-direction: row; justify-content: center; gap: 3cqw; }
+.case.large svg { flex: none; width: 14cqw; height: 100%; }
+
+.case.large .t {
+  font-size: calc(2.8cqw * var(--kp, 1) * var(--kb, 1));
+  color: var(--bois-fonce);
+  font-weight: 700;
+}
+
+/* Histoire du jour */
+.histoire {
+  flex: none;
+  min-height: 0;
+  overflow: hidden;
+  border: 0.4cqw solid var(--bois-fonce);
+  border-radius: 2.6cqw;
+  padding: 1.4cqw 2.4cqw;
+  background: var(--histoire);
+  display: grid;
+  grid-template-columns: 5.5cqw 1fr;
+  gap: 2cqw;
+  align-items: center;
+}
+
+.histoire svg { width: 100%; height: auto; display: block; }
+
+.histoire h3 {
+  margin: 0;
+  font-family: Grandstander, Andika, sans-serif;
+  font-weight: 600;
+  font-size: calc(2.3cqw * var(--kp, 1) * var(--kb, 1));
+  color: var(--doux);
+}
+
+.histoire p {
+  margin: 0;
+  font-size: calc(2.35cqw * var(--kp, 1) * var(--kb, 1));
+  line-height: 1.35;
+}
+
+/* Bravo */
+.bravo {
+  flex: none;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 16cqw 1fr;
+  gap: 3cqw;
+  align-items: center;
+  background: var(--encadre);
+  border: 0.4cqw solid var(--bois-fonce);
+  border-radius: 3cqw;
+  padding: 1.6cqw 3cqw;
+}
+
+.bravo img { width: 100%; display: block; filter: var(--image-filtre); }
+
+.bravo p {
+  margin: 0;
+  font-size: calc(3cqw * var(--kp, 1) * var(--kb, 1));
+  line-height: 1.4;
+}
+
+.panneau.centre { flex: none; text-align: center; }

@@ -1,10 +1,9 @@
 import { libelleFace, tailleFace } from '../cahier/assemblage.ts';
 import { useEchelle } from '../hooks/useEchelle.ts';
 import { Face } from '../pages/Face.tsx';
-import { PageActivites } from '../pages/PageActivites.tsx';
-import { PageVide } from '../pages/PageVide.tsx';
-import type { CompositionMission, Face as FaceImprimee, Format, Mission, Profil, Theme } from '../types.ts';
-import { libellePage, type PageCahier } from '../cahier/pages.ts';
+import { PageDuCahier } from '../pages/PageDuCahier.tsx';
+import type { Cahier, CompositionMission, Face as FaceImprimee, Format, Mission, Profil, Theme } from '../types.ts';
+import type { PageCahier } from '../cahier/pages.ts';
 import { Reduction } from './Reduction.tsx';
 
 // La feuille n'est jamais affichée à plus de 81 % de sa taille réelle (comme le prototype).
@@ -23,25 +22,25 @@ interface ApercuProps {
   profil: Profil;
   theme: Theme;
   missions: Mission[];                  // missions du thème
+  cahier: Cahier;
 }
 
-export function Apercu({ format, pages, faces, index, onIndexChange, composition, profil, theme, missions }: ApercuProps) {
+export function Apercu({ format, pages, faces, index, onIndexChange, composition, profil, theme, missions, cahier }: ApercuProps) {
   const { largeur, hauteur } = tailleFace(format);
   const { ref, echelle } = useEchelle(largeur, PLAFOND_ECHELLE);
   const compteur = libelleFace(faces, index, format);
 
-  // Chaque page est rendue selon son type ; une page pas encore portée reste une page de test.
-  const rendrePage = (numero: number) => {
-    const page = pages[numero - 1];
-    if (page.type === 'activites') {
-      const mission = missions.find((m) => m.numero === page.mission);
-      const compositionMission = composition[page.mission];
-      if (mission && compositionMission) {
-        return <PageActivites mission={mission} composition={compositionMission} profil={profil} theme={theme} folio={numero} />;
-      }
-    }
-    return <PageVide titre={libellePage(page)} detail={`page ${numero}`} />;
-  };
+  const rendrePage = (numero: number) => (
+    <PageDuCahier
+      page={pages[numero - 1]}
+      folio={numero}
+      theme={theme}
+      profil={profil}
+      missions={missions}
+      cahier={cahier}
+      composition={composition}
+    />
+  );
 
   return (
     <section aria-label="Aperçu de la feuille" className="apercu flex flex-1 items-center justify-center gap-3 p-4">
