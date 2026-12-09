@@ -8,7 +8,9 @@ import profilMathieuJson from '../../donnees/profils/mathieu.json';
 import missionsJson from '../../donnees/themes/noel/missions.json';
 import themeJson from '../../donnees/themes/noel/theme.json';
 import type { Cahier, Jeu, Mission, Profil, Theme } from '../types.ts';
-import { choisirFormes, choisirJeux, composerCahier, formesPermises, type EntreeComposition } from './composer.ts';
+import {
+  cahierPourProfil, choisirFormes, choisirJeux, composerCahier, formesPermises, type EntreeComposition,
+} from './composer.ts';
 import { niveauDansPlage } from './niveaux.ts';
 
 const CATALOGUE = catalogueJson.jeux as Jeu[];
@@ -224,6 +226,22 @@ describe('cahier composé avec les missions écrites', () => {
       expect(composition[numero].activites.map(({ habillage: _h, ...a }) => a))
         .toEqual(cahier.composition[numero].activites.map(({ habillage: _h, ...a }) => a));
     }
+  });
+});
+
+describe('cahier pour le profil du formulaire', () => {
+  const mathieu = profilMathieuJson as Profil;
+  const cahier = cahierMathieuJson as Cahier;
+
+  it('garde les missions écrites tant que classe et difficultés sont celles du profil enregistré', () => {
+    const memeProfil = { ...mathieu, prenom: 'Mat', adaptations: { ...mathieu.adaptations, difficultes: [...mathieu.adaptations.difficultes].reverse() } };
+    expect(cahierPourProfil(cahier, mathieu, memeProfil)).toBe(cahier);
+  });
+
+  it('compose tout le cahier quand la classe ou les difficultés changent', () => {
+    expect(cahierPourProfil(cahier, mathieu, { ...mathieu, niveau: 'MS' }).composition).toEqual({});
+    const autres = { ...mathieu, adaptations: { ...mathieu.adaptations, difficultes: ['nombres' as const] } };
+    expect(cahierPourProfil(cahier, mathieu, autres).composition).toEqual({});
   });
 });
 

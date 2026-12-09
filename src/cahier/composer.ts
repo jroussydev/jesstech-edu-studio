@@ -210,6 +210,15 @@ export function composerCahier(entree: EntreeComposition, theme: Theme): CahierC
   };
 }
 
+/** Cahier à composer pour le profil du formulaire : les missions écrites à la main le sont pour le profil enregistré ;
+    si la classe ou les difficultés changent, elles ne conviennent plus et tout le cahier est composé (décision du 2026-12-09). */
+export function cahierPourProfil(cahier: Cahier, enregistre: Profil, profil: Profil): Cahier {
+  const memes = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+  const inchange = profil.niveau === enregistre.niveau
+    && memes(profil.adaptations.difficultes, enregistre.adaptations.difficultes);
+  return inchange ? cahier : { ...cahier, composition: {} };
+}
+
 /** Jeu de la mission finale (§7 bis, point 4) : un jeu qui a une forme finale et convient à la classe,
     de préférence un qui travaille une difficulté cochée, sinon le premier du catalogue. */
 export function jeuFinal(catalogue: Jeu[], profil: Profil): Jeu | undefined {

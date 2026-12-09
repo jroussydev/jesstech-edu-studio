@@ -244,9 +244,18 @@
   align-items: center;
   justify-content: center;
   border-style: dashed;
+  gap: 0.8cqw;
+  text-align: center;
   color: var(--doux);
   font-size: calc(2.4cqw * var(--kp, 1) * var(--kb, 1));
 }
+
+.zone-en-attente-titre {
+  font-family: Grandstander, Andika, sans-serif;
+  font-size: 1.3em;
+}
+
+.zone-en-attente-forme { font-style: italic; }
 
 /* Consigne : numéro + picto + phrase (RG6) */
 .consigne {

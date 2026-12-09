@@ -1,4 +1,5 @@
 import { REGISTRE, type ContexteActivite } from '../activites/registre.ts';
+import { CATALOGUE } from '../donnees.ts';
 import { creerRng } from '../lib/rng.ts';
 import type { ActiviteConfig } from '../types.ts';
 import { Consigne } from './Consigne.tsx';
@@ -14,11 +15,15 @@ interface ZoneActiviteProps {
 export function ZoneActivite({ numero, config, graine, contexte }: ZoneActiviteProps) {
   const generateur = REGISTRE[config.type];
 
-  // Jeu du catalogue dont le générateur n'est pas encore porté : la zone reste visible à l'aperçu.
+  // Jeu du catalogue choisi par composer.ts mais dont le générateur n'est pas encore porté :
+  // la zone reste visible à l'aperçu, avec le nom du jeu et sa forme.
   if (!generateur) {
+    const nom = CATALOGUE.find((jeu) => jeu.id === config.type)?.nom ?? config.type;
     return (
       <section className="zone zone-en-attente">
-        <p>Activité « {config.type} » à venir</p>
+        <p className="zone-en-attente-titre">Jeu à venir</p>
+        <p>{nom}</p>
+        <p className="zone-en-attente-forme">{config.variante}</p>
       </section>
     );
   }

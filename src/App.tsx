@@ -6,9 +6,9 @@ import { DESSINS, PAGES_FACTICES, QUATRIEME } from './app/pagesFactices.ts';
 import { Panneaux } from './app/Panneaux.tsx';
 import { TaillePapier } from './app/TaillePapier.tsx';
 import { calculerFaces, completerLivret } from './cahier/assemblage.ts';
-import { attribuerHabillages } from './cahier/habillages.ts';
+import { cahierPourProfil, composerCahier } from './cahier/composer.ts';
 import { activitesDesPages, appliquerGraines, regenerer, type Graines } from './cahier/regeneration.ts';
-import { CAHIER, CATALOGUE, MISSIONS, PROFIL } from './donnees.ts';
+import { CAHIER, CATALOGUE, MISSIONS, PROFIL, THEME } from './donnees.ts';
 import type { Assemblage, Format, ModeImpression, Profil } from './types.ts';
 
 // Un seul écran en trois zones (docs/05-maquettes.md §1) ; sur téléphone, les panneaux passent sous l'aperçu.
@@ -19,14 +19,17 @@ export function App() {
   // Le formulaire part du profil enregistré ; il n'est pas gardé au rechargement.
   const [profil, setProfil] = useState<Profil>(PROFIL);
 
-  // En attendant composer.ts : la composition écrite à la main, habillages manquants attribués sans répétition (RG14)
-  // parmi ceux conseillés pour la classe de l'enfant, puis graines posées par ↻ (RG3), perdues au rechargement.
-  const habillee = useMemo(
-    () => attribuerHabillages(CAHIER.composition, CATALOGUE, profil.niveau),
-    [profil.niveau],
-  );
+  // Cahier composé pour le profil du formulaire (06-catalogue-jeux.md §7 bis) : missions écrites gardées tant que
+  // classe et difficultés sont celles du profil enregistré, puis graines posées par ↻ (RG3), perdues au rechargement.
+  const compose = useMemo(() => composerCahier(
+    { catalogue: CATALOGUE, profil, missions: MISSIONS, cahier: cahierPourProfil(CAHIER, PROFIL, profil) },
+    THEME,
+  ), [profil]);
+  useEffect(() => {
+    for (const avertissement of compose.avertissements) console.warn(avertissement);
+  }, [compose]);
   const [graines, setGraines] = useState<Graines>({});
-  const composition = useMemo(() => appliquerGraines(habillee, graines), [habillee, graines]);
+  const composition = useMemo(() => appliquerGraines(compose.composition, graines), [compose, graines]);
 
   // Le livret plié est complété au multiple de 4 pages (RG22).
   const livret = format === 'A5' && assemblage === 'livret';
@@ -43,7 +46,7 @@ export function App() {
     const mission = MISSIONS.find((m) => m.numero === numeroMission);
     if (!mission) return;
     setGraines((actuelles) => {
-      const config = appliquerGraines(habillee, actuelles)[numeroMission].activites[rang];
+      const config = appliquerGraines(compose.composition, actuelles)[numeroMission].activites[rang];
       return regenerer(actuelles, mission, rang, config);
     });
   };
