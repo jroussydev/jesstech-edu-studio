@@ -72,6 +72,14 @@ describe.each(Object.entries(THEMES))('données du thème %s', (id, { theme, mis
     for (const numero of cahier.missions) expect(imageTheme(id, costumePour(theme, numero).image)).toBeTruthy();
   });
 
+  it('ont un dessin pour chaque mot des missions, chaque décoration et chaque paramètre écrit', () => {
+    const mots = cahier.missions.flatMap((n) => missions.find((m) => m.numero === n)!.mots);
+    const images = mots.map((id) => theme.mots.find((m) => m.id === id)!.image);
+    const params = Object.values(cahier.composition).flatMap((c) => c.activites)
+      .flatMap((a) => [a.params?.objet, a.params?.arrivee]).filter((v): v is string => typeof v === 'string');
+    for (const cle of [...images, ...theme.decorations, ...params]) expect(() => illustrationPour(cle), cle).not.toThrow();
+  });
+
   it('sont rendues par donneesDuTheme', () => {
     expect(donneesDuTheme(id as ThemeId)).toEqual({ theme, missions, cahier });
   });
