@@ -19,7 +19,7 @@ interface PageActivitesProps {
 /** Page gauche d'une mission : « Filou t'explique » et les activités, rangées selon la disposition (RG2). */
 export function PageActivites({ mission, composition, profil, theme, folio }: PageActivitesProps) {
   const costume = costumePour(theme, mission.numero);
-  const filou = imageTheme(costume.image);
+  const filou = imageTheme(theme.id, costume.image);
   const explique = mission.explique[profil.id];
   const rangees = rangeesDePage(composition.disposition);
   // Pastille, numéros et tag prennent la couleur de la semaine (RG9).

@@ -2,7 +2,9 @@
 // la forme que composer.ts produira depuis le catalogue (RG14 à RG20).
 import { describe, expect, it } from 'vitest';
 import { costumePour } from './cahier/mission.ts';
-import { CAHIER, CATALOGUE, imageTheme, MISSIONS, PROFIL, THEME } from './donnees.ts';
+import {
+  CAHIER, CATALOGUE, donneesDuTheme, imageTheme, MISSIONS, PROFIL, THEME, THEMES, type ThemeId,
+} from './donnees.ts';
 import { illustrationPour } from './illustrations/index.tsx';
 
 const compositions = Object.entries(CAHIER.composition).map(([numero, composition]) => ({
@@ -58,6 +60,27 @@ describe('cahier de Mathieu', () => {
   });
 });
 
+describe.each(Object.entries(THEMES))('données du thème %s', (id, { theme, missions, cahier }) => {
+  it('relient le thème, ses missions et le cahier de Mathieu', () => {
+    expect(theme.id).toBe(id);
+    expect(cahier.theme).toBe(id);
+    expect(cahier.profil).toBe(PROFIL.id);
+    for (const numero of cahier.missions) expect(missions.map((m) => m.numero)).toContain(numero);
+  });
+
+  it('servent l\'image du costume de chaque mission', () => {
+    for (const numero of cahier.missions) expect(imageTheme(id, costumePour(theme, numero).image)).toBeTruthy();
+  });
+
+  it('sont rendues par donneesDuTheme', () => {
+    expect(donneesDuTheme(id as ThemeId)).toEqual({ theme, missions, cahier });
+  });
+});
+
+it('signale une image absente du thème', () => {
+  expect(() => imageTheme('noel', 'filou-cape.png')).toThrow(/introuvable/);
+});
+
 describe('thème', () => {
   it('a une illustration pour chaque décoration', () => {
     for (const cle of THEME.decorations) expect(() => illustrationPour(cle), cle).not.toThrow();
@@ -82,7 +105,7 @@ describe('missions du thème', () => {
 
   it('ont chacune un costume de Filou dont l\'image existe', () => {
     for (const mission of MISSIONS) {
-      expect(imageTheme(costumePour(THEME, mission.numero).image)).toBeTruthy();
+      expect(imageTheme(THEME.id, costumePour(THEME, mission.numero).image)).toBeTruthy();
     }
   });
 });

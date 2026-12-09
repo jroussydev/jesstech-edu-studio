@@ -1,5 +1,5 @@
-// Cohérence des données de Noël (docs/themes/noel.md). L'application ne les lit pas encore :
-// ce test les charge lui-même, pour que les prototypes et, plus tard, composer.ts les trouvent justes.
+// Cohérence des données de Noël (docs/themes/noel.md), lues par les prototypes et par l'application
+// (donnees.ts, Mathieu seulement) : ce test les charge lui-même pour couvrir aussi le cahier de Clara.
 import { describe, expect, it } from 'vitest';
 import catalogueJson from '../donnees/catalogue-jeux.json';
 import cahierClaraJson from '../donnees/cahiers/noel-2026-clara.json';
