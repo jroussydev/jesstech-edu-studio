@@ -9,6 +9,8 @@ export function melange(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=M
 export const svg = (W,H,c,label) => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${label}">${c}</svg>`;
 const boite = (x,y,w,h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--encadre)" stroke="var(--bois-fonce)" stroke-width="1.6"/>`;
 const point = (x,y) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--bois-fonce)"/>`;
+const GOMMETTES = ['var(--gommette-a)','var(--gommette-b)','var(--gommette-c)'];
+const rond = (x,y,rg,i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rg}" fill="${GOMMETTES[i%3]}" fill-opacity=".16" stroke="${GOMMETTES[i%3]}" stroke-width="2" stroke-dasharray="4 3"/>`;
 const texte = (x,y,t,taille,ancre='middle') => `<text x="${x}" y="${y}" text-anchor="${ancre}" font-size="${taille}" font-weight="700" fill="${T}" font-family="Andika, sans-serif">${t}</text>`;
 
 export const maj = k => OBJ[k].min.toUpperCase();
@@ -166,5 +168,23 @@ export const GEN = {
       items.forEach((k,i)=>{ s+=dessin(k,8+i*84,6,72,72); }); W=344; H=84;
     }
     return { picto:'doigt', texte:`Montre ${leX(cible)}.`, svg:svg(W,H,s,'Montre') };
+  },
+  gommettes(a, r, demi, ctx){
+    const k=a.params.objet;
+    if(a.variante==='remplir une forme'){ /* la boule en grand : un rond au centre et six autour, assez grands pour la TPS */
+      const taille=180, x0=82, cx=x0+taille/2, cy=(58+2)*taille/100, rg=15, d=2.25*rg; let s=dessin(k,x0,0,taille,taille,true)+rond(cx,cy,rg,0);
+      for(let i=0;i<6;i++){ const ang=i*Math.PI/3; s+=rond(cx+Math.cos(ang)*d, cy+Math.sin(ang)*d, rg, i+1); }
+      return { picto:'colle', texte:`Colle des gommettes pour remplir ${leX(k)}.`, svg:svg(344,taille+4,s,'Gommettes') };
+    }
+    if(a.variante==='ligne de ronds à suivre'){ /* de Filou jusqu'à l'objet, une gommette par rond */
+      let s=`<image href="${ctx.filou}" x="0" y="30" width="56" height="62" preserveAspectRatio="xMidYMid meet" style="filter:var(--image-filtre)"/>`;
+      for(let i=0;i<6;i++){ s+=rond(80+i*38, 62-Math.sin(i/5*Math.PI*2)*22, 14, i); }
+      s+=dessin(k,292,32,56,56);
+      return { picto:'colle', texte:`Colle les gommettes sur les ronds jusqu'${jusqua(k)}.`, svg:svg(350,120,s,'Gommettes') };
+    }
+    /* quantité imposée : un rond sur chaque objet */
+    const n=a.params.n ?? 3; let s='';
+    for(let i=0;i<n;i++){ const x=8+i*92; s+=dessin(k,x,6,76,76,true)+rond(x+38,46,13,i); }
+    return { picto:'colle', texte:`Colle une gommette sur chaque ${OBJ[k].min}.`, svg:svg(n*92+4,88,s,'Gommettes') };
   },
 };
