@@ -242,3 +242,12 @@ Fait :
 Reste à faire :
 - Relire les deux cahiers imprimés, puis tirer les PDF du 17/12.
 - Un cahier d'Halloween régénéré n'est plus identique au PDF d'octobre (accepté).
+
+## 2026-12-10 — Fin de l'étape 10 : plus aucune forme qui retombe sur une autre
+Fait :
+- Test `activites/formes.test.tsx` : chaque forme du catalogue d'un jeu porté, à graine égale, donne un dessin différent des autres formes du même jeu.
+- Formes corrigées : ombres et « relie l'image à son mot » prennent le nombre d'objets de la forme (`parametreListeDeLaForme`) ; « trouve le même 1 parmi 4 » change deux détails par intrus (plus facile que « détails fins ») ; suite en couleurs (pastille unie, rayée ou à pois : lisible en noir et blanc) et en tailles ; gommettes en quantité imposée et en couleur imposée ; « Montre ce qui vole » (question et bonnes réponses données par les données : `question`, `cibles`).
+- 414 tests verts ; nouvelles formes vérifiées à l'écran, couleur et noir et blanc.
+
+Reste à faire :
+- Relire les deux cahiers imprimés, puis tirer les PDF du 17/12.
