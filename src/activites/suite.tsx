@@ -2,7 +2,7 @@ import type { JSX } from 'react';
 import { Dessin } from '../illustrations/Dessin.tsx';
 import { melange } from '../lib/melange.ts';
 import type { Rng } from '../lib/rng.ts';
-import { Boite, Separateur } from './formes.tsx';
+import { Boite, Pastille, Separateur } from './formes.tsx';
 import { parametreTexte } from './parametres.ts';
 import type { Generateur } from './registre.ts';
 
@@ -41,25 +41,6 @@ export function tirerSuiteLibre(rng: Rng, forme: 'couleurs' | 'tailles'): Tirage
   return { suite, reponses: melange([...distincts, ...autres].slice(0, 3), rng) };
 }
 
-/** Pastille de couleur : la couleur se double d'un motif (uni, rayé, à pois) pour rester lisible en noir et blanc. */
-function pastille(couleur: string, x: number, y: number, taille: number) {
-  const cx = x + taille / 2;
-  const cy = y + taille / 2;
-  const r = taille * 0.42;
-  const marque = 'var(--papier)';
-  return (
-    <g>
-      <circle cx={cx} cy={cy} r={r} fill={`var(--gommette-${couleur})`} stroke="var(--trait)" strokeWidth="1.6" />
-      {couleur === 'b' && [-0.45, 0, 0.45].map((d) => (
-        <line key={d} x1={cx - r * Math.sqrt(1 - d * d) * 0.85} y1={cy + d * r} x2={cx + r * Math.sqrt(1 - d * d) * 0.85} y2={cy + d * r} stroke={marque} strokeWidth="2.6" />
-      ))}
-      {couleur === 'c' && [[-0.4, -0.35], [0.4, -0.35], [0, 0.1], [-0.4, 0.5], [0.4, 0.5]].map(([dx, dy], i) => (
-        <circle key={i} cx={cx + dx * r} cy={cy + dy * r} r={r * 0.15} fill={marque} />
-      ))}
-    </g>
-  );
-}
-
 export const suite: Generateur = {
   type: 'suite',
 
@@ -75,7 +56,7 @@ export const suite: Generateur = {
       const objet = parametreTexte(config, 'a');
       const autre = parametreTexte(config, 'b');
       element = libre === 'couleurs'
-        ? (code, x, y, taille) => pastille(code, x, y, taille)
+        ? (code, x, y, taille) => <Pastille couleur={code} x={x} y={y} taille={taille} />
         : (code, x, y, taille) => {
           // Petit : 60 % de la case, posé en bas, comme un objet plus loin.
           const t = code === 'petit' ? taille * 0.6 : taille;

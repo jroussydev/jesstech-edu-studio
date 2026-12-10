@@ -80,6 +80,27 @@ export function Amis({ x, y, largeur, dessins }: { x: number; y: number; largeur
   );
 }
 
+/** Pastille de couleur (a, b ou c : les trois gommettes du thème). La couleur se double d'un motif (uni, rayé,
+    à pois) pour rester lisible en noir et blanc. `pale` : fond clair où coller la gommette de cette couleur. */
+export function Pastille({ couleur, x, y, taille, pale = false }: { couleur: string; x: number; y: number; taille: number; pale?: boolean }) {
+  const cx = x + taille / 2;
+  const cy = y + taille / 2;
+  const r = taille * 0.42;
+  const fond = `var(--gommette-${couleur})`;
+  const marque = pale ? fond : 'var(--papier)';
+  return (
+    <g>
+      <circle cx={cx} cy={cy} r={r} fill={fond} fillOpacity={pale ? 0.3 : 1} stroke={pale ? fond : TRAIT} strokeWidth={pale ? 2.2 : 1.6} strokeDasharray={pale ? '4 3' : undefined} />
+      {couleur === 'b' && [-0.45, 0, 0.45].map((d) => (
+        <line key={d} x1={cx - r * Math.sqrt(1 - d * d) * 0.85} y1={cy + d * r} x2={cx + r * Math.sqrt(1 - d * d) * 0.85} y2={cy + d * r} stroke={marque} strokeWidth="2.6" />
+      ))}
+      {couleur === 'c' && [[-0.4, -0.35], [0.4, -0.35], [0, 0.1], [-0.4, 0.5], [0.4, 0.5]].map(([dx, dy], i) => (
+        <circle key={i} cx={cx + dx * r} cy={cy + dy * r} r={r * 0.15} fill={marque} />
+      ))}
+    </g>
+  );
+}
+
 /** Nombre à entourer, dans sa case (« compter »). */
 export function Chiffre({ x, y, valeur }: { x: number; y: number; valeur: number }) {
   return (
