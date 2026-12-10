@@ -59,10 +59,16 @@ export interface TirageTrouveLeMeme {
   choix: Options[];   // le modèle et trois variantes, mélangés
 }
 
-/** Ordre des quatre dessins à comparer au modèle (mêmes tirages que les prototypes). */
-export function tirerTrouveLeMeme(rng: Rng, objet = 'fantome'): TirageTrouveLeMeme {
+const FACILE = '1 parmi 4';
+
+/** Ordre des quatre dessins à comparer au modèle. « Détails fins » : un seul détail change par dessin (mêmes tirages
+    que les prototypes). « 1 parmi 4 », plus facile : deux détails changent à la fois, l'intrus se voit mieux. */
+export function tirerTrouveLeMeme(rng: Rng, objet = 'fantome', variante?: string): TirageTrouveLeMeme {
   const { base, differences, tirage } = modelePour(objet);
-  const retenues = tirage === 'fixe' ? differences : melange(differences, rng).slice(0, 3);
+  const ordre = tirage === 'fixe' ? differences : melange(differences, rng);
+  const retenues = variante === FACILE
+    ? [0, 1, 2].map((k) => ({ ...ordre[k % ordre.length], ...ordre[(k + 1) % ordre.length] }))
+    : ordre.slice(0, 3);
   return { modele: base, choix: melange([{}, ...retenues].map((d) => ({ ...base, ...d })), rng) };
 }
 
@@ -116,7 +122,7 @@ export const trouveLeMeme: Generateur = {
 
     const { dessiner } = modelePour(objet);
     const { viewBox } = illustrationPour(objet);
-    const { modele, choix } = tirerTrouveLeMeme(ctx.rng, objet);
+    const { modele, choix } = tirerTrouveLeMeme(ctx.rng, objet, config.variante);
 
     // À côté d'un autre bloc : le modèle en haut, les quatre dessins en carré dessous.
     if (ctx.demi) {

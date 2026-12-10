@@ -16,6 +16,16 @@ export function parametreListe(config: ActiviteConfig, nom: string): string[] {
   return valeur;
 }
 
+/** Liste dont la longueur est fixée par la forme (« 3 objets », « 4 mots ») : les n premiers éléments.
+    Signale une liste trop courte pour la forme. Sans nombre dans la forme, la liste entière. */
+export function parametreListeDeLaForme(config: ActiviteConfig, nom: string): string[] {
+  const liste = parametreListe(config, nom);
+  const n = Number(/^(\d+)\s/.exec(config.variante)?.[1]);
+  if (!n) return liste;
+  if (liste.length < n) throw new Error(`Activité « ${config.type} » (${config.variante}) : il faut ${n} éléments dans « ${nom} ».`);
+  return liste.slice(0, n);
+}
+
 /** Paramètre liste facultatif : liste vide s'il est absent. */
 export function parametreListeFacultatif(config: ActiviteConfig, nom: string): string[] {
   const valeur = config.params?.[nom];

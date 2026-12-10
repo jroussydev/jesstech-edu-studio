@@ -2,7 +2,7 @@ import { Dessin } from '../illustrations/Dessin.tsx';
 import { illustrationPour } from '../illustrations/index.tsx';
 import { melange } from '../lib/melange.ts';
 import { Point, Texte } from './formes.tsx';
-import { parametreListe } from './parametres.ts';
+import { parametreListeDeLaForme } from './parametres.ts';
 import { enCapitales } from './phrases.ts';
 import type { Generateur } from './registre.ts';
 
@@ -26,7 +26,7 @@ export const motImage: Generateur = {
   consigne: () => ({ picto: 'relie', texte: 'Relie chaque image à son mot.' }),
 
   rendre: (config, ctx) => {
-    const objets = parametreListe(config, 'objets');
+    const objets = parametreListeDeLaForme(config, 'objets');
     const ecrire = (cle: string) => (config.variante === 'mots en script' ? illustrationPour(cle).singulier : enCapitales(cle));
     const mots = melange(objets, ctx.rng);
     const n = objets.length;

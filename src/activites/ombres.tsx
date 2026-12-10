@@ -1,7 +1,7 @@
 import { Dessin } from '../illustrations/Dessin.tsx';
 import { melange } from '../lib/melange.ts';
 import { Point } from './formes.tsx';
-import { parametreListe } from './parametres.ts';
+import { parametreListeDeLaForme } from './parametres.ts';
 import type { Generateur } from './registre.ts';
 
 /** Ombre d'un dessin : sa forme remplie de la couleur du trait. */
@@ -30,7 +30,7 @@ export const ombres: Generateur = {
     : { picto: 'relie', texte: 'Relie chaque image à son ombre.' },
 
   rendre: (config, ctx) => {
-    const objets = parametreListe(config, 'objets');
+    const objets = parametreListeDeLaForme(config, 'objets');
     const ombresMelangees = melange(objets, ctx.rng);
     const n = objets.length;
 
