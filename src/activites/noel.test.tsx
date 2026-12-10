@@ -6,7 +6,7 @@ import { creerRng } from '../lib/rng.ts';
 import { tirerChercheTrouve } from './chercheTrouve.tsx';
 import { choisirComptine, couper } from './comptine.tsx';
 import { REGISTRE } from './registre.ts';
-import { tirerSuite } from './suite.tsx';
+import { tirerSuite, tirerSuiteLibre } from './suite.tsx';
 
 const { theme, missions } = donneesDuTheme('noel');
 
@@ -115,6 +115,19 @@ describe('tirages des jeux de Mathieu', () => {
     expect(tournes.some((d) => d.miroir)).toBe(true);
     const grille = tirerChercheTrouve(creerRng(8), true, 'etoile', ['sapin', 'boule'], 'grille').dessins;
     expect(grille.every((d) => Math.abs(d.angle) <= 15 && !d.miroir)).toBe(true);
+  });
+
+  it('« suite » en couleurs ou en tailles : un motif tiré, et la bonne réponse parmi 3 différentes', () => {
+    for (let graine = 1; graine <= 30; graine++) {
+      for (const forme of ['couleurs', 'tailles'] as const) {
+        const { suite: s, reponses } = tirerSuiteLibre(creerRng(graine), forme);
+        const periode = [2, 3].find((p) => s.every((c, i) => c === s[i % p]))!;
+        expect(periode, `${forme} : la suite répète un motif`).toBeDefined();
+        expect(new Set(reponses).size).toBe(3);
+        expect(reponses).toContain(s[s.length % periode]);
+        if (forme === 'tailles') expect(new Set(s)).toEqual(new Set(['grand', 'petit']));
+      }
+    }
   });
 
   it('« suite » répète le motif et propose la bonne réponse parmi 3', () => {
