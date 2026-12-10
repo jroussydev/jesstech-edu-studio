@@ -1,5 +1,10 @@
 # Journal des décisions
 
+## 2026-12-10 — Lettres à repasser sans point de départ
+Décision : les mots à repasser (pages création, carte de Noël) n'ont plus de point vert au départ de chaque trait ; seuls restent les pointillés.
+Pourquoi : à la relecture, Jessica a vu que les points cachaient parfois la forme des lettres : on voyait mal ce qu'il fallait écrire.
+Écarté : des points plus petits ou plus clairs (toujours gênants sur les petites lettres).
+
 ## 2026-12-09 — Étape 10 : variété et difficulté avant d'imprimer
 Décision : les PDF de Noël attendent l'étape 10 (`04-architecture.md` §7). Chaque forme d'un jeu doit donner un dessin différent, tiré avec la graine de l'activité (tracés, positions des gommettes, taille et forme des labyrinthes), et la difficulté suit la classe (labyrinthes plus grands en GS). Les cahiers écrits à la main ne répètent plus une forme sans raison.
 Pourquoi : à l'impression test, Jessica a vu trop de répétitions (gommettes toujours aux mêmes endroits, tracés au doigt identiques) et des labyrinthes trop faciles pour la GS. Le code reprenait le prototype à l'identique : plusieurs formes du catalogue n'étaient pas dessinées.

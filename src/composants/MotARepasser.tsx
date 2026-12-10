@@ -9,7 +9,8 @@ interface TraceMotProps {
   finesse?: number;          // > 1 : traits plus fins, pour un SVG affiché en grand (carte de Noël)
 }
 
-/** Un mot à repasser : traits en pointillés et point vert au départ de chaque trait (reference/noel/lettres.js).
+/** Un mot à repasser : traits en pointillés (reference/noel/lettres.js). Sans point de départ : à l'impression test,
+    les points verts cachaient la forme des petites lettres (décision du 2026-12-10).
     Épaisseurs et pointillés sont donnés en unités du SVG : divisés par l'échelle, ils restent les mêmes à toute taille. */
 export function TraceMot({ texte, x, base, echelle, minuscules = false, finesse = 1 }: TraceMotProps) {
   const t = echelle / finesse;
@@ -18,9 +19,6 @@ export function TraceMot({ texte, x, base, echelle, minuscules = false, finesse 
     <g transform={`translate(${x} ${base - 100 * echelle}) scale(${echelle.toFixed(4)})`}>
       <g fill="none" stroke="var(--doux)" strokeWidth={(2.6 / t).toFixed(2)} strokeDasharray={`${(4.5 / t).toFixed(2)} ${(4 / t).toFixed(2)}`} strokeLinecap="round" strokeLinejoin="round">
         {traits.map((trait, i) => <path key={i} d={trait.d} transform={`translate(${trait.dx} 0)`} />)}
-      </g>
-      <g fill="var(--sapin)">
-        {traits.map((trait, i) => <circle key={i} cx={trait.depart.x} cy={trait.depart.y} r={(2.6 / t).toFixed(2)} />)}
       </g>
     </g>
   );
